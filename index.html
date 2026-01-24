@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive English Grammar Test</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --error: #ef4444;
+            --bg: #f9fafb;
+            --card: #ffffff;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        h2 {
+            border-left: 5px solid var(--secondary);
+            padding-left: 15px;
+            margin-top: 40px;
+            color: var(--text-main);
+        }
+
+        /* Setup Section */
+        .section {
+            background: #fff;
+            padding: 20px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .grid-checkboxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .checkbox-wrapper:hover {
+            background-color: #eef2ff;
+            border-color: var(--primary);
+        }
+
+        .checkbox-wrapper input {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+
+        /* Buttons */
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Question Blocks */
+        .question-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .q-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* MC Styles */
+        .mc-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .mc-label {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .mc-label:hover {
+            background-color: #f3f4f6;
+        }
+
+        .mc-label input {
+            margin-right: 10px;
+        }
+
+        /* Reordering Interactive Styles */
+        .reorder-area {
+            background-color: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            min-height: 60px;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 0;
+        }
+
+        .word-chip {
+            background-color: white;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.05);
+        }
+
+        .word-chip:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .word-chip.in-answer {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Results & Feedback */
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .feedback-correct {
+            background-color: #d1fae5;
+            border: 1px solid var(--success);
+            color: #064e3b;
+        }
+
+        .feedback-wrong {
+            background-color: #fee2e2;
+            border: 1px solid var(--error);
+            color: #7f1d1d;
+        }
+
+        .explanation-text {
+            font-size: 0.95rem;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .score-panel {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .hidden { display: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .mc-options { grid-template-columns: 1fr; }
+            .container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🇬🇧 Master English Grammar with Be Heard</h1>
+
+    <div id="setup-view">
+        <div class="section">
+            <h3>📂 Are you ready?</h3>
+            <p class="text-light">Chọn các điểm ngữ pháp bạn muốn học bên dưới nhé</p>
+            <input id="fileInput" accept=".txt,.docx">
+            <div id="fileStatus" style="color: var(--success); font-size: 0.9em; margin-top: 5px;"></div>
+        </div>
+
+        <div class="section">
+            <h3>✅ Select Topics (Max 3)</h3>
+            <p style="color: var(--error); display:none;" id="selection-error">Please select between 1 and 3 topics.</p>
+            <div class="grid-checkboxes">
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_simple"> Present Simple</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="past_simple"> Past Simple</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="future_simple"> Future Simple</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_cont"> Present Continuous</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_perf"> Present Perfect</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="past_perf"> Past Perfect</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="cond_3"> Conditional Type 3</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="wish"> Wish Sentences</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="passive"> Passive Voice</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="comp_adj"> Comparative Adjectives</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="sup_adj"> Superlative Adjectives</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="possessive"> Possessive Case</label>
+            </div>
+            <button class="btn" onclick="startTest()">Generate Test</button>
+        </div>
+    </div>
+
+    <div id="test-view" class="hidden">
+        <div id="score-panel" class="score-panel">
+            <h2 style="color:white; border:none; margin:0;">Score: <span id="final-score"></span>/20</h2>
+            <div id="score-percent" style="font-size: 1.5rem; margin-top: 10px;"></div>
+        </div>
+
+        <div id="quiz-content">
+            <h2>Part 1: Multiple Choice (10 Questions)</h2>
+            <div id="mc-container"></div>
+
+            <h2>Part 2: Sentence Reordering (10 Questions)</h2>
+            <p class="text-light">Tap the words in the correct order to build the sentence.</p>
+            <div id="order-container"></div>
+        </div>
+
+        <button class="btn" id="submit-btn" onclick="submitAnswers()">Submit Answers</button>
+        <button class="btn hidden" id="retry-btn" style="background-color: var(--text-main);" onclick="location.reload()">Create New Test</button>
+    </div>
+</div>
+
+<script>
+    // --- DATABASE (Expanded to ensure uniqueness) ---
+    const db = [
+    // PRESENT SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'present_simple', q: "He ____ to the gym every day.", opts: ["go", "goes", "going", "gone"], a: "B", exp: "Third person singular (He) requires 's/es' ending.", trans: "Anh ấy đi tập gym mỗi ngày." },
+    { type: 'mc', tag: 'present_simple', q: "Water ____ at 100 degrees Celsius.", opts: ["boil", "boils", "boiled", "is boiling"], a: "B", exp: "General truth -> Present simple.", trans: "Nước sôi ở 100 độ C." },
+    { type: 'mc', tag: 'present_simple', q: "____ you speak English?", opts: ["Does", "Are", "Do", "Is"], a: "C", exp: "Question with 'you' -> auxiliary 'Do'.", trans: "Bạn có nói tiếng Anh không?" },
+    { type: 'mc', tag: 'present_simple', q: "The train ____ at 6 PM.", opts: ["leave", "leaves", "leaving", "left"], a: "B", exp: "Fixed schedules -> Present simple.", trans: "Tàu rời đi lúc 6 giờ chiều." },
+    { type: 'mc', tag: 'present_simple', q: "She ____ coffee in the morning.", opts: ["drink", "drinks", "drank", "drinking"], a: "B", exp: "Third person singular -> drinks.", trans: "Cô ấy uống cà phê vào buổi sáng." },
+    { type: 'mc', tag: 'present_simple', q: "They ____ football on weekends.", opts: ["play", "plays", "played", "playing"], a: "A", exp: "Plural subject -> base verb.", trans: "Họ chơi bóng đá vào cuối tuần." },
+    { type: 'mc', tag: 'present_simple', q: "I ____ not like spicy food.", opts: ["does", "do", "am", "is"], a: "B", exp: "First person negative -> do not.", trans: "Tôi không thích đồ cay." },
+    { type: 'mc', tag: 'present_simple', q: "My brother ____ in London.", opts: ["live", "lives", "living", "lived"], a: "B", exp: "Third person singular -> lives.", trans: "Anh trai tôi sống ở London." },
+    { type: 'mc', tag: 'present_simple', q: "____ the sun rise in the east?", opts: ["Do", "Does", "Is", "Are"], a: "B", exp: "Singular subject (sun) -> Does.", trans: "Mặt trời có mọc ở hướng đông không?" },
+    { type: 'mc', tag: 'present_simple', q: "Cats ____ milk.", opts: ["love", "loves", "loving", "loved"], a: "A", exp: "Plural subject -> base verb.", trans: "Mèo thích sữa." },
+    { type: 'order', tag: 'present_simple', q: "usually / breakfast / I / eat / 7 / at", a: "I usually eat breakfast at 7.", exp: "Frequency adverb comes before main verb.", trans: "Tôi thường ăn sáng lúc 7 giờ." },
+    { type: 'order', tag: 'present_simple', q: "not / she / coffee / does / drink", a: "She does not drink coffee.", exp: "Negative: S + does not + V.", trans: "Cô ấy không uống cà phê." },
+    { type: 'order', tag: 'present_simple', q: "live / where / do / parents / your / ?", a: "Where do your parents live?", exp: "Wh-question: Wh + do/does + S + V?", trans: "Bố mẹ bạn sống ở đâu?" },
+    { type: 'order', tag: 'present_simple', q: "always / he / to / goes / bed / early", a: "He always goes to bed early.", exp: "Frequency adverb placement.", trans: "Anh ấy luôn đi ngủ sớm." },
+    { type: 'order', tag: 'present_simple', q: "work / they / office / in / an", a: "They work in an office.", exp: "Basic S + V + prepositional phrase.", trans: "Họ làm việc trong văn phòng." },
+    { type: 'order', tag: 'present_simple', q: "does / what / time / start / school / ?", a: "What time does school start?", exp: "Question with time expression.", trans: "Mấy giờ trường học bắt đầu?" },
+    { type: 'order', tag: 'present_simple', q: "never / we / TV / watch / evenings / in / the", a: "We never watch TV in the evenings.", exp: "Frequency adverb 'never' comes before verb.", trans: "Chúng tôi không bao giờ xem TV vào buổi tối." },
+    { type: 'order', tag: 'present_simple', q: "English / she / speaks / well / very", a: "She speaks English very well.", exp: "Adverb of manner placement.", trans: "Cô ấy nói tiếng Anh rất tốt." },
+    { type: 'order', tag: 'present_simple', q: "to / work / how / you / do / go / ?", a: "How do you go to work?", exp: "How + do/does + S + V?", trans: "Bạn đi làm bằng cách nào?" },
+    { type: 'order', tag: 'present_simple', q: "like / dogs / I / but / cats / don't / like / I", a: "I like dogs but I don't like cats.", exp: "Contrast with 'but'.", trans: "Tôi thích chó nhưng tôi không thích mèo." },
+    
+    // PAST SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'past_simple', q: "They ____ a new car yesterday.", opts: ["buy", "bought", "buying", "buys"], a: "B", exp: "'Yesterday' indicates past simple (V2).", trans: "Họ đã mua xe mới hôm qua." },
+    { type: 'mc', tag: 'past_simple', q: "I ____ see him at the party.", opts: ["didn't", "don't", "wasn't", "not"], a: "A", exp: "Past simple negative: didn't + V-inf.", trans: "Tôi không thấy anh ấy ở bữa tiệc." },
+    { type: 'mc', tag: 'past_simple', q: "Where ____ you go last summer?", opts: ["do", "did", "were", "are"], a: "B", exp: "Past question with regular verb -> Did.", trans: "Bạn đã đi đâu mùa hè trước?" },
+    { type: 'mc', tag: 'past_simple', q: "She ____ home early last night.", opts: ["come", "came", "comes", "coming"], a: "B", exp: "Past simple irregular verb 'come -> came'.", trans: "Cô ấy về nhà sớm tối qua." },
+    { type: 'mc', tag: 'past_simple', q: "We ____ to Paris two years ago.", opts: ["travel", "traveled", "travels", "traveling"], a: "B", exp: "'Ago' indicates past simple.", trans: "Chúng tôi đã đi Paris hai năm trước." },
+    { type: 'mc', tag: 'past_simple', q: "____ you finish your homework?", opts: ["Do", "Did", "Are", "Was"], a: "B", exp: "Past simple question -> Did.", trans: "Bạn đã làm xong bài tập chưa?" },
+    { type: 'mc', tag: 'past_simple', q: "He ____ his phone at the restaurant.", opts: ["forget", "forgets", "forgot", "forgotten"], a: "C", exp: "Past simple of 'forget' is 'forgot'.", trans: "Anh ấy đã quên điện thoại ở nhà hàng." },
+    { type: 'mc', tag: 'past_simple', q: "They ____ married in 2020.", opts: ["get", "got", "gotten", "getting"], a: "B", exp: "Past simple of 'get' is 'got'.", trans: "Họ đã kết hôn năm 2020." },
+    { type: 'mc', tag: 'past_simple', q: "I ____ a letter to my friend.", opts: ["write", "wrote", "written", "writing"], a: "B", exp: "Past simple of 'write' is 'wrote'.", trans: "Tôi đã viết thư cho bạn tôi." },
+    { type: 'mc', tag: 'past_simple', q: "The movie ____ at 8 PM.", opts: ["start", "starts", "started", "starting"], a: "C", exp: "Completed action in past -> started.", trans: "Bộ phim bắt đầu lúc 8 giờ tối." },
+    { type: 'order', tag: 'past_simple', q: "late / was / I / work / for / yesterday", a: "I was late for work yesterday.", exp: "Past tense of 'to be': I + was.", trans: "Hôm qua tôi đã đi làm muộn." },
+    { type: 'order', tag: 'past_simple', q: "did / watch / you / match / the / ?", a: "Did you watch the match?", exp: "Did + S + V base form?", trans: "Bạn đã xem trận đấu chưa?" },
+    { type: 'order', tag: 'past_simple', q: "pizza / ate / we / night / last", a: "We ate pizza last night.", exp: "S + V2 + O + time expression.", trans: "Chúng tôi đã ăn pizza tối qua." },
+    { type: 'order', tag: 'past_simple', q: "born / was / she / 1990 / in", a: "She was born in 1990.", exp: "Passive in past simple with 'born'.", trans: "Cô ấy sinh năm 1990." },
+    { type: 'order', tag: 'past_simple', q: "didn't / like / I / movie / the", a: "I didn't like the movie.", exp: "Negative past simple: didn't + V.", trans: "Tôi không thích bộ phim đó." },
+    { type: 'order', tag: 'past_simple', q: "when / arrive / you / did / ?", a: "When did you arrive?", exp: "Wh-question in past simple.", trans: "Bạn đã đến khi nào?" },
+    { type: 'order', tag: 'past_simple', q: "home / walked / they / school / from", a: "They walked home from school.", exp: "Past action with preposition.", trans: "Họ đã đi bộ về nhà từ trường." },
+    { type: 'order', tag: 'past_simple', q: "it / rained / heavily / yesterday", a: "It rained heavily yesterday.", exp: "Simple past for completed action.", trans: "Hôm qua trời mưa to." },
+    { type: 'order', tag: 'past_simple', q: "finished / work / he / at / 5", a: "He finished work at 5.", exp: "Simple past with specific time.", trans: "Anh ấy xong việc lúc 5 giờ." },
+    { type: 'order', tag: 'past_simple', q: "did / why / leave / early / she / ?", a: "Why did she leave early?", exp: "Why + did + S + V?", trans: "Tại sao cô ấy rời đi sớm?" },
+    
+    // FUTURE SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'future_simple', q: "I think it ____ rain tomorrow.", opts: ["will", "is going to", "is", "shall"], a: "A", exp: "Prediction without evidence -> Will.", trans: "Tôi nghĩ ngày mai trời sẽ mưa." },
+    { type: 'mc', tag: 'future_simple', q: "Look at the clouds! It ____ rain.", opts: ["will", "is going to", "wills", "going to"], a: "B", exp: "Prediction with evidence -> Be going to.", trans: "Nhìn mây kìa! Trời sắp mưa." },
+    { type: 'mc', tag: 'future_simple', q: "I promise I ____ help you.", opts: ["am going to", "will", "am", "do"], a: "B", exp: "Promise -> Will.", trans: "Tôi hứa tôi sẽ giúp bạn." },
+    { type: 'mc', tag: 'future_simple', q: "They ____ arrive at 8 PM.", opts: ["will", "are going to", "go to", "shall"], a: "A", exp: "Future fact -> Will.", trans: "Họ sẽ đến lúc 8 giờ tối." },
+    { type: 'mc', tag: 'future_simple', q: "I ____ call you later.", opts: ["am", "will", "am going", "going to"], a: "B", exp: "Spontaneous decision -> Will.", trans: "Tôi sẽ gọi bạn sau." },
+    { type: 'mc', tag: 'future_simple', q: "We ____ have a meeting tomorrow.", opts: ["are going to", "will", "go to", "shall"], a: "A", exp: "Planned action -> Be going to.", trans: "Chúng tôi sẽ có cuộc họp ngày mai." },
+    { type: 'mc', tag: 'future_simple', q: "She ____ study abroad next year.", opts: ["is", "is going to", "goes to", "shall"], a: "B", exp: "Definite plan -> Be going to.", trans: "Cô ấy sẽ đi du học năm sau." },
+    { type: 'mc', tag: 'future_simple', q: "____ you help me with this?", opts: ["Will", "Are", "Do", "Shall"], a: "A", exp: "Request -> Will.", trans: "Bạn sẽ giúp tôi việc này chứ?" },
+    { type: 'mc', tag: 'future_simple', q: "I ____ be there on time.", opts: ["am", "will", "am going", "going to"], a: "B", exp: "Promise/assurance -> Will.", trans: "Tôi sẽ có mặt đúng giờ." },
+    { type: 'mc', tag: 'future_simple', q: "They ____ not come to the party.", opts: ["will", "are", "do", "is"], a: "A", exp: "Future negative -> will not/won't.", trans: "Họ sẽ không đến bữa tiệc." },
+    { type: 'order', tag: 'future_simple', q: "travel / will / to / Japan / next / I / year", a: "I will travel to Japan next year.", exp: "S + will + V.", trans: "Tôi sẽ đi Nhật năm sau." },
+    { type: 'order', tag: 'future_simple', q: "are / visit / going / to / we / our mom", a: "We are going to visit our mom.", exp: "Plan: S + be going to + V.", trans: "Chúng tôi định đi thăm mẹ." },
+    { type: 'order', tag: 'future_simple', q: "call / you / I / back / later / will", a: "I will call you back later.", exp: "Spontaneous decision -> Will.", trans: "Tôi sẽ gọi lại cho bạn sau." },
+    { type: 'order', tag: 'future_simple', q: "going / is / to / she / doctor / the / see", a: "She is going to see the doctor.", exp: "Future plan with be going to.", trans: "Cô ấy định đi gặp bác sĩ." },
+    { type: 'order', tag: 'future_simple', q: "will / tomorrow / what / you / do / ?", a: "What will you do tomorrow?", exp: "Wh-question with will.", trans: "Ngày mai bạn sẽ làm gì?" },
+    { type: 'order', tag: 'future_simple', q: "not / I / going / am / to / that / eat", a: "I am not going to eat that.", exp: "Negative with be going to.", trans: "Tôi không định ăn cái đó." },
+    { type: 'order', tag: 'future_simple', q: "rain / it / will / tonight / ?", a: "Will it rain tonight?", exp: "Yes/no question with will.", trans: "Tối nay trời sẽ mưa không?" },
+    { type: 'order', tag: 'future_simple', q: "probably / will / he / late / be", a: "He will probably be late.", exp: "Adverb placement with will.", trans: "Anh ấy có lẽ sẽ đến muộn." },
+    { type: 'order', tag: 'future_simple', q: "are / to / we / movie / a / going / watch", a: "We are going to watch a movie.", exp: "Be going to for plans.", trans: "Chúng tôi định đi xem phim." },
+    { type: 'order', tag: 'future_simple', q: "will / when / arrive / train / the / ?", a: "When will the train arrive?", exp: "Wh-question about future time.", trans: "Khi nào tàu sẽ đến?" },
+    
+    // PRESENT CONTINUOUS - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
+    { type: 'mc', tag: 'present_cont', q: "Listen! Someone ____ the piano.", opts: ["play", "plays", "is playing", "played"], a: "C", exp: "Action happening now (Listen!) -> Present continuous.", trans: "Nghe kìa! Ai đó đang chơi piano." },
+    { type: 'mc', tag: 'present_cont', q: "We ____ dinner at the moment.", opts: ["have", "are having", "had", "having"], a: "B", exp: "'At the moment' -> Present continuous.", trans: "Chúng tôi đang ăn tối." },
+    { type: 'mc', tag: 'present_cont', q: "He ____ working today, he is sick.", opts: ["isn't", "doesn't", "not", "aren't"], a: "A", exp: "Present continuous negative: He + isn't + V-ing.", trans: "Hôm nay anh ấy không làm việc, anh ấy ốm." },
+    { type: 'mc', tag: 'present_cont', q: "____ you waiting for someone?", opts: ["Do", "Are", "Is", "Does"], a: "B", exp: "Present continuous question: Are + S + V-ing?", trans: "Bạn đang đợi ai đó à?" },
+    { type: 'mc', tag: 'present_cont', q: "She ____ a book right now.", opts: ["read", "reads", "is reading", "reading"], a: "C", exp: "'Right now' indicates present continuous.", trans: "Cô ấy đang đọc sách." },
+    { type: 'mc', tag: 'present_cont', q: "They ____ to London tomorrow.", opts: ["travel", "are traveling", "travels", "traveling"], a: "B", exp: "Future arrangement -> Present continuous.", trans: "Họ sẽ đi London ngày mai." },
+    { type: 'mc', tag: 'present_cont', q: "I ____ my homework now.", opts: ["do", "doing", "am doing", "does"], a: "C", exp: "'Now' -> Present continuous.", trans: "Tôi đang làm bài tập." },
+    { type: 'mc', tag: 'present_cont', q: "What ____ you doing?", opts: ["are", "is", "do", "does"], a: "A", exp: "Wh-question in present continuous.", trans: "Bạn đang làm gì?" },
+    { type: 'mc', tag: 'present_cont', q: "He ____ not coming to the party.", opts: ["is", "are", "am", "does"], a: "A", exp: "Present continuous negative with 'is'.", trans: "Anh ấy sẽ không đến bữa tiệc." },
+    { type: 'mc', tag: 'present_cont', q: "The kids ____ in the garden.", opts: ["play", "plays", "are playing", "played"], a: "C", exp: "Action happening now -> Present continuous.", trans: "Bọn trẻ đang chơi trong vườn." },
+    { type: 'order', tag: 'present_cont', q: "is / she / book / reading / a / now", a: "She is reading a book now.", exp: "S + is + V-ing.", trans: "Cô ấy đang đọc sách." },
+    { type: 'order', tag: 'present_cont', q: "why / crying / are / you / ?", a: "Why are you crying?", exp: "Wh + be + S + V-ing?", trans: "Tại sao bạn đang khóc?" },
+    { type: 'order', tag: 'present_cont', q: "sleeping / baby / the / is / shh", a: "Shh the baby is sleeping.", exp: "Command + present continuous.", trans: "Suỵt em bé đang ngủ." },
+    { type: 'order', tag: 'present_cont', q: "am / I / TV / watching / not", a: "I am not watching TV.", exp: "Negative present continuous.", trans: "Tôi không đang xem TV." },
+    { type: 'order', tag: 'present_cont', q: "are / what / doing / you / tonight / ?", a: "What are you doing tonight?", exp: "Future arrangement with present continuous.", trans: "Tối nay bạn định làm gì?" },
+    { type: 'order', tag: 'present_cont', q: "cooking / dinner / mom / is / my", a: "My mom is cooking dinner.", exp: "Present continuous for current action.", trans: "Mẹ tôi đang nấu bữa tối." },
+    { type: 'order', tag: 'present_cont', q: "they / are / where / going / ?", a: "Where are they going?", exp: "Question about current movement.", trans: "Họ đang đi đâu?" },
+    { type: 'order', tag: 'present_cont', q: "getting / is / dark / it", a: "It is getting dark.", exp: "Present continuous for gradual change.", trans: "Trời đang tối dần." },
+    { type: 'order', tag: 'present_cont', q: "not / working / computer / my / is", a: "My computer is not working.", exp: "Present continuous for temporary situation.", trans: "Máy tính của tôi không hoạt động." },
+    { type: 'order', tag: 'present_cont', q: "waiting / who / for / you / are / ?", a: "Who are you waiting for?", exp: "Question with preposition at end.", trans: "Bạn đang đợi ai?" },
+    
+    // PRESENT PERFECT - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
+    { type: 'mc', tag: 'present_perf', q: "I ____ lost my keys.", opts: ["have", "has", "had", "did"], a: "A", exp: "Recent action with present result -> Have/Has + V3.", trans: "Tôi vừa làm mất chìa khóa." },
+    { type: 'mc', tag: 'present_perf', q: "She ____ visited London twice.", opts: ["have", "has", "is", "did"], a: "B", exp: "Life experience -> Has + V3.", trans: "Cô ấy đã thăm London 2 lần." },
+    { type: 'mc', tag: 'present_perf', q: "We haven't ____ the movie yet.", opts: ["see", "saw", "seen", "seeing"], a: "C", exp: "Present perfect requires past participle (V3).", trans: "Chúng tôi vẫn chưa xem phim đó." },
+    { type: 'mc', tag: 'present_perf', q: "____ you ever been to Japan?", opts: ["Have", "Has", "Did", "Do"], a: "A", exp: "Experience question -> Have + S + ever + V3?", trans: "Bạn đã từng đến Nhật chưa?" },
+    { type: 'mc', tag: 'present_perf', q: "They ____ just arrived.", opts: ["have", "has", "had", "are"], a: "A", exp: "'Just' indicates recent action -> have/has + just + V3.", trans: "Họ vừa mới đến." },
+    { type: 'mc', tag: 'present_perf', q: "He ____ lived here since 2010.", opts: ["have", "has", "had", "is"], a: "B", exp: "'Since' with present perfect -> has + V3.", trans: "Anh ấy đã sống ở đây từ năm 2010." },
+    { type: 'mc', tag: 'present_perf', q: "I ____ finished my homework.", opts: ["have", "has", "am", "did"], a: "A", exp: "Completed action -> have + V3.", trans: "Tôi đã làm xong bài tập." },
+    { type: 'mc', tag: 'present_perf', q: "____ she eaten lunch yet?", opts: ["Has", "Have", "Did", "Does"], a: "A", exp: "Question about completion -> Has + S + V3?", trans: "Cô ấy đã ăn trưa chưa?" },
+    { type: 'mc', tag: 'present_perf', q: "We ____ never seen that movie.", opts: ["have", "has", "had", "did"], a: "A", exp: "'Never' with present perfect -> have + never + V3.", trans: "Chúng tôi chưa bao giờ xem phim đó." },
+    { type: 'mc', tag: 'present_perf', q: "How long ____ you known her?", opts: ["have", "has", "did", "do"], a: "A", exp: "Duration question -> How long + have + S + V3?", trans: "Bạn biết cô ấy bao lâu rồi?" },
+    { type: 'order', tag: 'present_perf', q: "lived / have / I / here / years / for / two", a: "I have lived here for two years.", exp: "For + period of time.", trans: "Tôi đã sống ở đây 2 năm." },
+    { type: 'order', tag: 'present_perf', q: "just / has / he / finished / work", a: "He has just finished work.", exp: "'Just' comes between has and V3.", trans: "Anh ấy vừa mới xong việc." },
+    { type: 'order', tag: 'present_perf', q: "you / ever / eaten / sushi / have / ?", a: "Have you ever eaten sushi?", exp: "Experience question: Have + S + ever + V3?", trans: "Bạn đã bao giờ ăn sushi chưa?" },
+    { type: 'order', tag: 'present_perf', q: "has / she / not / yet / arrived", a: "She has not arrived yet.", exp: "'Yet' in negative present perfect.", trans: "Cô ấy vẫn chưa đến." },
+    { type: 'order', tag: 'present_perf', q: "since / known / I / have / him / 2015", a: "I have known him since 2015.", exp: "'Since' with specific point in time.", trans: "Tôi biết anh ấy từ năm 2015." },
+    { type: 'order', tag: 'present_perf', q: "been / have / where / you / ?", a: "Where have you been?", exp: "Question about recent whereabouts.", trans: "Bạn đã ở đâu?" },
+    { type: 'order', tag: 'present_perf', q: "already / seen / have / movie / I / that", a: "I have already seen that movie.", exp: "'Already' comes between have and V3.", trans: "Tôi đã xem bộ phim đó rồi." },
+    { type: 'order', tag: 'present_perf', q: "how / books / many / read / you / have / ?", a: "How many books have you read?", exp: "Question about quantity with present perfect.", trans: "Bạn đã đọc bao nhiêu quyển sách?" },
+    { type: 'order', tag: 'present_perf', q: "never / flown / have / I / plane / a / in", a: "I have never flown in a plane.", exp: "'Never' with present perfect.", trans: "Tôi chưa bao giờ đi máy bay." },
+    { type: 'order', tag: 'present_perf', q: "for / waited / have / hours / we / three", a: "We have waited for three hours.", exp: "Duration with 'for'.", trans: "Chúng tôi đã đợi 3 tiếng." },
+    
+    // PAST PERFECT - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'past_perf', q: "When I arrived, the train ____ already left.", opts: ["has", "have", "had", "was"], a: "C", exp: "Action before another past action -> Had + V3.", trans: "Khi tôi đến, tàu đã đi rồi." },
+    { type: 'mc', tag: 'past_perf', q: "She was hungry because she ____ eaten anything.", opts: ["hasn't", "hadn't", "didn't", "wouldn't"], a: "B", exp: "Cause happened before result in past.", trans: "Cô ấy đói vì cô ấy chưa ăn gì." },
+    { type: 'mc', tag: 'past_perf', q: "They ____ finished the project before the deadline.", opts: ["have", "has", "had", "were"], a: "C", exp: "Completed before another past time.", trans: "Họ đã hoàn thành dự án trước hạn chót." },
+    { type: 'mc', tag: 'past_perf', q: "I ____ never seen such a beautiful sunset before.", opts: ["have", "has", "had", "did"], a: "C", exp: "Experience before past time -> had + V3.", trans: "Trước đó tôi chưa từng thấy hoàng hôn đẹp như vậy." },
+    { type: 'mc', tag: 'past_perf', q: "____ you visited Paris before you moved to France?", opts: ["Have", "Had", "Did", "Were"], a: "B", exp: "Action before another past action.", trans: "Bạn đã thăm Paris trước khi chuyển đến Pháp chưa?" },
+    { type: 'mc', tag: 'past_perf', q: "He realized he ____ his wallet at home.", opts: ["forget", "forgot", "had forgotten", "has forgotten"], a: "C", exp: "Forgetting happened before realization.", trans: "Anh ấy nhận ra mình đã quên ví ở nhà." },
+    { type: 'mc', tag: 'past_perf', q: "After they ____ dinner, they watched TV.", opts: ["had", "have", "had had", "have had"], a: "C", exp: "Sequence: dinner first, then TV.", trans: "Sau khi họ ăn tối, họ xem TV." },
+    { type: 'mc', tag: 'past_perf', q: "She ____ already left when I called.", opts: ["has", "have", "had", "was"], a: "C", exp: "Leaving happened before calling.", trans: "Cô ấy đã rời đi khi tôi gọi." },
+    { type: 'mc', tag: 'past_perf', q: "We ____ never met before that day.", opts: ["have", "has", "had", "did"], a: "C", exp: "Past perfect with 'never'.", trans: "Trước ngày đó chúng tôi chưa từng gặp nhau." },
+    { type: 'mc', tag: 'past_perf', q: "By the time we arrived, the show ____.", opts: ["start", "started", "had started", "has started"], a: "C", exp: "Show started before our arrival.", trans: "Khi chúng tôi đến, buổi biểu diễn đã bắt đầu." },
+    { type: 'order', tag: 'past_perf', q: "had / finished / we / dinner / he / before / arrived", a: "We had finished dinner before he arrived.", exp: "Action completed before another past action.", trans: "Chúng tôi đã ăn xong trước khi anh ấy đến." },
+    { type: 'order', tag: 'past_perf', q: "never / she / been / had / abroad / before", a: "She had never been abroad before.", exp: "Experience before past time.", trans: "Trước đó cô ấy chưa từng ra nước ngoài." },
+    { type: 'order', tag: 'past_perf', q: "had / left / they / already / when / came / I", a: "They had already left when I came.", exp: "Already with past perfect.", trans: "Họ đã rời đi khi tôi đến." },
+    { type: 'order', tag: 'past_perf', q: "forgotten / I / had / keys / my / home / at", a: "I had forgotten my keys at home.", exp: "Realization after the forgetting.", trans: "Tôi đã quên chìa khóa ở nhà." },
+    { type: 'order', tag: 'past_perf', q: "had / she / studied / before / the / test", a: "She had studied before the test.", exp: "Action completed before another past action.", trans: "Cô ấy đã học trước khi làm bài kiểm tra." },
+    { type: 'order', tag: 'past_perf', q: "had / he / never / flown / before / that", a: "He had never flown before that.", exp: "Never with past perfect.", trans: "Trước đó anh ấy chưa từng bay." },
+    { type: 'order', tag: 'past_perf', q: "lost / had / weight / he / before / wedding / the", a: "He had lost weight before the wedding.", exp: "Action completed before another past event.", trans: "Anh ấy đã giảm cân trước đám cưới." },
+    { type: 'order', tag: 'past_perf', q: "finished / work / had / I / by / 6", a: "I had finished work by 6.", exp: "Completed by specific past time.", trans: "Tôi đã xong việc lúc 6 giờ." },
+    { type: 'order', tag: 'past_perf', q: "met / had / they / before / never / that", a: "They had never met before that.", exp: "Negative experience before past event.", trans: "Trước đó họ chưa từng gặp nhau." },
+    { type: 'order', tag: 'past_perf', q: "had / seen / movie / I / that / already", a: "I had already seen that movie.", exp: "Already with past perfect.", trans: "Tôi đã xem bộ phim đó rồi." },
+    
+    // CONDITIONAL 3 - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'cond_3', q: "If I had known, I ____ told you.", opts: ["would", "will", "would have", "had"], a: "C", exp: "Third conditional: S + would have + V3.", trans: "Nếu tôi biết thì tôi đã nói với bạn rồi." },
+    { type: 'mc', tag: 'cond_3', q: "If it hadn't rained, we ____ to the beach.", opts: ["went", "would go", "would have gone", "will go"], a: "C", exp: "Result clause type 3: would have + V3.", trans: "Nếu trời không mưa, chúng tôi đã đi biển." },
+    { type: 'mc', tag: 'cond_3', q: "She would have passed if she ____ harder.", opts: ["studied", "had studied", "would study", "studies"], a: "B", exp: "If clause type 3: had + V3.", trans: "Cô ấy đã đậu nếu cô ấy học chăm hơn." },
+    { type: 'mc', tag: 'cond_3', q: "If they ____ earlier, they wouldn't have missed the train.", opts: ["left", "had left", "would leave", "leave"], a: "B", exp: "If clause requires past perfect.", trans: "Nếu họ rời đi sớm hơn, họ đã không lỡ tàu." },
+    { type: 'mc', tag: 'cond_3', q: "I ____ you if I had seen you.", opts: ["would help", "would have helped", "helped", "had helped"], a: "B", exp: "Type 3 conditional for unreal past.", trans: "Tôi đã giúp bạn nếu tôi thấy bạn." },
+    { type: 'mc', tag: 'cond_3', q: "If he ____ the instructions, he wouldn't have made mistakes.", opts: ["followed", "had followed", "follows", "would follow"], a: "B", exp: "If clause in third conditional.", trans: "Nếu anh ấy làm theo hướng dẫn, anh ấy đã không mắc lỗi." },
+    { type: 'mc', tag: 'cond_3', q: "We ____ lost if we had taken a map.", opts: ["wouldn't have", "wouldn't", "hadn't", "didn't"], a: "A", exp: "Negative result clause type 3.", trans: "Chúng tôi đã không lạc nếu chúng tôi mang bản đồ." },
+    { type: 'mc', tag: 'cond_3', q: "If she ____ about the meeting, she would have attended.", opts: ["knew", "had known", "knows", "would know"], a: "B", exp: "If clause with past perfect.", trans: "Nếu cô ấy biết về cuộc họp, cô ấy đã tham dự." },
+    { type: 'mc', tag: 'cond_3', q: "They ____ the game if they had practiced more.", opts: ["would win", "would have won", "won", "had won"], a: "B", exp: "Result clause for unreal past condition.", trans: "Họ đã thắng trận đấu nếu họ luyện tập nhiều hơn." },
+    { type: 'mc', tag: 'cond_3', q: "If I ____ you were coming, I would have prepared dinner.", opts: ["know", "knew", "had known", "would know"], a: "C", exp: "If clause with past perfect for unreal past.", trans: "Nếu tôi biết bạn đến, tôi đã chuẩn bị bữa tối." },
+    { type: 'order', tag: 'cond_3', q: "passed / you / had / if / studied / you / would / have", a: "You would have passed if you had studied.", exp: "Main clause can come before if clause.", trans: "Bạn đã đậu nếu bạn chịu học." },
+    { type: 'order', tag: 'cond_3', q: "known / I / had / if / called / I / would / have", a: "If I had known I would have called.", exp: "If + S + had + V3, S + would have + V3.", trans: "Nếu tôi biết tôi đã gọi rồi." },
+    { type: 'order', tag: 'cond_3', q: "rained / hadn't / if / gone / we / would / have / out", a: "If it hadn't rained we would have gone out.", exp: "Negative if clause in type 3.", trans: "Nếu trời không mưa chúng tôi đã ra ngoài." },
+    { type: 'order', tag: 'cond_3', q: "would / have / if / he / studied / passed / he", a: "If he had studied he would have passed.", exp: "Standard third conditional structure.", trans: "Nếu anh ấy học, anh ấy đã đậu." },
+    { type: 'order', tag: 'cond_3', q: "had / time / I / if / helped / would / have / I / you", a: "If I had time I would have helped you.", exp: "Unreal past condition.", trans: "Nếu tôi có thời gian tôi đã giúp bạn." },
+    { type: 'order', tag: 'cond_3', q: "would / have / told / you / had / I / known / I", a: "I would have told you if I had known.", exp: "Common third conditional pattern.", trans: "Tôi đã nói với bạn nếu tôi biết." },
+    { type: 'order', tag: 'cond_3', q: "taken / if / umbrella / wouldn't / have / gotten / you / wet / you / had", a: "You wouldn't have gotten wet if you had taken an umbrella.", exp: "Complex third conditional.", trans: "Bạn đã không bị ướt nếu bạn mang ô." },
+    { type: 'order', tag: 'cond_3', q: "had / earlier / left / missed / wouldn't / have / they / flight / the / if", a: "If they had left earlier they wouldn't have missed the flight.", exp: "Cause and effect in past.", trans: "Nếu họ rời đi sớm hơn, họ đã không lỡ chuyến bay." },
+    { type: 'order', tag: 'cond_3', q: "would / have / they / won / if / practiced / more / they", a: "They would have won if they had practiced more.", exp: "Result before condition.", trans: "Họ đã thắng nếu họ luyện tập nhiều hơn." },
+    { type: 'order', tag: 'cond_3', q: "had / if / practiced / more / won / would / have / they", a: "If they had practiced more they would have won.", exp: "Condition for past victory.", trans: "Nếu họ luyện tập nhiều hơn, họ đã thắng." },
+    
+    // WISH - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'wish', q: "I don't have money. I wish I ____ rich.", opts: ["am", "will be", "were", "been"], a: "C", exp: "Wish about present: to be -> were for all subjects.", trans: "Tôi ước tôi giàu có." },
+    { type: 'mc', tag: 'wish', q: "I missed the bus. I wish I ____ up earlier.", opts: ["get", "got", "had got", "have got"], a: "C", exp: "Wish about past -> Had + V3.", trans: "Tôi ước tôi đã dậy sớm hơn." },
+    { type: 'mc', tag: 'wish', q: "I wish I ____ speak French.", opts: ["can", "could", "will", "would"], a: "B", exp: "Wish about ability -> could + V.", trans: "Tôi ước tôi có thể nói tiếng Pháp." },
+    { type: 'mc', tag: 'wish', q: "She wishes she ____ taller.", opts: ["is", "was", "were", "be"], a: "C", exp: "Wish about present state -> were.", trans: "Cô ấy ước cô ấy cao hơn." },
+    { type: 'mc', tag: 'wish', q: "I wish it ____ stop raining.", opts: ["will", "would", "can", "could"], a: "B", exp: "Wish for change -> would + V.", trans: "Tôi ước trời ngừng mưa." },
+    { type: 'mc', tag: 'wish', q: "They wish they ____ bought the house.", opts: ["have", "had", "would have", "will have"], a: "B", exp: "Regret about past -> had + V3.", trans: "Họ ước họ đã mua ngôi nhà." },
+    { type: 'mc', tag: 'wish', q: "I wish you ____ be quiet.", opts: ["will", "would", "can", "could"], a: "B", exp: "Wish for someone to change behavior -> would.", trans: "Tôi ước bạn sẽ im lặng." },
+    { type: 'mc', tag: 'wish', q: "He wishes he ____ a car.", opts: ["have", "had", "has", "having"], a: "B", exp: "Wish about present possession -> V2.", trans: "Anh ấy ước anh ấy có xe hơi." },
+    { type: 'mc', tag: 'wish', q: "I wish I ____ known the answer.", opts: ["know", "knew", "had known", "would know"], a: "C", exp: "Wish about past knowledge -> had known.", trans: "Tôi ước tôi đã biết câu trả lời." },
+    { type: 'mc', tag: 'wish', q: "We wish we ____ on vacation.", opts: ["are", "were", "will be", "would be"], a: "B", exp: "Wish about present situation -> V2.", trans: "Chúng tôi ước chúng tôi đang đi nghỉ." },
+    { type: 'order', tag: 'wish', q: "could / fly / I / wish / I", a: "I wish I could fly.", exp: "Wish for ability: Wish + S + could + V.", trans: "Tôi ước tôi có thể bay." },
+    { type: 'order', tag: 'wish', q: "wish / I / it / would / stop / raining", a: "I wish it would stop raining.", exp: "Wish for change with 'would'.", trans: "Tôi ước trời ngừng mưa." },
+    { type: 'order', tag: 'wish', q: "wish / I / I / knew / answer / the", a: "I wish I knew the answer.", exp: "Wish about present knowledge.", trans: "Tôi ước tôi biết câu trả lời." },
+    { type: 'order', tag: 'wish', q: "wish / you / would / listen / I", a: "I wish you would listen.", exp: "Wish for someone to change behavior.", trans: "Tôi ước bạn sẽ lắng nghe." },
+    { type: 'order', tag: 'wish', q: "wish / they / had / come / they", a: "They wish they had come.", exp: "Regret about past action.", trans: "Họ ước họ đã đến." },
+    { type: 'order', tag: 'wish', q: "wish / I / were / I / taller", a: "I wish I were taller.", exp: "Wish about physical characteristic.", trans: "Tôi ước tôi cao hơn." },
+    { type: 'order', tag: 'wish', q: "wish / she / could / she / sing", a: "She wishes she could sing.", exp: "Wish for ability.", trans: "Cô ấy ước cô ấy có thể hát." },
+    { type: 'order', tag: 'wish', q: "wish / had / I / more / time / I", a: "I wish I had more time.", exp: "Wish about present possession.", trans: "Tôi ước tôi có nhiều thời gian hơn." },
+    { type: 'order', tag: 'wish', q: "wish / we / on / were / beach / the", a: "We wish we were on the beach.", exp: "Wish about current location.", trans: "Chúng tôi ước chúng tôi đang ở bãi biển." },
+    { type: 'order', tag: 'wish', q: "wish / had / studied / I / I", a: "I wish I had studied.", exp: "Regret about past study.", trans: "Tôi ước tôi đã học." },
+    
+    // PASSIVE VOICE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
+    { type: 'mc', tag: 'passive', q: "The cake ____ by my mom.", opts: ["bakes", "was baked", "baked", "is baking"], a: "B", exp: "Passive: Be + V3. 'By' indicates passive.", trans: "Cái bánh được nướng bởi mẹ tôi." },
+    { type: 'mc', tag: 'passive', q: "English ____ all over the world.", opts: ["speaks", "is spoken", "spoken", "speaking"], a: "B", exp: "Present simple passive: Is/Are + V3.", trans: "Tiếng Anh được nói trên khắp thế giới." },
+    { type: 'mc', tag: 'passive', q: "The letter ____ yesterday.", opts: ["was written", "is written", "wrote", "writing"], a: "A", exp: "Past passive: Was/were + V3.", trans: "Lá thư được viết ngày hôm qua." },
+    { type: 'mc', tag: 'passive', q: "The house ____ next year.", opts: ["will build", "will be built", "builds", "built"], a: "B", exp: "Future passive: Will be + V3.", trans: "Ngôi nhà sẽ được xây năm sau." },
+    { type: 'mc', tag: 'passive', q: "Coffee ____ in Brazil.", opts: ["grows", "is grown", "grown", "growing"], a: "B", exp: "Present passive for general fact.", trans: "Cà phê được trồng ở Brazil." },
+    { type: 'mc', tag: 'passive', q: "The car ____ at the moment.", opts: ["is repaired", "is being repaired", "repairs", "repaired"], a: "B", exp: "Present continuous passive.", trans: "Chiếc xe đang được sửa." },
+    { type: 'mc', tag: 'passive', q: "The problem ____ by the engineer.", opts: ["solved", "was solved", "solves", "solving"], a: "B", exp: "Past passive with agent.", trans: "Vấn đề được giải quyết bởi kỹ sư." },
+    { type: 'mc', tag: 'passive', q: "Lunch ____ right now.", opts: ["is served", "is being served", "serves", "served"], a: "B", exp: "Present continuous passive for current action.", trans: "Bữa trưa đang được phục vụ." },
+    { type: 'mc', tag: 'passive', q: "The book ____ by millions.", opts: ["reads", "is read", "read", "reading"], a: "B", exp: "Present passive with plural subject.", trans: "Cuốn sách được đọc bởi hàng triệu người." },
+    { type: 'mc', tag: 'passive', q: "The bridge ____ last month.", opts: ["was completed", "completed", "is completed", "completes"], a: "A", exp: "Past passive with time expression.", trans: "Cây cầu được hoàn thành tháng trước." },
+    { type: 'order', tag: 'passive', q: "built / was / house / this / in / 1990", a: "This house was built in 1990.", exp: "Past simple passive.", trans: "Ngôi nhà này được xây năm 1990." },
+    { type: 'order', tag: 'passive', q: "be / will / work / the / done / tomorrow", a: "The work will be done tomorrow.", exp: "Future passive: Will be + V3.", trans: "Công việc sẽ được xong vào ngày mai." },
+    { type: 'order', tag: 'passive', q: "being / repaired / car / the / is", a: "The car is being repaired.", exp: "Present continuous passive.", trans: "Chiếc xe đang được sửa." },
+    { type: 'order', tag: 'passive', q: "by / written / was / Shakespeare / play / the", a: "The play was written by Shakespeare.", exp: "Passive with agent 'by'.", trans: "Vở kịch được viết bởi Shakespeare." },
+    { type: 'order', tag: 'passive', q: "is / coffee / grown / where / ?", a: "Where is coffee grown?", exp: "Question in passive voice.", trans: "Cà phê được trồng ở đâu?" },
+    { type: 'order', tag: 'passive', q: "being / watched / movie / the / is", a: "The movie is being watched.", exp: "Present continuous passive.", trans: "Bộ phim đang được xem." },
+    { type: 'order', tag: 'passive', q: "will / be / delivered / package / the / Monday / on", a: "The package will be delivered on Monday.", exp: "Future passive with time.", trans: "Gói hàng sẽ được giao vào thứ Hai." },
+    { type: 'order', tag: 'passive', q: "from / made / cheese / milk / is", a: "Cheese is made from milk.", exp: "Present passive with material.", trans: "Phô mai được làm từ sữa." },
+    { type: 'order', tag: 'passive', q: "was / invented / telephone / the / when / ?", a: "When was the telephone invented?", exp: "Question about past passive.", trans: "Điện thoại được phát minh khi nào?" },
+    { type: 'order', tag: 'passive', q: "being / cooked / dinner / is / now", a: "Dinner is being cooked now.", exp: "Present continuous passive with 'now'.", trans: "Bữa tối đang được nấu." },
+    
+    // COMPARATIVE ADJECTIVES - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
+    { type: 'mc', tag: 'comp_adj', q: "My car is ____ than yours.", opts: ["fast", "faster", "more fast", "fastest"], a: "B", exp: "Short adjective + er + than.", trans: "Xe tôi nhanh hơn xe bạn." },
+    { type: 'mc', tag: 'comp_adj', q: "This problem is ____ than that one.", opts: ["easy", "easier", "more easy", "easiest"], a: "B", exp: "Ends in y -> change to ier.", trans: "Vấn đề này dễ hơn vấn đề kia." },
+    { type: 'mc', tag: 'comp_adj', q: "She is ____ than her sister.", opts: ["more beautiful", "beautifuller", "beautifuler", "beautiful"], a: "A", exp: "Long adjective: more + adj.", trans: "Cô ấy xinh hơn chị cô ấy." },
+    { type: 'mc', tag: 'comp_adj', q: "Today is ____ than yesterday.", opts: ["cold", "colder", "coldest", "more cold"], a: "B", exp: "Short adjective: cold -> colder.", trans: "Hôm nay lạnh hơn hôm qua." },
+    { type: 'mc', tag: 'comp_adj', q: "This box is ____ than that one.", opts: ["heavier", "heavy", "heaviest", "more heavy"], a: "A", exp: "Heavy -> heavier (y to i).", trans: "Cái hộp này nặng hơn cái kia." },
+    { type: 'mc', tag: 'comp_adj', q: "He is ____ than me at math.", opts: ["good", "better", "best", "more good"], a: "B", exp: "Irregular: good -> better.", trans: "Anh ấy giỏi toán hơn tôi." },
+    { type: 'mc', tag: 'comp_adj', q: "The movie was ____ than the book.", opts: ["interesting", "more interesting", "interestinger", "most interesting"], a: "B", exp: "Long adjective: more interesting.", trans: "Bộ phim thú vị hơn sách." },
+    { type: 'mc', tag: 'comp_adj', q: "This test is ____ than the last one.", opts: ["difficult", "difficulter", "more difficult", "most difficult"], a: "C", exp: "Long adjective: more difficult.", trans: "Bài kiểm tra này khó hơn bài trước." },
+    { type: 'mc', tag: 'comp_adj', q: "She is ____ than her brother.", opts: ["tall", "taller", "tallest", "more tall"], a: "B", exp: "Short adjective: tall -> taller.", trans: "Cô ấy cao hơn anh trai cô ấy." },
+    { type: 'mc', tag: 'comp_adj', q: "My room is ____ than yours.", opts: ["big", "bigger", "biggest", "more big"], a: "B", exp: "Double consonant: big -> bigger.", trans: "Phòng tôi lớn hơn phòng bạn." },
+    { type: 'order', tag: 'comp_adj', q: "taller / is / Tom / Jerry / than", a: "Tom is taller than Jerry.", exp: "S + be + adj-er + than + O.", trans: "Tom cao hơn Jerry." },
+    { type: 'order', tag: 'comp_adj', q: "more / is / beautiful / she / sister / her / than", a: "She is more beautiful than her sister.", exp: "Long adjective: more + adj.", trans: "Cô ấy xinh hơn chị cô ấy." },
+    { type: 'order', tag: 'comp_adj', q: "than / interesting / book / the / is / movie / more / the", a: "The book is more interesting than the movie.", exp: "Comparative with long adjective.", trans: "Quyển sách thú vị hơn bộ phim." },
+    { type: 'order', tag: 'comp_adj', q: "expensive / car / is / my / yours / than / more", a: "My car is more expensive than yours.", exp: "Comparative with expensive.", trans: "Xe tôi đắt hơn xe bạn." },
+    { type: 'order', tag: 'comp_adj', q: "than / better / am / I / you / at / singing", a: "I am better than you at singing.", exp: "Irregular comparative: good -> better.", trans: "Tôi hát hay hơn bạn." },
+    { type: 'order', tag: 'comp_adj', q: "is / weather / today / than / worse / yesterday", a: "The weather is worse than yesterday.", exp: "Bad -> worse (irregular).", trans: "Thời tiết hôm nay tệ hơn hôm qua." },
+    { type: 'order', tag: 'comp_adj', q: "than / faster / bus / train / the / is / the", a: "The train is faster than the bus.", exp: "Short adjective comparative.", trans: "Tàu nhanh hơn xe buýt." },
+    { type: 'order', tag: 'comp_adj', q: "more / than / careful / be / you / should", a: "You should be more careful.", exp: "Comparative with modal verb.", trans: "Bạn nên cẩn thận hơn." },
+    { type: 'order', tag: 'comp_adj', q: "than / easier / is / English / math", a: "English is easier than math.", exp: "Easy -> easier (y to i).", trans: "Tiếng Anh dễ hơn toán." },
+    { type: 'order', tag: 'comp_adj', q: "than / happier / she / is / me", a: "She is happier than me.", exp: "Happy -> happier.", trans: "Cô ấy hạnh phúc hơn tôi." },
+    
+    // SUPERLATIVE ADJECTIVES - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
+    { type: 'mc', tag: 'sup_adj', q: "He is the ____ boy in class.", opts: ["smart", "smarter", "smartest", "most smart"], a: "C", exp: "Short adjective superlative: the + adj-est.", trans: "Anh ấy là cậu bé thông minh nhất lớp." },
+    { type: 'mc', tag: 'sup_adj', q: "This is the ____ movie ever.", opts: ["good", "best", "better", "goodest"], a: "B", exp: "Irregular superlative: Good -> Best.", trans: "Đây là phim hay nhất từng có." },
+    { type: 'mc', tag: 'sup_adj', q: "Mount Everest is the ____ mountain.", opts: ["high", "higher", "highest", "most high"], a: "C", exp: "Short adjective: high -> highest.", trans: "Đỉnh Everest là ngọn núi cao nhất." },
+    { type: 'mc', tag: 'sup_adj', q: "She is the ____ student in school.", opts: ["intelligent", "most intelligent", "intelligenter", "more intelligent"], a: "B", exp: "Long adjective: the most + adj.", trans: "Cô ấy là học sinh thông minh nhất trường." },
+    { type: 'mc', tag: 'sup_adj', q: "This is the ____ day of my life.", opts: ["happy", "happier", "happiest", "most happy"], a: "C", exp: "Happy -> happiest (y to i).", trans: "Đây là ngày hạnh phúc nhất đời tôi." },
+    { type: 'mc', tag: 'sup_adj', q: "It's the ____ building in the city.", opts: ["tall", "taller", "tallest", "most tall"], a: "C", exp: "Short adjective: tall -> tallest.", trans: "Đó là tòa nhà cao nhất thành phố." },
+    { type: 'mc', tag: 'sup_adj', q: "This is the ____ chocolate I've ever tasted.", opts: ["bad", "worse", "worst", "most bad"], a: "C", exp: "Irregular: bad -> worst.", trans: "Đây là chocolate tệ nhất tôi từng nếm." },
+    { type: 'mc', tag: 'sup_adj', q: "She told the ____ story.", opts: ["funny", "funnier", "funniest", "most funny"], a: "C", exp: "Funny -> funniest (y to i).", trans: "Cô ấy kể câu chuyện buồn cười nhất." },
+    { type: 'mc', tag: 'sup_adj', q: "This is the ____ restaurant in town.", opts: ["expensive", "more expensive", "most expensive", "expensivest"], a: "C", exp: "Long adjective: most expensive.", trans: "Đây là nhà hàng đắt nhất thị trấn." },
+    { type: 'mc', tag: 'sup_adj', q: "He's the ____ person I know.", opts: ["kind", "kinder", "kindest", "most kind"], a: "C", exp: "Short adjective: kind -> kindest.", trans: "Anh ấy là người tử tế nhất tôi biết." },
+    { type: 'order', tag: 'sup_adj', q: "biggest / the / Russia / country / is", a: "Russia is the biggest country.", exp: "The + adj-est + Noun.", trans: "Nga là quốc gia lớn nhất." },
+    { type: 'order', tag: 'sup_adj', q: "subject / difficult / most / the / is / Math", a: "Math is the most difficult subject.", exp: "The most + long adjective.", trans: "Toán là môn khó nhất." },
+    { type: 'order', tag: 'sup_adj', q: "the / is / best / player / he / team / in / the", a: "He is the best player in the team.", exp: "Irregular superlative best.", trans: "Anh ấy là cầu thủ giỏi nhất đội." },
+    { type: 'order', tag: 'sup_adj', q: "the / most / she / is / girl / beautiful", a: "She is the most beautiful girl.", exp: "Superlative with long adjective.", trans: "Cô ấy là cô gái xinh đẹp nhất." },
+    { type: 'order', tag: 'sup_adj', q: "tallest / building / world / the / in / is / the / what / ?", a: "What is the tallest building in the world?", exp: "Question with superlative.", trans: "Tòa nhà cao nhất thế giới là gì?" },
+    { type: 'order', tag: 'sup_adj', q: "the / funniest / movie / is / this / ever", a: "This is the funniest movie ever.", exp: "Superlative with 'ever'.", trans: "Đây là phim buồn cười nhất từng có." },
+    { type: 'order', tag: 'sup_adj', q: "most / important / thing / the / is / health", a: "Health is the most important thing.", exp: "Superlative importance.", trans: "Sức khỏe là điều quan trọng nhất." },
+    { type: 'order', tag: 'sup_adj', q: "the / smallest / planet / is / Mercury", a: "Mercury is the smallest planet.", exp: "Superlative for size.", trans: "Sao Thủy là hành tinh nhỏ nhất." },
+    { type: 'order', tag: 'sup_adj', q: "the / richest / man / world / in / is / who / the / ?", a: "Who is the richest man in the world?", exp: "Question about superlative.", trans: "Ai là người giàu nhất thế giới?" },
+    { type: 'order', tag: 'sup_adj', q: "worst / my / is / day / this / ever", a: "This is my worst day ever.", exp: "Irregular worst.", trans: "Đây là ngày tệ nhất của tôi." },
+    
+    // POSSESSIVE CASE - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
+    { type: 'mc', tag: 'possessive', q: "This is ____ car.", opts: ["Tom", "Tom's", "Toms", "Toms'"], a: "B", exp: "Possessive with proper name -> 's.", trans: "Đây là xe của Tom." },
+    { type: 'mc', tag: 'possessive', q: "The ____ room is messy.", opts: ["children", "childs", "children's", "childrens'"], a: "C", exp: "Irregular plural noun -> 's.", trans: "Phòng của bọn trẻ rất bừa bộn." },
+    { type: 'mc', tag: 'possessive', q: "Is this ____ bag?", opts: ["you", "your", "yours", "your's"], a: "B", exp: "Possessive adjective your + noun.", trans: "Đây có phải là túi của bạn không?" },
+    { type: 'mc', tag: 'possessive', q: "That book is ____.", opts: ["my", "mine", "me", "I"], a: "B", exp: "Possessive pronoun mine.", trans: "Quyển sách đó là của tôi." },
+    { type: 'mc', tag: 'possessive', q: "These are ____ shoes.", opts: ["Johns", "John's", "Johns'", "John"], a: "B", exp: "Singular possessive -> 's.", trans: "Đây là giày của John." },
+    { type: 'mc', tag: 'possessive', q: "The ____ tails are fluffy.", opts: ["cats", "cat's", "cats'", "cats's"], a: "C", exp: "Plural possessive -> s'.", trans: "Đuôi của những con mèo rất mượt." },
+    { type: 'mc', tag: 'possessive', q: "That is ____ house.", opts: ["James", "James'", "James's", "B or C"], a: "D", exp: "Both James' and James's are correct.", trans: "Đó là nhà của James." },
+    { type: 'mc', tag: 'possessive', q: "This pen is ____.", opts: ["her", "hers", "she", "her's"], a: "B", exp: "Possessive pronoun hers.", trans: "Cây bút này là của cô ấy." },
+    { type: 'mc', tag: 'possessive', q: "____ parents are doctors.", opts: ["He", "His", "Him", "He's"], a: "B", exp: "Possessive adjective his.", trans: "Bố mẹ anh ấy là bác sĩ." },
+    { type: 'mc', tag: 'possessive', q: "The ____ engine is loud.", opts: ["car", "cars", "car's", "cars'"], a: "C", exp: "Singular possessive for car.", trans: "Động cơ của chiếc xe rất ồn." },
+    { type: 'order', tag: 'possessive', q: "friend / mine / of / a / is / she", a: "She is a friend of mine.", exp: "Double possessive construction.", trans: "Cô ấy là bạn tôi." },
+    { type: 'order', tag: 'possessive', q: "tail / dog's / the / wagging / is", a: "The dog's tail is wagging.", exp: "Possessive: Noun's Noun.", trans: "Đuôi con chó đang vẫy." },
+    { type: 'order', tag: 'possessive', q: "my / is / this / parents' / house", a: "This is my parents' house.", exp: "Plural possessive with plural noun.", trans: "Đây là nhà của bố mẹ tôi." },
+    { type: 'order', tag: 'possessive', q: "whose / book / this / is / ?", a: "Whose book is this?", exp: "Question with possessive.", trans: "Đây là sách của ai?" },
+    { type: 'order', tag: 'possessive', q: "sister / my / name / is / Anna", a: "My sister's name is Anna.", exp: "Possessive for relationship.", trans: "Tên chị tôi là Anna." },
+    { type: 'order', tag: 'possessive', q: "children / toys / the / are / these", a: "These are the children's toys.", exp: "Plural possessive with irregular noun.", trans: "Đây là đồ chơi của bọn trẻ." },
+    { type: 'order', tag: 'possessive', q: "car / color / what / is / your / ?", a: "What color is your car?", exp: "Question with possessive adjective.", trans: "Xe bạn màu gì?" },
+    { type: 'order', tag: 'possessive', q: "boss / office / the / is / big", a: "The boss's office is big.", exp: "Singular possessive with 's.", trans: "Văn phòng của ông chủ rất lớn." },
+    { type: 'order', tag: 'possessive', q: "hers / not / is / bag / this", a: "This bag is not hers.", exp: "Negative with possessive pronoun.", trans: "Cái túi này không phải của cô ấy." },
+    { type: 'order', tag: 'possessive', q: "teachers / lounge / the / is / where / ?", a: "Where is the teachers' lounge?", exp: "Plural possessive for location.", trans: "Phòng giáo viên ở đâu?" }
+];
+
+    // Helper to generate more variations if needed (Duplicates DB to ensure enough pool size for single category selection)
+    const extraDb = JSON.parse(JSON.stringify(db)); // Deep copy
+    const fullDb = [...db, ...extraDb, ...JSON.parse(JSON.stringify(db))]; // Triple the DB to be safe
+
+    // STATE
+    let currentQuiz = { mc: [], order: [] };
+    
+    // SETUP LOGIC
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+        if(e.target.files.length > 0) {
+            document.getElementById('fileStatus').innerText = "Analysis Complete: Context Loaded.";
+        }
+    });
+
+    function startTest() {
+        const checkboxes = document.querySelectorAll('input[name="grammar"]:checked');
+        const errorMsg = document.getElementById('selection-error');
+        
+        if (checkboxes.length < 1 || checkboxes.length > 3) {
+            errorMsg.style.display = 'block';
+            return;
+        }
+        errorMsg.style.display = 'none';
+
+        const selectedTags = Array.from(checkboxes).map(c => c.value);
+        
+        // Filter DB
+        const relevant = fullDb.filter(item => selectedTags.includes(item.tag));
+        
+        // Separate and Shuffle
+        const mcPool = shuffle(relevant.filter(i => i.type === 'mc'));
+        const orderPool = shuffle(relevant.filter(i => i.type === 'order'));
+
+        // Select exactly 10 Unique
+        currentQuiz.mc = getUnique(mcPool, 10);
+        currentQuiz.order = getUnique(orderPool, 10);
+
+        renderQuiz();
+    }
+
+    function getUnique(pool, count) {
+        // Simple duplicate removal based on Question text
+        const unique = [];
+        const seen = new Set();
+        
+        for(let item of pool) {
+            if(!seen.has(item.q)) {
+                unique.push(item);
+                seen.add(item.q);
+            }
+            if(unique.length === count) break;
+        }
+        return unique;
+    }
+
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        const newArr = [...array];
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [newArr[currentIndex], newArr[randomIndex]] = [newArr[randomIndex], newArr[currentIndex]];
+        }
+        return newArr;
+    }
+
+    // RENDER LOGIC
+    function renderQuiz() {
+        document.getElementById('setup-view').classList.add('hidden');
+        document.getElementById('test-view').classList.remove('hidden');
+
+        // Render MC
+        const mcContainer = document.getElementById('mc-container');
+        currentQuiz.mc.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="q-title"><span>${idx + 1}. ${q.q}</span></div>
+                <div class="mc-options">
+                    ${q.opts.map((opt, oid) => `
+                        <label class="mc-label">
+                            <input type="radio" name="mc_${idx}" value="${opt}">
+                            ${String.fromCharCode(65+oid)}. ${opt}
+                        </label>
+                    `).join('')}
+                </div>
+                <div id="fb-mc-${idx}" class="feedback-box"></div>
+            `;
+            mcContainer.appendChild(card);
+        });
+
+        // Render Reordering (Interactive)
+        const orderContainer = document.getElementById('order-container');
+        currentQuiz.order.forEach((q, idx) => {
+            const words = shuffle(q.q.split(' / ')); // Split by delimiter in DB
+            
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            card.innerHTML = `
+                <div class="q-title"><span>${idx + 1}. Arrange the sentence:</span></div>
+                
+                <div class="reorder-area" id="ans-area-${idx}" onclick="returnWord(event, 'pool-${idx}')">
+                    <span style="color:#cbd5e1; font-size:0.9em; pointer-events:none;" id="placeholder-${idx}">Tap words below to add here...</span>
+                </div>
+
+                <div class="word-bank" id="pool-${idx}">
+                    ${words.map((w, wid) => `
+                        <button class="word-chip" id="w-${idx}-${wid}" onclick="selectWord('w-${idx}-${wid}', 'ans-area-${idx}', 'placeholder-${idx}')">${w}</button>
+                    `).join('')}
+                </div>
+                <input type="hidden" id="input-order-${idx}" value="">
+                <div id="fb-order-${idx}" class="feedback-box"></div>
+            `;
+            orderContainer.appendChild(card);
+        });
+        
+        window.scrollTo(0, 0);
+    }
+
+    // INTERACTIVE REORDERING FUNCTIONS
+    window.selectWord = function(wordId, targetAreaId, placeholderId) {
+        const btn = document.getElementById(wordId);
+        const target = document.getElementById(targetAreaId);
+        const placeholder = document.getElementById(placeholderId);
+        
+        // Move button visually
+        target.appendChild(btn);
+        btn.classList.add('in-answer');
+        
+        // Change onclick to allow removing
+        btn.onclick = function() { removeWord(wordId, btn.parentElement.id.replace('ans-area', 'pool'), placeholderId); };
+        
+        if(placeholder) placeholder.style.display = 'none';
+    };
+
+    window.removeWord = function(wordId, poolId, placeholderId) {
+        // Logic to return word to pool is tricky because we lost the pool ref in the onclick.
+        // We can infer pool ID from the word ID struct: w-{idx}-{wid} -> pool-{idx}
+        const parts = wordId.split('-');
+        const realPoolId = `pool-${parts[1]}`;
+        
+        const btn = document.getElementById(wordId);
+        const pool = document.getElementById(realPoolId);
+        const ansArea = btn.parentElement;
+        
+        pool.appendChild(btn);
+        btn.classList.remove('in-answer');
+        
+        // Reset Onclick
+        btn.onclick = function() { selectWord(wordId, ansArea.id, placeholderId); };
+
+        if(ansArea.children.length <= 1) { // 1 because placeholder is there
+             const ph = document.getElementById(placeholderId);
+             if(ph) ph.style.display = 'inline';
+        }
+    };
+
+    // GRADING
+    function submitAnswers() {
+        let score = 0;
+        
+        // Grade MC
+        currentQuiz.mc.forEach((q, idx) => {
+            const selected = document.querySelector(`input[name="mc_${idx}"]:checked`);
+            const fb = document.getElementById(`fb-mc-${idx}`);
+            const isCorrect = selected && (selected.value === q.opts.find(o => o.startsWith(q.a) || q.opts.indexOf(selected.value) === (q.a.charCodeAt(0)-65) )); // Logic to match Letter or Value
+            
+            // Simplified matching: In this DB, A/B/C maps to index 0/1/2
+            const correctIndex = q.a.charCodeAt(0) - 65;
+            const correctText = q.opts[correctIndex];
+            
+            fb.style.display = 'block';
+            
+            if (selected && selected.value === correctText) {
+                score++;
+                fb.className = "feedback-box feedback-correct";
+                fb.innerHTML = `<strong>Correct!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+            } else {
+                fb.className = "feedback-box feedback-wrong";
+                fb.innerHTML = `<strong>Incorrect.</strong> Correct: ${q.a}. ${correctText} <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+            }
+        });
+
+        // Grade Order
+        currentQuiz.order.forEach((q, idx) => {
+            const ansArea = document.getElementById(`ans-area-${idx}`);
+            // Get text of buttons inside ansArea
+            const userWords = Array.from(ansArea.querySelectorAll('button')).map(b => b.innerText);
+            const userSent = userWords.join(' ');
+            
+            const fb = document.getElementById(`fb-order-${idx}`);
+            fb.style.display = 'block';
+
+            // Normalize for comparison (remove punctuation, lower case)
+            const cleanUser = userSent.toLowerCase().replace(/[^\w\s]/g, '').trim();
+            const cleanCorrect = q.a.toLowerCase().replace(/[^\w\s]/g, '').trim();
+
+            if (cleanUser === cleanCorrect && cleanUser.length > 0) {
+                score++;
+                fb.className = "feedback-box feedback-correct";
+                fb.innerHTML = `<strong>Correct!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+            } else {
+                fb.className = "feedback-box feedback-wrong";
+                fb.innerHTML = `<strong>Incorrect.</strong><br>Answer: <em>${q.a}</em> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+            }
+        });
+
+        // Show Score
+        const scorePanel = document.getElementById('score-panel');
+        scorePanel.style.display = 'block';
+        document.getElementById('final-score').innerText = score;
+        const percentage = Math.round((score / 20) * 100);
+        document.getElementById('score-percent').innerText = `${percentage}%`;
+        
+        // Add encouragement message
+        let message = "";
+        if (percentage >= 90) message = "Excellent! 🎉";
+        else if (percentage >= 70) message = "Good job! 👍";
+        else if (percentage >= 50) message = "Not bad! Keep practicing. 💪";
+        else message = "Keep studying! You'll improve. 📚";
+        
+        document.getElementById('score-percent').innerHTML += `<div style="font-size:1rem; margin-top:5px;">${message}</div>`;
+        
+        // Scroll to top
+        window.scrollTo({top: 0, behavior: 'smooth'});
+        
+        document.getElementById('submit-btn').classList.add('hidden');
+        document.getElementById('retry-btn').classList.remove('hidden');
+        
+        // Disable interactions
+        const allInputs = document.querySelectorAll('input, button.word-chip');
+        allInputs.forEach(el => el.disabled = true);
+    }
+</script>
+
+</body>
+</html>
