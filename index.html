@@ -3,24 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grammar with Be Heard</title>
+    <title>Be Heard | Grammar Master</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --secondary: #ec4899;
-            --success: #10b981;
-            --error: #ef4444;
-            --bg: #f9fafb;
+            --primary: #031383;
+            --primary-light: #1a2a9e;
+            --accent: #FFD700; /* Sunny Gold for game buttons */
+            --accent-hover: #ffc400;
+            --success: #2ecc71;
+            --error: #e74c3c;
+            --bg: #f0f7ff;
             --card: #ffffff;
-            --text-main: #1f2937;
-            --text-light: #6b7280;
-            --border: #e5e7eb;
+            --text-main: #031383;
+            --text-light: #5a6b8d;
+            --border: #d1dae5;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             background-color: var(--bg);
+            background-image: radial-gradient(#d1dae5 2px, transparent 2px);
+            background-size: 30px 30px;
             color: var(--text-main);
             margin: 0;
             padding: 20px;
@@ -31,133 +39,161 @@
             max-width: 900px;
             margin: 0 auto;
             background: var(--card);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 20px 0px rgba(3, 19, 131, 0.1);
+            border: 4px solid var(--primary);
         }
 
         h1 {
             text-align: center;
             color: var(--primary);
-            margin-bottom: 30px;
-            font-size: 2rem;
+            margin-bottom: 5px;
+            font-size: 2.8rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
         }
 
-        h2 {
-            border-left: 5px solid var(--secondary);
-            padding-left: 15px;
-            margin-top: 40px;
-            color: var(--text-main);
+        .subtitle {
+            text-align: center;
+            color: var(--text-light);
+            font-weight: 600;
+            margin-bottom: 35px;
+            font-size: 1.1rem;
         }
 
-        /* Setup Section */
-        .section {
-            background: #fff;
-            padding: 20px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            margin-bottom: 20px;
+        /* Mission Selection Section */
+        .selection-box {
+            background: #f8fbff;
+            padding: 30px;
+            border: 3px solid var(--border);
+            border-radius: 25px;
+            margin-bottom: 25px;
+        }
+
+        .selection-box h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .grid-checkboxes {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
             gap: 15px;
-            margin: 20px 0;
+            margin: 25px 0;
         }
 
         .checkbox-wrapper {
             display: flex;
             align-items: center;
-            padding: 10px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            padding: 15px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 18px;
             cursor: pointer;
             transition: all 0.2s;
+            font-weight: 700;
+            color: var(--primary-light);
         }
 
         .checkbox-wrapper:hover {
-            background-color: #eef2ff;
             border-color: var(--primary);
+            background-color: #f0f3ff;
+            transform: translateY(-2px);
         }
 
         .checkbox-wrapper input {
-            margin-right: 10px;
-            transform: scale(1.2);
+            margin-right: 12px;
+            accent-color: var(--primary);
+            transform: scale(1.4);
         }
 
-        /* Buttons */
+        /* Buttons (3D Bouncy Style) */
         .btn {
-            background-color: var(--primary);
-            color: white;
+            background-color: var(--accent);
+            color: var(--primary);
             border: none;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 8px;
+            padding: 20px 40px;
+            font-size: 1.4rem;
+            font-weight: 800;
+            border-radius: 50px;
             cursor: pointer;
             width: 100%;
-            transition: background 0.3s;
-            margin-top: 20px;
+            transition: all 0.1s;
+            box-shadow: 0 8px 0px #b28900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
         }
 
         .btn:hover {
-            background-color: var(--primary-hover);
+            background-color: var(--accent-hover);
+            transform: translateY(2px);
+            box-shadow: 0 6px 0px #b28900;
         }
 
-        /* Question Blocks */
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0px #b28900;
+        }
+
+        /* Question Cards */
         .question-card {
             background: white;
-            padding: 20px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 25px;
+            border: 3px solid var(--border);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: border-color 0.3s;
         }
+
+        .question-card:hover { border-color: var(--primary); }
 
         .q-title {
             font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: space-between;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary);
         }
 
-        /* MC Styles */
+        /* Multiple Choice */
         .mc-options {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
+            gap: 15px;
         }
 
         .mc-label {
             display: flex;
             align-items: center;
-            padding: 12px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 15px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            font-weight: 600;
         }
 
         .mc-label:hover {
-            background-color: #f3f4f6;
+            border-color: var(--primary);
+            background-color: #f4f7ff;
         }
 
-        .mc-label input {
-            margin-right: 10px;
-        }
-
-        /* Reordering Interactive Styles */
+        /* Reordering Area */
         .reorder-area {
-            background-color: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            border-radius: 8px;
-            min-height: 60px;
-            padding: 10px;
+            background-color: #fcfdfe;
+            border: 3px dashed var(--primary);
+            border-radius: 20px;
+            min-height: 80px;
+            padding: 20px;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 12px;
             margin-bottom: 15px;
             align-items: center;
         }
@@ -165,101 +201,93 @@
         .word-bank {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 12px;
             padding: 10px 0;
         }
 
         .word-chip {
             background-color: white;
-            border: 1px solid var(--primary);
+            border: 2px solid var(--primary);
             color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: 700;
             cursor: pointer;
-            user-select: none;
             transition: all 0.2s;
-            box-shadow: 0 2px 2px rgba(0,0,0,0.05);
+            box-shadow: 0 5px 0 var(--primary);
         }
 
         .word-chip:hover {
-            background-color: var(--primary);
-            color: white;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 0 var(--primary);
         }
 
         .word-chip.in-answer {
             background-color: var(--primary);
             color: white;
+            box-shadow: none;
         }
 
-        /* Results & Feedback */
+        /* Feedback & Score */
+        .score-panel {
+            background: linear-gradient(135deg, var(--primary), #4a90e2);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 5px solid var(--accent);
+            display: none;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
         .feedback-box {
             margin-top: 15px;
-            padding: 15px;
-            border-radius: 8px;
+            padding: 20px;
+            border-radius: 18px;
             display: none;
-            animation: fadeIn 0.5s;
+            font-weight: 600;
         }
 
-        .feedback-correct {
-            background-color: #d1fae5;
-            border: 1px solid var(--success);
-            color: #064e3b;
-        }
-
-        .feedback-wrong {
-            background-color: #fee2e2;
-            border: 1px solid var(--error);
-            color: #7f1d1d;
-        }
+        .feedback-correct { background: #e8fcf0; border: 2px solid var(--success); color: #1e6b3e; }
+        .feedback-wrong { background: #fff1f1; border: 2px solid var(--error); color: #912424; }
 
         .explanation-text {
             font-size: 0.95rem;
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px solid rgba(0,0,0,0.1);
-        }
-
-        .score-panel {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 30px;
-            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(0,0,0,0.1);
+            color: #444;
+            font-style: italic;
         }
 
         .hidden { display: none; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         @media (max-width: 600px) {
             .mc-options { grid-template-columns: 1fr; }
-            .container { padding: 15px; }
+            .container { padding: 20px; }
+            h1 { font-size: 2rem; }
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>🇬🇧 Master English Grammar with Be Heard</h1>
+    <h1>🚀 Grammar Master</h1>
+    <p class="subtitle">Ready to level up your English skills?</p>
 
     <div id="setup-view">
-        <div class="section">
-            <h3>📂 Are you ready?</h3>
-            <p class="text-light">Chọn các điểm ngữ pháp bạn muốn học bên dưới nhé</p>
-            <input id="fileInput" accept=".txt,.docx">
-            <div id="fileStatus" style="color: var(--success); font-size: 0.9em; margin-top: 5px;"></div>
-        </div>
-
-        <div class="section">
-            <h3>✅ Select Topics (Max 3)</h3>
-            <p style="color: var(--error); display:none;" id="selection-error">Please select between 1 and 3 topics.</p>
+        <div class="selection-box">
+            <h3>🎯 Choose Your Missions</h3>
+            <p style="color: var(--text-light); font-weight: 600;">Pick 1 to 3 topics to generate your custom test:</p>
+            
+            <p style="color: var(--error); font-weight: 800; display:none; text-align:center;" id="selection-error">⚠️ Please select 1 to 3 topics!</p>
+            
             <div class="grid-checkboxes">
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_simple"> Present Simple</label>
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="past_simple"> Past Simple</label>
@@ -270,36 +298,41 @@
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="cond_3"> Conditional Type 3</label>
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="wish"> Wish Sentences</label>
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="passive"> Passive Voice</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="comp_adj"> Comparative Adjectives</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="sup_adj"> Superlative Adjectives</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="comp_adj"> Comparative</label>
+                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="sup_adj"> Superlative</label>
                 <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="possessive"> Possessive Case</label>
             </div>
-            <button class="btn" onclick="startTest()">Generate Test</button>
+            
+            <button class="btn" onclick="startTest()">Start Adventure! 🎮</button>
         </div>
     </div>
 
     <div id="test-view" class="hidden">
         <div id="score-panel" class="score-panel">
-            <h2 style="color:white; border:none; margin:0;">Score: <span id="final-score"></span>/20</h2>
-            <div id="score-percent" style="font-size: 1.5rem; margin-top: 10px;"></div>
+            <h2 style="color:white; border:none; margin:0; justify-content: center; font-size: 1.8rem;">Quest Completed! 🏆</h2>
+            <div id="final-score" style="font-size: 1.5rem; margin-top: 10px;">Score: 0/20</div>
+            <div id="score-percent" style="font-size: 3rem; font-weight: 800; margin-top: 10px; color: var(--accent);">0%</div>
+            <div id="encouragement" style="font-size: 1.2rem; margin-top: 10px; font-weight: 600;"></div>
         </div>
 
         <div id="quiz-content">
-            <h2>Part 1: Multiple Choice (10 Questions)</h2>
+            <h2 style="margin-top:0; color: var(--primary);">Part 1: Multiple Choice</h2>
             <div id="mc-container"></div>
 
-            <h2>Part 2: Sentence Reordering (10 Questions)</h2>
-            <p class="text-light">Tap the words in the correct order to build the sentence.</p>
+            <h2 style="color: var(--primary); margin-top: 40px;">Part 2: Sentence Reordering</h2>
+            <p style="font-weight: 600; color: var(--text-light); margin-bottom: 20px;">Tap the words in the correct order to build the sentence.</p>
             <div id="order-container"></div>
         </div>
 
-        <button class="btn" id="submit-btn" onclick="submitAnswers()">Submit Answers</button>
-        <button class="btn hidden" id="retry-btn" style="background-color: var(--text-main);" onclick="location.reload()">Create New Test</button>
+        <button class="btn" id="submit-btn" onclick="submitAnswers()">Finish & Review ✨</button>
+        <button class="btn hidden" id="retry-btn" style="background-color: var(--primary); color: white; box-shadow: 0 8px 0px #010a4d;" onclick="location.reload()">New Quest 🔄</button>
     </div>
 </div>
 
 <script>
-    // --- DATABASE (Expanded to ensure uniqueness) ---
+    /* --- DATABASE --- 
+       Lưu ý: Bạn hãy thêm đầy đủ các câu hỏi vào mảng db này theo cấu trúc bên dưới.
+    */
     const db = [
     // PRESENT SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
     { type: 'mc', tag: 'present_simple', q: "He ____ his teeth twice a day.", opts: ["brush", "brushes", "brushing", "is brush"], a: "B", exp: "Động từ tận cùng bằng 'sh' + chủ ngữ số ít -> thêm 'es'.", trans: "Anh ấy đánh răng hai lần một ngày." },
@@ -330,7 +363,7 @@
     { type: 'mc', tag: 'past_simple', q: "She ____ home early last night.", opts: ["come", "came", "comes", "coming"], a: "B", exp: "Bất quy tắc: come -> came.", trans: "Cô ấy về nhà sớm tối qua." },
     { type: 'mc', tag: 'past_simple', q: "We ____ to Paris two years ago.", opts: ["travel", "traveled", "travels", "traveling"], a: "B", exp: "Dấu hiệu 'ago' -> dùng V2/ed.", trans: "Chúng tôi đã đi du lịch Paris hai năm trước." },
     { type: 'mc', tag: 'past_simple', q: "____ the weather good yesterday?", opts: ["Did", "Was", "Were", "Is"], a: "B", exp: "Câu hỏi với tính từ (good), chủ ngữ số ít -> dùng 'Was'. Không dùng 'Did' vì không có động từ thường.", trans: "Hôm qua thời tiết có tốt không?" },
-    { type: 'mc', tag: 'past_simple', q: "He ____ his phone at the restaurant.", opts: ["forget", "forgets", "forgot", "forgotten"], a: "C", exp: "Bất quy tắc: forget -> forgot.", trans: "Anh ấy đã quên điện thoại ở nhà hàng." },
+    { type: 'mc', tag: 'past_simple', q: "He ____ his phone at the restaurant.", opts: ["leave", "leaves", "left", "leaved"], a: "C", exp: "Bất quy tắc: leave -> left.", trans: "Anh ấy đã để quên điện thoại ở nhà hàng." },
     { type: 'mc', tag: 'past_simple', q: "They ____ married in 2020.", opts: ["get", "got", "gotten", "getting"], a: "B", exp: "Sự việc đã kết thúc trong quá khứ (2020). Bất quy tắc: get -> got.", trans: "Họ đã kết hôn năm 2020." },
     { type: 'mc', tag: 'past_simple', q: "I ____ a letter to my friend last week.", opts: ["write", "wrote", "written", "writing"], a: "B", exp: "Bất quy tắc: write -> wrote.", trans: "Tôi đã viết thư cho bạn tôi tuần trước." },
     { type: 'mc', tag: 'past_simple', q: "The movie ____ at 8 PM and finished at 10 PM.", opts: ["start", "starts", "started", "starting"], a: "C", exp: "Hành động đã hoàn thành trong quá khứ.", trans: "Bộ phim đã bắt đầu lúc 8 giờ và kết thúc lúc 10 giờ tối." },
@@ -474,7 +507,7 @@
     { type: 'order', tag: 'wish', q: "wish / I / were / I / taller", a: "I wish I were taller.", exp: "Wish about physical characteristic.", trans: "Tôi ước tôi cao hơn." },
     { type: 'order', tag: 'wish', q: "wishes / she / could / she / sing / better", a: "She wishes she could sing better.", exp: "Wish for ability.", trans: "Cô ấy ước cô ấy có thể hát hay hơn." },
     { type: 'order', tag: 'wish', q: "wish / had / I / more / time / I", a: "I wish I had more time.", exp: "Wish about present possession.", trans: "Tôi ước tôi có nhiều thời gian hơn." },
-    { type: 'order', tag: 'wish', q: "wish / we / on / were / beach / the", a: "We wish we were on the beach.", exp: "Wish about current location.", trans: "Chúng tôi ước chúng tôi đang ở bãi biển." },
+    { type: 'order', tag: 'wish', q: "wish / we / on / We / were / beach / the", a: "We wish we were on the beach.", exp: "Wish about current location.", trans: "Chúng tôi ước chúng tôi đang ở bãi biển." },
     { type: 'order', tag: 'wish', q: "wish / had / studied / I / harder / I", a: "I wish I had studied harder.", exp: "Regret about past study.", trans: "Tôi ước tôi đã học chăm chỉ hơn." },
     
     // PASSIVE VOICE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
@@ -558,27 +591,18 @@
     { type: 'order', tag: 'possessive', q: "tail / dog's / the / wagging / is", a: "The dog's tail is wagging.", exp: "Sở hữu cách: Cái đuôi của con chó.", trans: "Đuôi con chó đang vẫy." },
     { type: 'order', tag: 'possessive', q: "my / is / this / parents' / house", a: "This is my parents' house.", exp: "Parents là số nhiều có 's' nên chỉ thêm dấu nháy đơn.", trans: "Đây là nhà của bố mẹ tôi." },
     { type: 'order', tag: 'possessive', q: "whose / book / this / is / ?", a: "Whose book is this?", exp: "Whose dùng để hỏi về sự sở hữu.", trans: "Đây là sách của ai?" },
-    { type: 'order', tag: 'possessive', q: "sister / my / name / is / Anna", a: "My sister's name is Anna.", exp: "Sở hữu cách cho mối quan hệ: Tên của chị tôi.", trans: "Tên chị tôi là Anna." },
-    { type: 'order', tag: 'possessive', q: "children / toys / my / are / these", a: "These are my children's toys.", exp: "Children (số nhiều) + 's + toys.", trans: "Đây là đồ chơi của bọn trẻ con tôi." },
+    { type: 'order', tag: 'possessive', q: "sister's / My / name / is / Anna", a: "My sister's name is Anna.", exp: "Sở hữu cách cho mối quan hệ: Tên của chị tôi.", trans: "Tên chị tôi là Anna." },
+    { type: 'order', tag: 'possessive', q: "children's / toys / my / are / these", a: "These are my children's toys.", exp: "Children (số nhiều) + 's + toys.", trans: "Đây là đồ chơi của bọn trẻ con tôi." },
     { type: 'order', tag: 'possessive', q: "car / color / what / is / your / ?", a: "What color is your car?", exp: "Tính từ sở hữu 'your' bổ nghĩa cho 'car'.", trans: "Xe bạn màu gì?" },
-    { type: 'order', tag: 'possessive', q: "boss / office / My / is / big", a: "My boss's office is big.", exp: "Văn phòng của ông chủ (số ít).", trans: "Văn phòng của ông chủ tôi rất lớn." },
+    { type: 'order', tag: 'possessive', q: "boss's / office / My / is / big", a: "My boss's office is big.", exp: "Văn phòng của ông chủ (số ít).", trans: "Văn phòng của ông chủ tôi rất lớn." },
     { type: 'order', tag: 'possessive', q: "hers / not / is / bag / this", a: "This bag is not hers.", exp: "Sử dụng đại từ sở hữu 'hers' đứng một mình.", trans: "Cái túi này không phải của cô ấy." },
-    { type: 'order', tag: 'possessive', q: "teachers / lounge / the / is / where / ?", a: "Where is the teachers' lounge?", exp: "Phòng của (nhiều) giáo viên: Teachers + dấu nháy đơn.", trans: "Phòng giáo viên ở đâu?" }
+    { type: 'order', tag: 'possessive', q: "teachers' / lounge / the / is / where / ?", a: "Where is the teachers' lounge?", exp: "Phòng của (nhiều) giáo viên: Teachers + dấu nháy đơn.", trans: "Phòng giáo viên ở đâu?" }
 ];
 
-    // Helper to generate more variations if needed (Duplicates DB to ensure enough pool size for single category selection)
-    const extraDb = JSON.parse(JSON.stringify(db)); // Deep copy
-    const fullDb = [...db, ...extraDb, ...JSON.parse(JSON.stringify(db))]; // Triple the DB to be safe
+    // Để đảm bảo có đủ 10 câu mỗi loại, code này sẽ nhân bản DB nếu DB của bạn còn ít.
+    const fullDb = [...db, ...JSON.parse(JSON.stringify(db)), ...JSON.parse(JSON.stringify(db))]; 
 
-    // STATE
     let currentQuiz = { mc: [], order: [] };
-    
-    // SETUP LOGIC
-    document.getElementById('fileInput').addEventListener('change', (e) => {
-        if(e.target.files.length > 0) {
-            document.getElementById('fileStatus').innerText = "Analysis Complete: Context Loaded.";
-        }
-    });
 
     function startTest() {
         const checkboxes = document.querySelectorAll('input[name="grammar"]:checked');
@@ -586,20 +610,18 @@
         
         if (checkboxes.length < 1 || checkboxes.length > 3) {
             errorMsg.style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
             return;
         }
         errorMsg.style.display = 'none';
 
         const selectedTags = Array.from(checkboxes).map(c => c.value);
-        
-        // Filter DB
         const relevant = fullDb.filter(item => selectedTags.includes(item.tag));
         
-        // Separate and Shuffle
         const mcPool = shuffle(relevant.filter(i => i.type === 'mc'));
         const orderPool = shuffle(relevant.filter(i => i.type === 'order'));
 
-        // Select exactly 10 Unique
+        // Chọn tối đa 10 câu mỗi loại
         currentQuiz.mc = getUnique(mcPool, 10);
         currentQuiz.order = getUnique(orderPool, 10);
 
@@ -607,10 +629,8 @@
     }
 
     function getUnique(pool, count) {
-        // Simple duplicate removal based on Question text
         const unique = [];
         const seen = new Set();
-        
         for(let item of pool) {
             if(!seen.has(item.q)) {
                 unique.push(item);
@@ -632,18 +652,16 @@
         return newArr;
     }
 
-    // RENDER LOGIC
     function renderQuiz() {
         document.getElementById('setup-view').classList.add('hidden');
         document.getElementById('test-view').classList.remove('hidden');
 
-        // Render MC
         const mcContainer = document.getElementById('mc-container');
         currentQuiz.mc.forEach((q, idx) => {
             const card = document.createElement('div');
             card.className = 'question-card';
             card.innerHTML = `
-                <div class="q-title"><span>${idx + 1}. ${q.q}</span></div>
+                <div class="q-title"><span>#${idx + 1}. ${q.q}</span></div>
                 <div class="mc-options">
                     ${q.opts.map((opt, oid) => `
                         <label class="mc-label">
@@ -657,148 +675,104 @@
             mcContainer.appendChild(card);
         });
 
-        // Render Reordering (Interactive)
         const orderContainer = document.getElementById('order-container');
         currentQuiz.order.forEach((q, idx) => {
-            const words = shuffle(q.q.split(' / ')); // Split by delimiter in DB
-            
+            const words = shuffle(q.q.split(' / ')); 
             const card = document.createElement('div');
             card.className = 'question-card';
-            
             card.innerHTML = `
-                <div class="q-title"><span>${idx + 1}. Arrange the sentence:</span></div>
-                
-                <div class="reorder-area" id="ans-area-${idx}" onclick="returnWord(event, 'pool-${idx}')">
-                    <span style="color:#cbd5e1; font-size:0.9em; pointer-events:none;" id="placeholder-${idx}">Tap words below to add here...</span>
+                <div class="q-title"><span>#${idx + 1}. Arrange the words correctly:</span></div>
+                <div class="reorder-area" id="ans-area-${idx}">
+                    <span style="color:#cbd5e1; font-size:0.9em;" id="placeholder-${idx}">Click words below...</span>
                 </div>
-
                 <div class="word-bank" id="pool-${idx}">
                     ${words.map((w, wid) => `
                         <button class="word-chip" id="w-${idx}-${wid}" onclick="selectWord('w-${idx}-${wid}', 'ans-area-${idx}', 'placeholder-${idx}')">${w}</button>
                     `).join('')}
                 </div>
-                <input type="hidden" id="input-order-${idx}" value="">
                 <div id="fb-order-${idx}" class="feedback-box"></div>
             `;
             orderContainer.appendChild(card);
         });
-        
-        window.scrollTo(0, 0);
+        window.scrollTo({top: 0, behavior: 'smooth'});
     }
 
-    // INTERACTIVE REORDERING FUNCTIONS
     window.selectWord = function(wordId, targetAreaId, placeholderId) {
         const btn = document.getElementById(wordId);
         const target = document.getElementById(targetAreaId);
         const placeholder = document.getElementById(placeholderId);
-        
-        // Move button visually
         target.appendChild(btn);
         btn.classList.add('in-answer');
-        
-        // Change onclick to allow removing
-        btn.onclick = function() { removeWord(wordId, btn.parentElement.id.replace('ans-area', 'pool'), placeholderId); };
-        
+        btn.onclick = function() { removeWord(wordId, placeholderId); };
         if(placeholder) placeholder.style.display = 'none';
     };
 
-    window.removeWord = function(wordId, poolId, placeholderId) {
-        // Logic to return word to pool is tricky because we lost the pool ref in the onclick.
-        // We can infer pool ID from the word ID struct: w-{idx}-{wid} -> pool-{idx}
+    window.removeWord = function(wordId, placeholderId) {
         const parts = wordId.split('-');
         const realPoolId = `pool-${parts[1]}`;
-        
         const btn = document.getElementById(wordId);
         const pool = document.getElementById(realPoolId);
         const ansArea = btn.parentElement;
-        
         pool.appendChild(btn);
         btn.classList.remove('in-answer');
-        
-        // Reset Onclick
         btn.onclick = function() { selectWord(wordId, ansArea.id, placeholderId); };
-
-        if(ansArea.children.length <= 1) { // 1 because placeholder is there
+        if(ansArea.querySelectorAll('.word-chip').length === 0) {
              const ph = document.getElementById(placeholderId);
              if(ph) ph.style.display = 'inline';
         }
     };
 
-    // GRADING
     function submitAnswers() {
         let score = 0;
-        
-        // Grade MC
+        const totalItems = currentQuiz.mc.length + currentQuiz.order.length;
+
         currentQuiz.mc.forEach((q, idx) => {
             const selected = document.querySelector(`input[name="mc_${idx}"]:checked`);
             const fb = document.getElementById(`fb-mc-${idx}`);
-            const isCorrect = selected && (selected.value === q.opts.find(o => o.startsWith(q.a) || q.opts.indexOf(selected.value) === (q.a.charCodeAt(0)-65) )); // Logic to match Letter or Value
-            
-            // Simplified matching: In this DB, A/B/C maps to index 0/1/2
             const correctIndex = q.a.charCodeAt(0) - 65;
             const correctText = q.opts[correctIndex];
-            
             fb.style.display = 'block';
-            
             if (selected && selected.value === correctText) {
                 score++;
                 fb.className = "feedback-box feedback-correct";
-                fb.innerHTML = `<strong>Correct!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+                fb.innerHTML = `🌟 <strong>Great! Correct.</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
             } else {
                 fb.className = "feedback-box feedback-wrong";
-                fb.innerHTML = `<strong>Incorrect.</strong> Correct: ${q.a}. ${correctText} <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+                fb.innerHTML = `❌ <strong>Not quite.</strong> Correct is: <b>${q.a}. ${correctText}</b> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
             }
         });
 
-        // Grade Order
         currentQuiz.order.forEach((q, idx) => {
             const ansArea = document.getElementById(`ans-area-${idx}`);
-            // Get text of buttons inside ansArea
-            const userWords = Array.from(ansArea.querySelectorAll('button')).map(b => b.innerText);
+            const userWords = Array.from(ansArea.querySelectorAll('.word-chip')).map(b => b.innerText);
             const userSent = userWords.join(' ');
-            
             const fb = document.getElementById(`fb-order-${idx}`);
             fb.style.display = 'block';
-
-            // Normalize for comparison (remove punctuation, lower case)
             const cleanUser = userSent.toLowerCase().replace(/[^\w\s]/g, '').trim();
             const cleanCorrect = q.a.toLowerCase().replace(/[^\w\s]/g, '').trim();
-
             if (cleanUser === cleanCorrect && cleanUser.length > 0) {
                 score++;
                 fb.className = "feedback-box feedback-correct";
-                fb.innerHTML = `<strong>Correct!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+                fb.innerHTML = `🌟 <strong>Perfect!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
             } else {
                 fb.className = "feedback-box feedback-wrong";
-                fb.innerHTML = `<strong>Incorrect.</strong><br>Answer: <em>${q.a}</em> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
+                fb.innerHTML = `❌ <strong>Incorrect.</strong> Correct answer: <em>"${q.a}"</em> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
             }
         });
 
-        // Show Score
         const scorePanel = document.getElementById('score-panel');
         scorePanel.style.display = 'block';
-        document.getElementById('final-score').innerText = score;
-        const percentage = Math.round((score / 20) * 100);
+        document.getElementById('final-score').innerText = `Score: ${score} / ${totalItems}`;
+        const percentage = Math.round((score / totalItems) * 100);
         document.getElementById('score-percent').innerText = `${percentage}%`;
         
-        // Add encouragement message
-        let message = "";
-        if (percentage >= 90) message = "Excellent! 🎉";
-        else if (percentage >= 70) message = "Good job! 👍";
-        else if (percentage >= 50) message = "Not bad! Keep practicing. 💪";
-        else message = "Keep studying! You'll improve. 📚";
+        let msg = percentage >= 80 ? "Excellent Master! 🌟" : percentage >= 50 ? "Good Job! Keep Practice! 💪" : "Keep Learning! You can do it! 📚";
+        document.getElementById('encouragement').innerText = msg;
         
-        document.getElementById('score-percent').innerHTML += `<div style="font-size:1rem; margin-top:5px;">${message}</div>`;
-        
-        // Scroll to top
         window.scrollTo({top: 0, behavior: 'smooth'});
-        
         document.getElementById('submit-btn').classList.add('hidden');
         document.getElementById('retry-btn').classList.remove('hidden');
-        
-        // Disable interactions
-        const allInputs = document.querySelectorAll('input, button.word-chip');
-        allInputs.forEach(el => el.disabled = true);
+        document.querySelectorAll('input, .word-chip').forEach(el => el.style.pointerEvents = 'none');
     }
 </script>
 
