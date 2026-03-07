@@ -184,51 +184,58 @@
             background-color: #f4f7ff;
         }
 
-        /* Reordering Area */
+        /* Reordering Area - Khung chứa các từ đã chọn */
 .reorder-area {
     background-color: #fcfdfe;
     border: 3px dashed var(--primary);
-    border-radius: 20px;
-    min-height: 80px; /* Tăng nhẹ từ 80px lên 100px để không bị kích khi chữ to */
-    padding: 20px;
+    border-radius: 15px;      /* Giảm bo góc một chút cho gọn */
+    min-height: 50px;         /* Giảm từ 60px xuống 50px */
+    padding: 8px;             /* Giảm padding để khung ôm sát nút hơn */
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 15px;
+    gap: 6px;                 /* Khoảng cách giữa các nút khi kéo vào */
+    margin-bottom: 12px;
     align-items: center;
 }
 
+/* Word Bank - Khu vực chứa các từ gợi ý */
 .word-bank {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    padding: 10px 0;
+    gap: 6px;                 /* Đồng bộ gap với reorder-area cho đều */
+    padding: 5px 0;           /* Giảm padding trên dưới */
 }
 
+/* Word Chip - Nút chứa từng từ lẻ */
 .word-chip {
     background-color: white;
     border: 2px solid var(--primary);
     color: var(--primary);
-    padding: 14px 24px; /* Tăng nhẹ padding để nút chữ cân đối */
-    border-radius: 50px;
+    
+    /* ĐIỀU CHỈNH CHÍNH: Giảm padding trên-dưới (6px) và trái-phải (14px) */
+    padding: 6px 14px; 
+    
+    border-radius: 12px;      /* Bo góc ít hơn để trông bớt giống hình bầu dục cồng kềnh */
     font-weight: 700;
-    font-size: 1rem; /* CHỖ THAY ĐỔI: Tăng kích cỡ chữ (ví dụ 1.25rem ~ 20px) */
+    font-size: 0.95rem;       /* Giảm nhẹ cỡ chữ để tổng thể thanh mảnh hơn */
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 5px 0 var(--primary);
-    line-height: 1; /* Đảm bảo chữ nằm giữa chip */
+    
+    /* Giảm độ dày của bóng đổ (shadow) xuống 2px */
+    box-shadow: 0 2px 0 var(--primary);  
+    line-height: 1;           /* Ép dòng sát vào chữ để giảm chiều cao tối đa */
 }
 
 .word-chip:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 0 var(--primary);
+    transform: translateY(-1px); /* Giảm độ nảy khi hover để khớp với shadow mỏng */
+    box-shadow: 0 3px 0 var(--primary);
 }
 
 .word-chip.in-answer {
     background-color: var(--primary);
     color: white;
     box-shadow: none;
-        }
+}
 
         /* Feedback & Score */
         .score-panel {
