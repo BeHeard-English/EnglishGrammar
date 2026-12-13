@@ -1,0 +1,43 @@
+{
+  "id": "./",
+  "name": "Be Heard | Grammar Master",
+  "short_name": "Grammar Master",
+  "description": "Luyện tập và củng cố ngữ pháp tiếng Anh (A1–B1) với 40.000 câu hỏi, 20 chủ đề và 4 dạng bài tập tương tác.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "categories": ["education"],
+  "prefer_related_applications": false,
+  "theme_color": "#031383",
+  "background_color": "#f0f7ff",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,1097 +1,1158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi" data-setup-layout="auto">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Be Heard | Grammar Master</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #031383;
-            --primary-light: #1a2a9e;
-            --accent: #FFD700; /* Sunny Gold for game buttons */
-            --accent-hover: #ffc400;
-            --success: #2ecc71;
-            --error: #e74c3c;
-            --bg: #f0f7ff;
-            --card: #ffffff;
-            --text-main: #031383;
-            --text-light: #5a6b8d;
-            --border: #d1dae5;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Luyện tập và củng cố ngữ pháp tiếng Anh (A1–B1) với 40.000 câu hỏi, 20 chủ đề và 4 dạng bài tập tương tác.">
+  <meta name="theme-color" content="#031383">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Grammar Master">
+  <title>Be Heard | Grammar Master</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=3.5.2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=3.5.2">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png?v=3.5.2">
+  <link rel="shortcut icon" href="./assets/favicon.ico?v=3.5.2">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="Be Heard English">
+  <meta property="og:title" content="Be Heard | Grammar Master — 40.000 câu luyện ngữ pháp tiếng Anh">
+  <meta property="og:description" content="Luyện tập và củng cố ngữ pháp tiếng Anh (A1–B1) với 40.000 câu hỏi, 20 chủ đề và 4 dạng bài tập tương tác.">
+  <meta property="og:url" content="https://beheard-english.github.io/EnglishGrammar/">
+  <meta property="og:image" content="https://beheard-english.github.io/EnglishGrammar/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Be Heard | Grammar Master — 40.000 câu luyện ngữ pháp tiếng Anh">
+  <meta name="twitter:description" content="Luyện tập và củng cố ngữ pháp tiếng Anh (A1–B1) với 40.000 câu hỏi, 20 chủ đề và 4 dạng bài tập tương tác.">
+  <meta name="twitter:image" content="https://beheard-english.github.io/EnglishGrammar/assets/og-cover.png">
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = window.localStorage.getItem('beheard_grammar_v2_theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
         }
+      } catch (e) {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            theme = 'dark';
+          }
+        } catch (err) {}
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#070c1f' : '#031383');
 
-        * {
-            box-sizing: border-box;
-            font-family: 'Quicksand', sans-serif;
+      var setupLayout = 'auto';
+      try {
+        var rawSettings = window.localStorage.getItem('beheard_grammar_v2_settings');
+        if (rawSettings) {
+          var parsedSettings = JSON.parse(rawSettings);
+          if (
+            parsedSettings &&
+            (parsedSettings.setupLayout === 'wizard' || parsedSettings.setupLayout === 'full')
+          ) {
+            setupLayout = parsedSettings.setupLayout;
+          }
         }
+      } catch (e2) {}
+      document.documentElement.setAttribute('data-setup-layout', setupLayout);
 
-        body {
-            background-color: var(--bg);
-            background-image: radial-gradient(#d1dae5 2px, transparent 2px);
-            background-size: 30px 30px;
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            line-height: 1.6;
+      try {
+        var isStandalone =
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true ||
+          (document.referrer && document.referrer.indexOf('android-app://') === 0);
+        if (isStandalone) {
+          document.documentElement.setAttribute('data-standalone', 'true');
         }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: var(--card);
-            padding: 40px;
-            border-radius: 35px;
-            box-shadow: 0 20px 0px rgba(3, 19, 131, 0.1);
-            border: 4px solid var(--primary);
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--primary);
-            margin-bottom: 5px;
-            font-size: 2.8rem;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: var(--text-light);
-            font-weight: 600;
-            margin-bottom: 35px;
-            font-size: 1.1rem;
-        }
-
-        /* Mission Selection Section */
-        .selection-box {
-            background: #f8fbff;
-            padding: 30px;
-            border: 3px solid var(--border);
-            border-radius: 25px;
-            margin-bottom: 25px;
-        }
-
-        .selection-box h3 {
-            margin-top: 0;
-            color: var(--primary);
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .grid-checkboxes {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 10px;
-            margin: 20px 0;
-        }
-
-/* Tối ưu hóa cho điện thoại */
-@media screen and (max-width: 768px) {
-    /* Khi điện thoại để dọc */
-    @media (orientation: portrait) {
-        .grid-checkboxes {
-            grid-template-columns: repeat(2, 1fr); /* Chia 2 cột */
-        }
-        .checkbox-wrapper {
-            padding: 10px 5px; /* Giảm padding một chút để vừa màn hình nhỏ */
-            font-size: 0.9rem;  /* Giảm cỡ chữ nếu cần */
-        }
-    }
-
-    /* Khi điện thoại để ngang */
-    @media (orientation: landscape) {
-        .grid-checkboxes {
-            grid-template-columns: repeat(3, 1fr); /* Chia 3 cột */
-        }
-    }
-}
-
-        .checkbox-wrapper {
-            display: flex;
-            align-items: center;
-            padding: 6px;
-            background: white;
-            border: 2px solid var(--border);
-            border-radius: 18px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: 700;
-            color: var(--primary-light);
-        }
-
-        .checkbox-wrapper:hover {
-            border-color: var(--primary);
-            background-color: #f0f3ff;
-            transform: translateY(-2px);
-        }
-
-        .checkbox-wrapper input {
-            margin-right: 12px;
-            accent-color: var(--primary);
-            transform: scale(1.4);
-        }
-
-        /* Buttons (3D Bouncy Style) */
-        .btn {
-            background-color: var(--accent);
-            color: var(--primary);
-            border: none;
-            padding: 20px 40px;
-            font-size: 1.4rem;
-            font-weight: 800;
-            border-radius: 50px;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.1s;
-            box-shadow: 0 8px 0px #b28900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 10px;
-        }
-
-        .btn:hover {
-            background-color: var(--accent-hover);
-            transform: translateY(2px);
-            box-shadow: 0 6px 0px #b28900;
-        }
-
-        .btn:active {
-            transform: translateY(8px);
-            box-shadow: 0 0px 0px #b28900;
-        }
-
-        /* Question Cards */
-        .question-card {
-            background: white;
-            padding: 30px;
-            margin-bottom: 30px;
-            border-radius: 25px;
-            border: 3px solid var(--border);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            transition: border-color 0.3s;
-        }
-
-        .question-card:hover { border-color: var(--primary); }
-
-        .q-title {
-            font-weight: 700;
-            font-size: 1.3rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-
-        /* Multiple Choice */
-        .mc-options {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        .mc-label {
-            display: flex;
-            align-items: center;
-            padding: 15px;
-            border: 2px solid var(--border);
-            border-radius: 15px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-weight: 600;
-        }
-
-        .mc-label:hover {
-            border-color: var(--primary);
-            background-color: #f4f7ff;
-        }
-
-        /* Reordering Area - Khung chứa các từ đã chọn */
-.reorder-area {
-    background-color: #fcfdfe;
-    border: 3px dashed var(--primary);
-    border-radius: 15px;      /* Giảm bo góc một chút cho gọn */
-    min-height: 50px;         /* Giảm từ 60px xuống 50px */
-    padding: 8px;             /* Giảm padding để khung ôm sát nút hơn */
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;                 /* Khoảng cách giữa các nút khi kéo vào */
-    margin-bottom: 12px;
-    align-items: center;
-}
-
-/* Word Bank - Khu vực chứa các từ gợi ý */
-.word-bank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;                 /* Đồng bộ gap với reorder-area cho đều */
-    padding: 5px 0;           /* Giảm padding trên dưới */
-}
-
-/* Word Chip - Nút chứa từng từ lẻ */
-.word-chip {
-    background-color: white;
-    border: 2px solid var(--primary);
-    color: var(--primary);
-    
-    /* ĐIỀU CHỈNH CHÍNH: Giảm padding trên-dưới (6px) và trái-phải (14px) */
-    padding: 6px 14px; 
-    
-    border-radius: 12px;      /* Bo góc ít hơn để trông bớt giống hình bầu dục cồng kềnh */
-    font-weight: 700;
-    font-size: 0.95rem;       /* Giảm nhẹ cỡ chữ để tổng thể thanh mảnh hơn */
-    cursor: pointer;
-    transition: all 0.2s;
-    
-    /* Giảm độ dày của bóng đổ (shadow) xuống 2px */
-    box-shadow: 0 2px 0 var(--primary);  
-    line-height: 1;           /* Ép dòng sát vào chữ để giảm chiều cao tối đa */
-}
-
-.word-chip:hover {
-    transform: translateY(-1px); /* Giảm độ nảy khi hover để khớp với shadow mỏng */
-    box-shadow: 0 3px 0 var(--primary);
-}
-
-.word-chip.in-answer {
-    background-color: var(--primary);
-    color: white;
-    box-shadow: none;
-}
-
-        /* Feedback & Score */
-        .score-panel {
-            background: linear-gradient(135deg, var(--primary), #4a90e2);
-            color: white;
-            padding: 40px;
-            border-radius: 30px;
-            text-align: center;
-            margin-bottom: 40px;
-            border: 5px solid var(--accent);
-            display: none;
-            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes popIn {
-            0% { transform: scale(0.5); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        .feedback-box {
-            margin-top: 15px;
-            padding: 20px;
-            border-radius: 18px;
-            display: none;
-            font-weight: 600;
-        }
-
-        .feedback-correct { background: #e8fcf0; border: 2px solid var(--success); color: #1e6b3e; }
-        .feedback-wrong { background: #fff1f1; border: 2px solid var(--error); color: #912424; }
-
-        .explanation-text {
-            font-size: 0.95rem;
-            margin-top: 12px;
-            padding-top: 12px;
-            border-top: 1px dashed rgba(0,0,0,0.1);
-            color: #444;
-            font-style: italic;
-        }
-
-        .hidden { display: none; }
-
-        @media (max-width: 600px) {
-            .mc-options { grid-template-columns: 1fr; }
-            .container { padding: 20px; }
-            h1 { font-size: 2rem; }
-        }
-    </style>
+      } catch (e3) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css?v=3.6.1">
 </head>
 <body>
+  <a href="#app-main" class="skip-link">Bỏ qua tới nội dung chính</a>
 
-<div class="container">
-    <h1>🚀 Grammar Master</h1>
-    <p class="subtitle">Ready to level up your English skills?</p>
+  <div class="app-shell">
+    <!-- Top Brand Hero Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-block">
+          <span class="brand-emblem" aria-hidden="true">
+            <img class="brand-emblem-img" src="./assets/logo.svg" alt="" width="68" height="68" decoding="async">
+          </span>
+          <div class="brand-copy">
+            <span class="brand-pill">BE HEARD ENGLISH</span>
+            <h1 class="app-title">Grammar Master</h1>
+            <p class="app-subtitle">Luyện tập ngữ pháp tiếng Anh</p>
+          </div>
+          <button
+            type="button"
+            class="hdr-btn hdr-btn-install"
+            id="install-app-btn"
+            data-action="open-install-modal"
+            aria-label="Cài đặt ứng dụng"
+            title="Cài đặt ứng dụng"
+          >
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          </button>
+        </div>
 
-    <div id="setup-view">
-        <div class="selection-box">
-            <h3>🎯 Choose Your Missions</h3>
-            <p style="color: var(--text-light); font-weight: 600;">Pick 1 to 3 topics to generate your custom test:</p>
-            
-            <p style="color: var(--error); font-weight: 800; display:none; text-align:center;" id="selection-error">⚠️ Please select 1 to 3 topics!</p>
-            
-            <div class="grid-checkboxes">
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_simple"> Present Simple</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="past_simple"> Past Simple</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="future_simple"> Future Simple</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_cont"> Present Continuous</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="present_perf"> Present Perfect</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="past_perf"> Past Perfect</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="cond_3"> Conditional Type 3</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="wish"> Wish Sentences</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="passive"> Passive Voice</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="comp_adj"> Comparative</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="sup_adj"> Superlative</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="possessive"> Possessive Case</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="modal_verbs"> Modal verbs</label>
-                <label class="checkbox-wrapper"><input type="checkbox" name="grammar" value="word_type"> Word Type</label>
+        <div class="header-actions">
+          <button type="button" class="hdr-btn hdr-btn-stats" data-action="open-stats" title="Thống kê &amp; Lịch sử học tập">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            <span class="hdr-stats-label">Thống kê<span class="hdr-stats-extra"> &amp; Lịch sử</span></span>
+          </button>
+          <button
+            type="button"
+            class="hdr-btn hdr-btn-theme"
+            id="theme-toggle-btn"
+            data-action="toggle-theme"
+            aria-label="Chuyển sang chế độ tối"
+            aria-pressed="false"
+            title="Chuyển sang chế độ tối"
+          >
+            <svg class="icon icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <svg class="icon icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Local file opening notice (shown via classic inline script below) -->
+    <div id="file-protocol-banner" class="protocol-banner hidden" role="alert">
+      <div class="protocol-banner-title">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <span>Vui lòng mở ứng dụng qua đường dẫn trang web</span>
+      </div>
+      <p>
+        Trình duyệt không hỗ trợ tải bài tập khi mở trực tiếp tệp trên máy. Hãy truy cập đúng địa chỉ trang web của lớp học <strong>Be Heard English</strong> để bắt đầu luyện tập.
+      </p>
+    </div>
+    <script>
+      if (window.location && window.location.protocol === 'file:') {
+        var fpBanner = document.getElementById('file-protocol-banner');
+        if (fpBanner) fpBanner.classList.remove('hidden');
+      }
+    </script>
+
+    <!-- Runtime load error box -->
+    <div id="app-load-error" class="protocol-banner hidden" role="alert"></div>
+
+    <!-- Single Persistent Main Landmark (covers both Setup & Active Quiz views) -->
+    <main id="app-main" tabindex="-1">
+      <!-- ==================== SETUP VIEW ==================== -->
+      <section id="setup-view" data-wizard-step="1" aria-label="Tùy chỉnh bài luyện tập">
+        <!-- Hybrid Setup Layout Switcher -->
+        <div class="setup-layout-bar" role="group" aria-label="Chế độ thiết lập bài luyện tập">
+          <span class="setup-layout-label">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+            <span>Chế độ thiết lập</span>
+          </span>
+          <div class="seg-group setup-layout-switch">
+            <button
+              type="button"
+              class="seg-btn"
+              data-action="set-setup-layout"
+              data-layout="wizard"
+              aria-pressed="false"
+            >Từng bước</button>
+            <button
+              type="button"
+              class="seg-btn"
+              data-action="set-setup-layout"
+              data-layout="full"
+              aria-pressed="false"
+            >Đầy đủ</button>
+          </div>
+        </div>
+
+        <!-- 1-click Presets -->
+        <section class="panel panel-presets" aria-label="Cấu hình nhanh">
+          <div class="panel-head-inline">
+            <h2 class="panel-title-sm">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              <span>Chọn nhanh cấu hình</span>
+            </h2>
+            <span class="panel-hint-sm">Một chạm là sẵn sàng luyện tập</span>
+          </div>
+          <div class="preset-bar">
+            <button type="button" class="preset-chip" data-action="apply-preset" data-preset="quick" aria-pressed="false">
+              <svg class="icon preset-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              <span>Luyện nhanh <strong>10</strong></span>
+            </button>
+            <button type="button" class="preset-chip" data-action="apply-preset" data-preset="standard" aria-pressed="false">
+              <svg class="icon preset-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+              <span>Chuẩn <strong>20</strong></span>
+            </button>
+            <button type="button" class="preset-chip" data-action="apply-preset" data-preset="comprehensive" aria-pressed="false">
+              <svg class="icon preset-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Tổng ôn <strong>40</strong></span>
+            </button>
+            <button type="button" class="preset-chip" data-action="apply-preset" data-preset="mock_exam" aria-pressed="false">
+              <svg class="icon preset-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+              <span>Thi thử <strong>30/15p</strong></span>
+            </button>
+            <button type="button" class="preset-chip preset-chip-mistake" data-action="apply-preset" data-preset="mistakes" aria-pressed="false">
+              <svg class="icon preset-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Ôn câu từng sai</span>
+              <span class="preset-mistake-pill hidden" id="preset-mistake-count">0</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Clickable 3-Step Wizard Stepper (shown in wizard mode) -->
+        <nav id="setup-stepper" class="setup-stepper" aria-label="Các bước thiết lập bài luyện tập">
+          <button
+            type="button"
+            class="stepper-tab is-active"
+            data-action="wizard-goto"
+            data-step="1"
+            aria-current="step"
+          >
+            <span class="stepper-num" aria-hidden="true">1</span>
+            <span class="stepper-label">Chủ đề</span>
+          </button>
+          <span class="stepper-connector" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="stepper-tab"
+            data-action="wizard-goto"
+            data-step="2"
+          >
+            <span class="stepper-num" aria-hidden="true">2</span>
+            <span class="stepper-label">Bài tập</span>
+          </button>
+          <span class="stepper-connector" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="stepper-tab"
+            data-action="wizard-goto"
+            data-step="3"
+          >
+            <span class="stepper-num" aria-hidden="true">3</span>
+            <span class="stepper-label">Nâng cao</span>
+            <span id="stepper-adv-dot" class="stepper-adv-dot" aria-hidden="true"></span>
+          </button>
+        </nav>
+
+        <!-- Step 1: Topics -->
+        <section class="panel" data-setup-step="1" aria-labelledby="topics-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="topics-heading" class="panel-title">
+                <span class="step-num" aria-hidden="true">1</span>
+                <span>Chọn chủ đề ngữ pháp</span>
+              </h2>
+              <p class="panel-subtitle">Chọn từ 1 đến tất cả chủ đề bạn muốn luyện tập hôm nay.</p>
             </div>
-            
-            <button class="btn" onclick="startTest()">Start Adventure! 🎮</button>
+            <div class="search-wrap">
+              <svg class="icon search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input
+                type="search"
+                id="topic-search"
+                name="topicSearch"
+                class="search-input"
+                placeholder="Tìm chủ đề (vd: Present, A2)..."
+                aria-label="Tìm chủ đề ngữ pháp"
+                autocomplete="off"
+              >
+              <kbd id="topic-search-kbd" class="search-kbd is-visible" aria-hidden="true">/</kbd>
+              <button
+                type="button"
+                id="topic-search-clear"
+                class="search-clear-btn"
+                data-action="clear-topic-search"
+                aria-label="Xóa từ khóa tìm kiếm"
+                aria-hidden="true"
+                title="Xóa tìm kiếm"
+                inert
+              >
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="topic-filter-row">
+            <div class="cefr-pills" role="group" aria-label="Lọc theo trình độ CEFR">
+              <button type="button" class="cefr-pill is-active" data-action="filter-level" data-level="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="cefr-pill" data-action="filter-level" data-level="a1" aria-pressed="false">A1</button>
+              <button type="button" class="cefr-pill" data-action="filter-level" data-level="a2" aria-pressed="false">A2</button>
+              <button type="button" class="cefr-pill" data-action="filter-level" data-level="b1" aria-pressed="false">B1</button>
+            </div>
+            <button type="button" id="toggle-all-cats-btn" class="btn-tag btn-toggle-cats" data-action="toggle-all-categories">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 20 5-5 5 5"/><path d="m7 4 5 5 5-5"/></svg>
+              <span>Thu gọn</span>
+            </button>
+          </div>
+
+          <div class="quick-topic-actions">
+            <button type="button" class="btn-tag" data-action="select-all-topics">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+              <span>Chọn tất cả</span>
+            </button>
+            <button type="button" class="btn-tag" data-action="clear-all-topics">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <span>Bỏ chọn</span>
+            </button>
+            <button type="button" class="btn-tag" data-action="select-tenses-topics">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Chỉ chọn các thì</span>
+            </button>
+            <button type="button" class="btn-tag btn-tag-warn" data-action="select-weak-topics">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+              <span>Chủ đề cần cải thiện</span>
+            </button>
+          </div>
+
+          <div id="topic-search-meta-collapse" class="field-collapse topic-search-meta-collapse" aria-hidden="true" inert>
+            <div class="field-collapse-inner">
+              <div id="topic-search-meta" class="topic-search-meta" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div id="topics-container" class="topics-container">
+            <!-- Static skeleton placeholder to prevent CLS during manifest fetch -->
+            <div class="skel-topics-wrap" aria-hidden="true">
+              <div class="skel-cat-bar skel-shimmer"></div>
+              <div class="skel-topic-grid">
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+                <div class="skel-topic-card skel-shimmer"></div>
+              </div>
+              <div class="skel-cat-bar skel-shimmer"></div>
+              <div class="skel-cat-bar skel-shimmer"></div>
+              <div class="skel-cat-bar skel-shimmer"></div>
+              <div class="skel-cat-bar skel-shimmer"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Modes & Question Counts -->
+        <section class="panel" data-setup-step="2" aria-labelledby="modes-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="modes-heading" class="panel-title">
+                <span class="step-num" aria-hidden="true">2</span>
+                <span>Thể loại &amp; Số lượng câu</span>
+              </h2>
+              <p class="panel-subtitle">Kết hợp linh hoạt 4 dạng bài tập tương tác đa dạng.</p>
+            </div>
+          </div>
+
+          <div id="modes-container" class="modes-grid">
+            <div class="skel-mode-card skel-shimmer" aria-hidden="true"></div>
+            <div class="skel-mode-card skel-shimmer" aria-hidden="true"></div>
+            <div class="skel-mode-card skel-shimmer" aria-hidden="true"></div>
+            <div class="skel-mode-card skel-shimmer" aria-hidden="true"></div>
+          </div>
+
+          <div class="count-panel">
+            <div class="count-mode-tabs" role="tablist" aria-label="Cách đặt số lượng câu">
+              <button
+                type="button"
+                role="tab"
+                id="tab-count-per-mode"
+                aria-controls="count-controls"
+                aria-selected="true"
+                class="seg-btn is-active"
+                data-action="set-count-mode"
+                data-value="per_mode"
+              >Theo từng thể loại</button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-count-total"
+                aria-controls="count-controls"
+                aria-selected="false"
+                class="seg-btn"
+                data-action="set-count-mode"
+                data-value="total"
+              >Tổng số câu tối đa</button>
+            </div>
+            <div id="count-controls" class="count-controls" role="tabpanel" aria-labelledby="tab-count-per-mode">
+              <div class="skel-count-wrap" aria-hidden="true">
+                <div class="skel-count-row skel-shimmer"></div>
+                <div class="skel-count-row skel-shimmer"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Difficulty & Play-Style Row (single source of truth for difficulties, viewMode & feedbackMode) -->
+          <div class="quick-play-style" role="group" aria-label="Mức độ khó, kiểu hiển thị và cách chấm điểm">
+            <div class="qps-item qps-item-wide">
+              <div class="qps-diff-head">
+                <span class="qps-label">Mức độ khó</span>
+                <span id="diff-selection-meta" class="qps-diff-meta">Đủ 3 mức · Chọn linh hoạt</span>
+              </div>
+              <div class="diff-card-grid" role="group" aria-label="Mức độ khó CEFR">
+                <button type="button" class="diff-card diff-card-easy is-active" data-action="toggle-diff" data-diff="easy" aria-pressed="true">
+                  <span class="diff-card-top">
+                    <span class="diff-bars" aria-hidden="true">
+                      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="14" viewBox="0 0 16 14" fill="none" focusable="false">
+                        <rect class="diff-bar is-lit" x="1" y="9" width="3.5" height="4.5" rx="1.2"/>
+                        <rect class="diff-bar" x="6.25" y="5" width="3.5" height="8.5" rx="1.2"/>
+                        <rect class="diff-bar" x="11.5" y="1" width="3.5" height="12.5" rx="1.2"/>
+                      </svg>
+                    </span>
+                    <span class="diff-cefr-badge">A1</span>
+                  </span>
+                  <span class="diff-card-body">
+                    <strong class="diff-card-title">Dễ</strong>
+                    <small class="diff-card-sub">Cơ bản</small>
+                  </span>
+                </button>
+                <button type="button" class="diff-card diff-card-medium is-active" data-action="toggle-diff" data-diff="medium" aria-pressed="true">
+                  <span class="diff-card-top">
+                    <span class="diff-bars" aria-hidden="true">
+                      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="14" viewBox="0 0 16 14" fill="none" focusable="false">
+                        <rect class="diff-bar is-lit" x="1" y="9" width="3.5" height="4.5" rx="1.2"/>
+                        <rect class="diff-bar is-lit" x="6.25" y="5" width="3.5" height="8.5" rx="1.2"/>
+                        <rect class="diff-bar" x="11.5" y="1" width="3.5" height="12.5" rx="1.2"/>
+                      </svg>
+                    </span>
+                    <span class="diff-cefr-badge">A2</span>
+                  </span>
+                  <span class="diff-card-body">
+                    <strong class="diff-card-title">Vừa</strong>
+                    <small class="diff-card-sub">Trung cấp</small>
+                  </span>
+                </button>
+                <button type="button" class="diff-card diff-card-hard is-active" data-action="toggle-diff" data-diff="hard" aria-pressed="true">
+                  <span class="diff-card-top">
+                    <span class="diff-bars" aria-hidden="true">
+                      <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="14" viewBox="0 0 16 14" fill="none" focusable="false">
+                        <rect class="diff-bar is-lit" x="1" y="9" width="3.5" height="4.5" rx="1.2"/>
+                        <rect class="diff-bar is-lit" x="6.25" y="5" width="3.5" height="8.5" rx="1.2"/>
+                        <rect class="diff-bar is-lit" x="11.5" y="1" width="3.5" height="12.5" rx="1.2"/>
+                      </svg>
+                    </span>
+                    <span class="diff-cefr-badge">B1</span>
+                  </span>
+                  <span class="diff-card-body">
+                    <strong class="diff-card-title">Khó</strong>
+                    <small class="diff-card-sub">Nâng cao</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="qps-item">
+              <span class="qps-label">Kiểu hiển thị</span>
+              <div class="seg-group">
+                <button type="button" class="seg-btn is-active" data-action="set-setting" data-setting="viewMode" data-value="focus" aria-pressed="true">Từng câu</button>
+                <button type="button" class="seg-btn" data-action="set-setting" data-setting="viewMode" data-value="scroll" aria-pressed="false">Tất cả câu</button>
+              </div>
+            </div>
+            <div class="qps-item">
+              <span class="qps-label">Cách chấm điểm</span>
+              <div class="seg-group">
+                <button type="button" class="seg-btn is-active" data-action="set-setting" data-setting="feedbackMode" data-value="instant" aria-pressed="true">Chấm ngay từng câu</button>
+                <button type="button" class="seg-btn" data-action="set-setting" data-setting="feedbackMode" data-value="exam" aria-pressed="false">Chấm khi nộp bài</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Collapsible Advanced Settings -->
+        <section class="panel panel-adv" data-setup-step="3" aria-label="Tùy chỉnh nâng cao">
+          <div class="panel-header adv-wizard-head">
+            <div>
+              <h2 id="adv-wizard-heading" class="panel-title">
+                <span class="step-num" aria-hidden="true">3</span>
+                <span>Tùy chỉnh nâng cao</span>
+                <span class="adv-opt-pill">Tùy chọn</span>
+                <span id="adv-active-badge-wizard" class="adv-active-badge hidden"></span>
+              </h2>
+              <p class="panel-subtitle">Nguồn câu hỏi, hình thức câu, ngữ cảnh, thời gian làm bài và gợi ý học tập.</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="adv-toggle-btn"
+            class="adv-toggle-btn"
+            aria-expanded="false"
+            aria-controls="advanced-panel"
+          >
+            <span class="adv-toggle-left">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+              <span>Tùy chỉnh nâng cao</span>
+              <span id="adv-active-badge" class="adv-active-badge hidden"></span>
+              <small id="adv-toggle-hint" class="adv-toggle-hint">Nguồn câu hỏi · Hình thức câu · Ngữ cảnh · Thời gian</small>
+            </span>
+            <span class="adv-chevron" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+            </span>
+          </button>
+
+          <div id="advanced-panel" class="advanced-panel" aria-hidden="true" inert>
+            <div class="advanced-panel-inner">
+              <div class="advanced-panel-content">
+            <div class="adv-grid">
+              <!-- Group A: Question Source & Format (Single vs A/B Dialogue) -->
+              <div class="adv-card">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                  <span>Nguồn câu hỏi &amp; Hình thức câu</span>
+                </h3>
+
+                <div class="adv-source-block">
+                  <label class="aid-toggle-row adv-source-toggle" for="set-useExpandedBank">
+                    <span class="aid-toggle-copy">
+                      <span class="aid-toggle-title">Kho câu hỏi mở rộng</span>
+                      <span class="aid-toggle-sub">Tắt để chỉ dùng bộ câu hỏi nền tảng gốc.</span>
+                    </span>
+                    <span class="aid-switch">
+                      <input type="checkbox" id="set-useExpandedBank" name="useExpandedBank" class="aid-switch-input sr-only" data-setting="useExpandedBank" checked>
+                      <span class="aid-switch-track" aria-hidden="true"></span>
+                    </span>
+                  </label>
+                  <div id="source-scope-collapse" class="field-collapse adv-source-note-collapse" aria-hidden="true" inert>
+                    <div class="field-collapse-inner">
+                      <p class="adv-source-scope-note">
+                        Đang dùng bộ câu hỏi nền tảng gốc — các chủ đề và dạng bài chưa có câu hỏi sẽ tự tạm khóa.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="adv-field adv-field-divided">
+                  <span class="adv-label">Loại câu (áp dụng cho Trắc nghiệm &amp; Điền từ)</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="dialogueFilter" data-value="all" aria-pressed="false">Tất cả</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="dialogueFilter" data-value="single" aria-pressed="false">Câu đơn</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="dialogueFilter" data-value="dialogue" aria-pressed="false">Hội thoại A/B</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group B: Pool & Topic Distribution -->
+              <div class="adv-card">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/></svg>
+                  <span>Cách chọn câu &amp; Phân bổ</span>
+                </h3>
+
+                <div class="adv-field">
+                  <span class="adv-label">Cách lấy câu hỏi</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="poolStrategy" data-value="unseen_first" title="Ưu tiên câu mới chưa làm" aria-pressed="false">Ưu tiên câu mới</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="poolStrategy" data-value="mistakes_only" aria-pressed="false">Chỉ câu sai</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="poolStrategy" data-value="all" aria-pressed="false">Toàn bộ</button>
+                  </div>
+                </div>
+
+                <div class="adv-field">
+                  <span class="adv-label">Phân bổ giữa các chủ đề</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="topicDistribution" data-value="balanced" aria-pressed="false">Cân bằng</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="topicDistribution" data-value="weak_first" aria-pressed="false">Ưu tiên yếu</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="topicDistribution" data-value="random" aria-pressed="false">Ngẫu nhiên</button>
+                  </div>
+                </div>
+
+                <div id="reset-seen-collapse" class="adv-inline-collapse" aria-hidden="true" inert>
+                  <div class="adv-inline-collapse-inner">
+                    <div class="adv-inline-action">
+                      <button type="button" id="reset-seen-selected-btn" class="btn-sec btn-sec-sm" data-action="reset-seen-selected">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span id="reset-seen-selected-label">Đặt lại câu đã luyện (nhóm đang chọn)</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Group C: Everyday Contexts (full width across 2 cols) -->
+              <div class="adv-card adv-card-wide">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                  <span>Ngữ cảnh đời sống</span>
+                </h3>
+                <p class="adv-note">Chọn "Tất cả" để luyện đa dạng mọi tình huống hằng ngày.</p>
+                <div id="context-pills" class="pill-row pill-wrap"></div>
+              </div>
+
+              <!-- Group D: Question & Option Order -->
+              <div class="adv-card">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/><path d="M14 4h7"/><path d="M14 9h7"/><path d="M14 15h7"/><path d="M14 20h7"/></svg>
+                  <span>Trật tự câu &amp; đáp án</span>
+                </h3>
+
+                <div class="adv-field">
+                  <span class="adv-label">Sắp xếp thể loại</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="layoutMode" data-value="grouped" aria-pressed="false">Gom theo dạng</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="layoutMode" data-value="mixed" aria-pressed="false">Trộn lẫn</button>
+                  </div>
+                </div>
+
+                <label class="switch-row" for="set-sortByDifficulty">
+                  <input type="checkbox" id="set-sortByDifficulty" name="sortByDifficulty" data-setting="sortByDifficulty">
+                  <span>Sắp xếp câu từ <strong>Dễ → Khó</strong></span>
+                </label>
+
+                <label class="switch-row" for="set-shuffleOptions">
+                  <input type="checkbox" id="set-shuffleOptions" name="shuffleOptions" data-setting="shuffleOptions">
+                  <span>Xáo trộn đáp án A/B/C/D (Trắc nghiệm)<small class="sub-note">Dạng <em>Tìm lỗi sai</em> luôn giữ nguyên thứ tự A → D theo câu gốc.</small></span>
+                </label>
+              </div>
+
+              <!-- Group E: Timer & Pass Score -->
+              <div class="adv-card">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                  <span>Đồng hồ &amp; Mức điểm đạt</span>
+                </h3>
+
+                <div class="adv-field">
+                  <span class="adv-label">Chế độ bấm giờ</span>
+                  <div class="seg-group">
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="timerMode" data-value="none" aria-pressed="false">Không bấm</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="timerMode" data-value="total" aria-pressed="false">Tổng bài</button>
+                    <button type="button" class="seg-btn" data-action="set-setting" data-setting="timerMode" data-value="per_question" aria-pressed="false">Mỗi câu</button>
+                  </div>
+                </div>
+
+                <div class="timer-conditionals">
+                  <div id="timer-total-wrap" class="field-collapse timer-field-collapse" aria-hidden="true" inert>
+                    <div class="field-collapse-inner">
+                      <div class="adv-field">
+                        <label class="adv-label" for="timer-minutes-input">Số phút làm bài</label>
+                        <div class="timer-row">
+                          <input type="number" id="timer-minutes-input" name="timerMinutes" class="num-input" min="1" max="180" value="15">
+                          <div class="quick-mins">
+                            <button type="button" class="mini-chip" data-action="set-timer-mins" data-mins="5">5p</button>
+                            <button type="button" class="mini-chip" data-action="set-timer-mins" data-mins="10">10p</button>
+                            <button type="button" class="mini-chip" data-action="set-timer-mins" data-mins="15">15p</button>
+                            <button type="button" class="mini-chip" data-action="set-timer-mins" data-mins="30">30p</button>
+                            <button type="button" class="mini-chip" data-action="set-timer-mins" data-mins="45">45p</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="timer-perq-wrap" class="field-collapse timer-field-collapse" aria-hidden="true" inert>
+                    <div class="field-collapse-inner">
+                      <div class="adv-field">
+                        <label class="adv-label" for="timer-perq-input">Thời gian mỗi câu (tự nhân tổng câu khi cuộn tất cả)</label>
+                        <div class="timer-row">
+                          <input type="number" id="timer-perq-input" name="timerSecondsPerQ" class="num-input" min="5" max="600" value="45">
+                          <span class="unit-label">giây / câu</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div id="timer-auto-wrap" class="field-collapse timer-field-collapse" aria-hidden="true" inert>
+                    <div class="field-collapse-inner">
+                      <label class="switch-row" for="set-autoSubmitOnTimeout">
+                        <input type="checkbox" id="set-autoSubmitOnTimeout" name="autoSubmitOnTimeout" data-setting="autoSubmitOnTimeout">
+                        <span>Tự động nộp bài / chuyển câu khi hết giờ</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="adv-field">
+                  <div class="adv-label-row">
+                    <label class="adv-label" for="pass-score-input">Mức điểm đạt</label>
+                    <strong id="pass-score-val" class="pass-val-badge">80%</strong>
+                  </div>
+                  <input type="range" id="pass-score-input" name="passScore" class="range-slider" min="50" max="100" step="5" value="80">
+                </div>
+              </div>
+
+              <!-- Group F: Study Aids (full width, 3 semantic sub-cards) -->
+              <div class="adv-card adv-card-wide adv-card-study-aids">
+                <h3 class="adv-card-title">
+                  <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  <span>Trợ giúp &amp; Hiển thị học tập</span>
+                </h3>
+                <div class="study-aids-sections">
+                  <!-- Sub-card 1: Question Card Tags -->
+                  <div class="aid-subcard aid-subcard-wide aid-subcard-tags">
+                    <div class="aid-subcard-head">
+                      <span class="aid-subcard-icon" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>
+                      </span>
+                      <div class="aid-subcard-titles">
+                        <h4 class="aid-subcard-title">Nhãn trên thẻ câu hỏi</h4>
+                        <p class="aid-subcard-desc">Mặc định ẩn chủ đề và ngữ cảnh khi đang làm để tránh lộ đáp án.</p>
+                      </div>
+                    </div>
+
+                    <div class="aid-seg-grid">
+                      <div class="aid-seg-item">
+                        <p id="lbl-topic-tag" class="aid-field-label">Nhãn chủ đề</p>
+                        <div class="seg-group aid-seg-group" role="group" aria-labelledby="lbl-topic-tag">
+                          <button type="button" class="seg-btn is-active" data-action="set-setting" data-setting="showTopicTag" data-value="after_grade" aria-pressed="true">Sau khi chấm</button>
+                          <button type="button" class="seg-btn" data-action="set-setting" data-setting="showTopicTag" data-value="always" aria-pressed="false">Luôn hiện</button>
+                          <button type="button" class="seg-btn" data-action="set-setting" data-setting="showTopicTag" data-value="never" aria-pressed="false">Ẩn</button>
+                        </div>
+                      </div>
+
+                      <div class="aid-seg-item">
+                        <p id="lbl-ctx-tag" class="aid-field-label">Nhãn ngữ cảnh</p>
+                        <div class="seg-group aid-seg-group" role="group" aria-labelledby="lbl-ctx-tag">
+                          <button type="button" class="seg-btn is-active" data-action="set-setting" data-setting="showContextTag" data-value="after_grade" aria-pressed="true">Sau khi chấm</button>
+                          <button type="button" class="seg-btn" data-action="set-setting" data-setting="showContextTag" data-value="always" aria-pressed="false">Luôn hiện</button>
+                          <button type="button" class="seg-btn" data-action="set-setting" data-setting="showContextTag" data-value="never" aria-pressed="false">Ẩn</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="aid-toggle-list aid-toggle-list-divided">
+                      <label class="aid-toggle-row" for="set-showDifficulty">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Hiện nhãn độ khó</span>
+                          <span class="aid-toggle-sub">Gắn thẻ Dễ · Vừa · Khó trên mỗi câu hỏi</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-showDifficulty" name="showDifficulty" class="aid-switch-input sr-only" data-setting="showDifficulty">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Sub-card 2: Hints While Solving -->
+                  <div class="aid-subcard aid-subcard-before">
+                    <div class="aid-subcard-head">
+                      <span class="aid-subcard-icon" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                      </span>
+                      <div class="aid-subcard-titles">
+                        <h4 class="aid-subcard-title">Gợi ý khi đang làm bài</h4>
+                        <p class="aid-subcard-desc">Hỗ trợ thêm trước khi bạn nộp đáp án.</p>
+                      </div>
+                    </div>
+
+                    <div class="aid-toggle-list">
+                      <label class="aid-toggle-row" for="set-showTranslationHint">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Dịch nghĩa tiếng Việt</span>
+                          <span class="aid-toggle-sub">Hiển thị bản dịch câu ngay trong lúc làm</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-showTranslationHint" name="showTranslationHint" class="aid-switch-input sr-only" data-setting="showTranslationHint">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="aid-toggle-row" for="set-showWordTypeHints">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Gợi ý từ loại</span>
+                          <span class="aid-toggle-sub">Danh từ, động từ, tính từ, trạng từ (chủ đề Từ loại)</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-showWordTypeHints" name="showWordTypeHints" class="aid-switch-input sr-only" data-setting="showWordTypeHints">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="aid-toggle-row" for="set-capitalizeOrderHint">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Viết hoa từ đầu câu</span>
+                          <span class="aid-toggle-sub">Gợi ý từ mở đầu ở dạng Sắp xếp câu</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-capitalizeOrderHint" name="capitalizeOrderHint" class="aid-switch-input sr-only" data-setting="capitalizeOrderHint">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Sub-card 3: After Grading Feedback -->
+                  <div class="aid-subcard aid-subcard-after">
+                    <div class="aid-subcard-head">
+                      <span class="aid-subcard-icon" aria-hidden="true">
+                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                      </span>
+                      <div class="aid-subcard-titles">
+                        <h4 class="aid-subcard-title">Hiển thị sau khi chấm</h4>
+                        <p class="aid-subcard-desc">Nội dung ôn tập mở ra sau khi kiểm tra đáp án.</p>
+                      </div>
+                    </div>
+
+                    <div class="aid-toggle-list">
+                      <label class="aid-toggle-row" for="set-showExplanation">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Giải thích chi tiết</span>
+                          <span class="aid-toggle-sub">Quy tắc ngữ pháp và lý do chọn đáp án đúng</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-showExplanation" name="showExplanation" class="aid-switch-input sr-only" data-setting="showExplanation">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="aid-toggle-row" for="set-showSpeakingTip">
+                        <span class="aid-toggle-copy">
+                          <span class="aid-toggle-title">Mẹo phát âm &amp; sử dụng</span>
+                          <span class="aid-toggle-sub">Cách đọc tự nhiên và lưu ý giao tiếp thực tế</span>
+                        </span>
+                        <span class="aid-switch">
+                          <input type="checkbox" id="set-showSpeakingTip" name="showSpeakingTip" class="aid-switch-input sr-only" data-setting="showSpeakingTip">
+                          <span class="aid-switch-track" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="adv-footer">
+              <button type="button" class="btn-sec" data-action="reset-settings">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                <span>Khôi phục cài đặt mặc định</span>
+              </button>
+            </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Live Summary Bar & Primary CTA -->
+        <section class="launch-zone" aria-label="Tóm tắt bài luyện tập">
+          <div id="live-summary-bar" class="summary-bar">
+            <div class="summary-stats" aria-hidden="true">
+              <div class="skel-stat skel-shimmer"></div>
+              <div class="skel-stat skel-shimmer"></div>
+              <div class="skel-stat skel-shimmer"></div>
+              <div class="skel-stat skel-shimmer"></div>
+            </div>
+          </div>
+          <button type="button" id="start-quiz-btn" class="btn btn-gold btn-hero" data-action="start-quiz">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Bắt đầu luyện tập</span>
+          </button>
+          <div id="loading-indicator" class="field-collapse loading-bar-collapse" aria-hidden="true" inert>
+            <div class="field-collapse-inner">
+              <div class="loading-bar" role="status" aria-live="polite">
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="loading-text">Đang chuẩn bị bài tập...</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== TEST / REVIEW VIEW ==================== -->
+      <section id="test-view" class="hidden" aria-label="Khu vực làm bài">
+        <!-- Sticky HUD -->
+        <div class="sticky-hud" id="sticky-hud">
+          <div class="hud-top">
+            <div class="hud-progress-info">
+              <span id="hud-progress-text" class="hud-progress-text">Đã làm 0 / 0</span>
+              <span id="hud-streak" class="hud-streak hidden" aria-live="polite"></span>
+            </div>
+            <div class="hud-controls">
+              <span id="hud-timer" class="hud-timer hidden" aria-live="off">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+                <span id="hud-timer-text">15:00</span>
+              </span>
+              <button type="button" id="hud-pause-btn" class="hud-btn" data-action="toggle-pause">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+                <span>Tạm dừng</span>
+              </button>
+              <button type="button" class="hud-btn hud-btn-exit" data-action="exit-quiz">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                <span>Thoát</span>
+              </button>
+            </div>
+          </div>
+          <div class="hud-bar-track" aria-hidden="true">
+            <div id="hud-progress-bar" class="hud-bar-fill" style="width: 0%"></div>
+          </div>
         </div>
+
+        <!-- Quiz warnings / cycled notices -->
+        <div id="quiz-warnings-collapse" class="field-collapse quiz-warnings-collapse" aria-hidden="true" inert>
+          <div class="field-collapse-inner">
+            <div id="quiz-warnings" class="quiz-warnings" role="status"></div>
+          </div>
+        </div>
+
+        <!-- Score & Review Panel (shown after grading) -->
+        <div id="score-panel" class="score-panel-host hidden"></div>
+
+        <!-- Focus Mode Top Navigator -->
+        <div id="focus-bar-top" class="focus-nav-panel hidden">
+          <div class="focus-nav-header">
+            <span class="focus-nav-title">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg>
+              <span>Điều hướng câu hỏi</span>
+            </span>
+            <div class="focus-nav-head-right">
+              <span class="focus-legend">
+                <span><i class="dot-key dot-cur"></i>Đang xem</span>
+                <span><i class="dot-key dot-ans"></i>Đã làm</span>
+                <span><i class="dot-key dot-ok"></i>Đúng</span>
+                <span><i class="dot-key dot-bad"></i>Sai</span>
+              </span>
+              <button
+                type="button"
+                id="focus-nav-expand"
+                class="focus-nav-expand hidden"
+                data-action="toggle-focus-nav-expand"
+                aria-expanded="false"
+                aria-controls="focus-nav-grid"
+              >
+                <span>Mở rộng</span>
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="focus-nav-grid" class="focus-nav-grid"></div>
+        </div>
+
+        <!-- Question Cards Container -->
+        <div class="quiz-stage">
+          <div id="quiz-content" class="quiz-content"></div>
+
+          <!-- Pause Mask Overlay -->
+          <div id="pause-overlay" class="pause-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <div class="pause-box">
+              <div class="pause-icon" aria-hidden="true">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+              </div>
+              <h3 id="pause-title">Đang tạm dừng bài làm</h3>
+              <p>Các câu hỏi đã được che lại và đồng hồ đã dừng.</p>
+              <button type="button" id="resume-quiz-btn" class="btn btn-gold" data-action="resume-quiz">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <span>Tiếp tục làm bài</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus Mode Bottom Prev / Next Bar -->
+        <div id="focus-bar-bottom" class="focus-pager hidden">
+          <button type="button" id="focus-prev-btn" class="btn-pager" data-action="focus-prev">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Câu trước</span>
+          </button>
+          <span id="focus-pos-label" class="focus-pos-label">Câu 1 / 1</span>
+          <button type="button" id="focus-next-btn" class="btn-pager" data-action="focus-next">
+            <span>Câu sau</span>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <!-- Submit Action -->
+        <div id="submit-wrap" class="submit-wrap">
+          <button type="button" id="submit-quiz-btn" class="btn btn-gold btn-hero" data-action="submit-quiz">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg>
+            <span id="submit-quiz-label">Hoàn thành &amp; Xem tổng kết</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span><strong>Be Heard | Grammar Master</strong> · Luyện tập ngữ pháp tiếng Anh</span>
+    </footer>
+  </div>
+
+  <!-- ==================== STICKY BOTTOM LAUNCH / WIZARD BAR (SETUP) ==================== -->
+  <div id="sticky-launch-bar" class="sticky-launch-bar is-hidden" data-bar-mode="full" role="region" aria-label="Điều hướng và bắt đầu bài luyện tập" aria-hidden="true" inert>
+    <div class="sticky-launch-inner">
+      <!-- Full mode row -->
+      <div class="sticky-bar-row sticky-mode-full">
+        <div class="sticky-launch-meta">
+          <span id="sticky-launch-summary" class="sticky-launch-summary">1 chủ đề · 2 dạng · 20 câu</span>
+        </div>
+        <button type="button" id="sticky-start-btn" class="btn btn-gold sticky-start-btn" data-action="start-quiz">
+          <span id="sticky-start-label">Bắt đầu (20 câu)</span>
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Wizard Step 1 row -->
+      <div class="sticky-bar-row sticky-mode-w1">
+        <div class="sticky-launch-meta">
+          <span id="wiz-s1-status" class="sticky-launch-summary">Đã chọn 1 chủ đề</span>
+        </div>
+        <div class="sticky-wiz-actions">
+          <button type="button" id="wiz-quick-start-btn" class="btn-sticky-sec" data-action="start-quiz" title="Bắt đầu ngay với cấu hình hiện tại">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <span>Chạy ngay</span>
+          </button>
+          <button type="button" id="wiz-next-btn" class="btn btn-gold sticky-start-btn" data-action="wizard-next">
+            <span>Tiếp theo</span>
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wizard Step 2 row -->
+      <div class="sticky-bar-row sticky-mode-w2">
+        <button type="button" class="btn-sticky-sec btn-sticky-back" data-action="wizard-prev" aria-label="Quay lại bước 1: Chọn chủ đề">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Trước</span>
+        </button>
+        <button type="button" id="wiz-adv-btn" class="btn-sticky-sec btn-sticky-adv" data-action="wizard-goto" data-step="3" aria-label="Tới bước 3: Tùy chỉnh nâng cao">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+          <span>Nâng cao</span>
+          <span id="wiz-adv-pill" class="wiz-adv-pill hidden"></span>
+        </button>
+        <button type="button" id="wiz-s2-start-btn" class="btn btn-gold sticky-start-btn sticky-start-grow" data-action="start-quiz">
+          <span id="wiz-s2-start-label">Bắt đầu (20 câu)</span>
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Wizard Step 3 row -->
+      <div class="sticky-bar-row sticky-mode-w3">
+        <button type="button" class="btn-sticky-sec btn-sticky-back" data-action="wizard-prev" aria-label="Quay lại bước 2: Thể loại và số câu">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span>Trước</span>
+        </button>
+        <button type="button" id="wiz-s3-start-btn" class="btn btn-gold sticky-start-btn sticky-start-grow" data-action="start-quiz">
+          <span id="wiz-s3-start-label">Bắt đầu (20 câu)</span>
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
+  </div>
 
-    <div id="test-view" class="hidden">
-        <div id="score-panel" class="score-panel">
-            <h2 style="color:white; border:none; margin:0; justify-content: center; font-size: 1.8rem;">Quest Completed! 🏆</h2>
-            <div id="final-score" style="font-size: 1.5rem; margin-top: 10px;">Score: 0/20</div>
-            <div id="score-percent" style="font-size: 3rem; font-weight: 800; margin-top: 10px; color: var(--accent);">0%</div>
-            <div id="encouragement" style="font-size: 1.2rem; margin-top: 10px; font-weight: 600;"></div>
+  <!-- ==================== STATS & HISTORY MODAL ==================== -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-header-row">
+          <div class="modal-title-group">
+            <span class="modal-title-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </span>
+            <h3 id="stats-modal-title">Thống kê &amp; Lịch sử học tập</h3>
+          </div>
+          <button type="button" class="modal-close" data-action="close-stats" aria-label="Đóng">
+            <span class="modal-close-circle" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </span>
+          </button>
         </div>
-
-        <div id="quiz-content">
-            <h2 style="margin-top:0; color: var(--primary);">Part 1: Multiple Choice</h2>
-            <div id="mc-container"></div>
-
-            <h2 style="color: var(--primary); margin-top: 40px;">Part 2: Sentence Reordering</h2>
-            <p style="font-weight: 600; color: var(--text-light); margin-bottom: 20px;">Tap the words in the correct order to build the sentence.</p>
-            <div id="order-container"></div>
-        </div>
-
-        <button class="btn" id="submit-btn" onclick="submitAnswers()">Finish & Review ✨</button>
-        <button class="btn hidden" id="retry-btn" style="background-color: var(--primary); color: white; box-shadow: 0 8px 0px #010a4d;" onclick="location.reload()">New Quest 🔄</button>
+      </div>
+      <div id="stats-modal-body" class="modal-body"></div>
     </div>
-</div>
+  </div>
 
-<script>
-    /* --- DATABASE --- 
-       Lưu ý: Bạn hãy thêm đầy đủ các câu hỏi vào mảng db này theo cấu trúc bên dưới.
-    */
-    const db = [
-    // PRESENT SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'present_simple', q: "He ____ his teeth twice a day.", opts: ["brush", "brushes", "brushing", "is brush"], a: "B", exp: "Động từ tận cùng bằng 'sh' + chủ ngữ số ít -> thêm 'es'.", trans: "Anh ấy đánh răng hai lần một ngày." },
-    { type: 'mc', tag: 'present_simple', q: "The Earth ____ around the Sun.", opts: ["move", "moves", "moving", "moved"], a: "B", exp: "Sự thật hiển nhiên (Facts) -> Hiện tại đơn, chủ ngữ số ít thêm 's'.", trans: "Trái đất quay quanh Mặt trời." },
-    { type: 'mc', tag: 'present_simple', q: "____ your father work in a bank?", opts: ["Do", "Is", "Does", "Are"], a: "C", exp: "Câu hỏi với động từ thường, chủ ngữ 'your father' (số ít) -> dùng 'Does'.", trans: "Bố bạn có làm việc ở ngân hàng không?" },
-    { type: 'mc', tag: 'present_simple', q: "Our classes ____ at 8:00 AM every morning.", opts: ["start", "starts", "starting", "started"], a: "A", exp: "Lịch trình cố định. Chủ ngữ 'Our classes' (số nhiều) -> giữ nguyên mẫu.", trans: "Các tiết học của chúng tôi bắt đầu lúc 8 giờ sáng mỗi ngày." },
-    { type: 'mc', tag: 'present_simple', q: "She ____ to the cinema very often.", opts: ["don't go", "doesn't goes", "doesn't go", "not go"], a: "C", exp: "Phủ định: Does + not + V-nguyên mẫu (không thêm s/es vào động từ chính nữa).", trans: "Cô ấy không thường xuyên đi xem phim." },
-    { type: 'mc', tag: 'present_simple', q: "A baby ____ when it is hungry.", opts: ["cry", "cries", "crying", "is cry"], a: "B", exp: "Động từ tận cùng là phụ âm + 'y' -> đổi 'y' thành 'i' rồi thêm 'es'.", trans: "Em bé khóc khi nó thấy đói." },
-    { type: 'mc', tag: 'present_simple', q: "I ____ breakfast at home every day.", opts: ["have", "has", "having", "had"], a: "A", exp: "Chủ ngữ 'I' dùng động từ nguyên mẫu 'have'.", trans: "Tôi ăn sáng tại nhà mỗi ngày." },
-    { type: 'mc', tag: 'present_simple', q: "Rice ____ in tropical climates.", opts: ["grow", "grows", "growing", "is grow"], a: "B", exp: "Sự thật hiển nhiên. 'Rice' là danh từ không đếm được -> dùng số ít.", trans: "Lúa gạo mọc ở những vùng khí hậu nhiệt đới." },
-    { type: 'mc', tag: 'present_simple', q: "What ____ 'stewardess' mean?", opts: ["do", "is", "does", "are"], a: "C", exp: "Câu hỏi Wh-. 'stewardess' là danh từ số ít -> dùng trợ động từ 'does'.", trans: "Từ 'stewardess' có nghĩa là gì?" },
-    { type: 'mc', tag: 'present_simple', q: "They ____ very happy together.", opts: ["be", "is", "are", "am"], a: "C", exp: "Động từ 'To be' đi với chủ ngữ số nhiều 'They' là 'are'.", trans: "Họ rất hạnh phúc khi ở bên nhau." },
-    { type: 'order', tag: 'present_simple', q: "often / how / you / do / exercise / ?", a: "How often do you exercise?", exp: "Cấu trúc hỏi về tần suất: How often + do/does + S + V?", trans: "Bạn có thường xuyên tập thể dục không?" },
-    { type: 'order', tag: 'present_simple', q: "usually / is / for / late / school / he", a: "He is usually late for school.", exp: "Trạng từ tần suất đứng SAU động từ 'to be'.", trans: "Cậu ấy thường xuyên đi học muộn." },
-    { type: 'order', tag: 'present_simple', q: "not / watch / do / they / horror / movies", a: "They do not watch horror movies.", exp: "Cấu trúc phủ định với động từ thường.", trans: "Họ không xem phim kinh dị." },
-    { type: 'order', tag: 'present_simple', q: "on / she / always / time / arrives", a: "She always arrives on time.", exp: "Trạng từ tần suất đứng TRƯỚC động từ thường.", trans: "Cô ấy luôn luôn đến đúng giờ." },
-    { type: 'order', tag: 'present_simple', q: "your / does / live / sister / where / ?", a: "Where does your sister live?", exp: "Câu hỏi Wh- với ngôi thứ 3 số ít.", trans: "Em gái bạn sống ở đâu?" },
-    { type: 'order', tag: 'present_simple', q: "Sunday / on / work / doesn't / he", a: "He doesn't work on Sunday.", exp: "S + doesn't + V-inf. 'On + thứ' dùng giới từ 'on'.", trans: "Anh ấy không làm việc vào ngày Chủ Nhật." },
-    { type: 'order', tag: 'present_simple', q: "in / we / sometimes / the / park / walk", a: "We sometimes walk in the park.", exp: "Vị trí trạng từ chỉ tần suất 'sometimes'.", trans: "Thỉnh thoảng chúng tôi đi dạo trong công viên." },
-    { type: 'order', tag: 'present_simple', q: "best / drinks / my / friend / never / tea", a: "My best friend never drinks tea.", exp: "Dấu hiệu 'never' và chia động từ 'drinks' theo 'my best friend'.", trans: "Bạn thân của tôi không bao giờ uống trà." },
-    { type: 'order', tag: 'present_simple', q: "parents / do / what / your / do / ?", a: "What do your parents do?", exp: "Câu hỏi về nghề nghiệp: What + do/does + S + do?", trans: "Bố mẹ bạn làm nghề gì?" },
-    { type: 'order', tag: 'present_simple', q: "English / children / simple / learn / songs", a: "Children learn simple English songs.", exp: "Tính từ 'simple English' đứng trước danh từ 'songs'.", trans: "Trẻ em học những bài hát tiếng Anh đơn giản." },
-    
-    // PAST SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'past_simple', q: "They ____ a new car yesterday.", opts: ["buy", "bought", "buying", "buys"], a: "B", exp: "Dấu hiệu 'yesterday' -> Quá khứ đơn. Bất quy tắc: buy -> bought.", trans: "Họ đã mua xe mới hôm qua." },
-    { type: 'mc', tag: 'past_simple', q: "I ____ see him at the party last night.", opts: ["didn't", "don't", "wasn't", "not"], a: "A", exp: "Phủ định quá khứ: didn't + V-nguyên mẫu (see).", trans: "Tôi không thấy anh ấy ở bữa tiệc tối qua." },
-    { type: 'mc', tag: 'past_simple', q: "Where ____ you go last summer?", opts: ["do", "did", "were", "are"], a: "B", exp: "Câu hỏi có động từ thường (go) -> dùng trợ động từ 'did'.", trans: "Bạn đã đi đâu mùa hè trước?" },
-    { type: 'mc', tag: 'past_simple', q: "She ____ home early last night.", opts: ["come", "came", "comes", "coming"], a: "B", exp: "Bất quy tắc: come -> came.", trans: "Cô ấy về nhà sớm tối qua." },
-    { type: 'mc', tag: 'past_simple', q: "We ____ to Paris two years ago.", opts: ["travel", "traveled", "travels", "traveling"], a: "B", exp: "Dấu hiệu 'ago' -> dùng V2/ed.", trans: "Chúng tôi đã đi du lịch Paris hai năm trước." },
-    { type: 'mc', tag: 'past_simple', q: "____ the weather good yesterday?", opts: ["Did", "Was", "Were", "Is"], a: "B", exp: "Câu hỏi với tính từ (good), chủ ngữ số ít -> dùng 'Was'. Không dùng 'Did' vì không có động từ thường.", trans: "Hôm qua thời tiết có tốt không?" },
-    { type: 'mc', tag: 'past_simple', q: "He ____ his phone at the restaurant.", opts: ["leave", "leaves", "left", "leaved"], a: "C", exp: "Bất quy tắc: leave -> left.", trans: "Anh ấy đã để quên điện thoại ở nhà hàng." },
-    { type: 'mc', tag: 'past_simple', q: "They ____ married in 2020.", opts: ["get", "got", "gotten", "getting"], a: "B", exp: "Sự việc đã kết thúc trong quá khứ (2020). Bất quy tắc: get -> got.", trans: "Họ đã kết hôn năm 2020." },
-    { type: 'mc', tag: 'past_simple', q: "I ____ a letter to my friend last week.", opts: ["write", "wrote", "written", "writing"], a: "B", exp: "Bất quy tắc: write -> wrote.", trans: "Tôi đã viết thư cho bạn tôi tuần trước." },
-    { type: 'mc', tag: 'past_simple', q: "The movie ____ at 8 PM and finished at 10 PM.", opts: ["start", "starts", "started", "starting"], a: "C", exp: "Hành động đã hoàn thành trong quá khứ.", trans: "Bộ phim đã bắt đầu lúc 8 giờ và kết thúc lúc 10 giờ tối." },
-    { type: 'order', tag: 'past_simple', q: "late / was / I / work / for / yesterday", a: "I was late for work yesterday.", exp: "To be ở quá khứ: I + was.", trans: "Hôm qua tôi đã đi làm muộn." },
-    { type: 'order', tag: 'past_simple', q: "did / watch / you / match / the / ?", a: "Did you watch the match?", exp: "Câu hỏi Yes/No: Did + S + V-inf?", trans: "Bạn đã xem trận đấu đó chưa?" },
-    { type: 'order', tag: 'past_simple', q: "pizza / ate / we / night / last", a: "We ate pizza last night.", exp: "Bất quy tắc: eat -> ate.", trans: "Chúng tôi đã ăn pizza tối qua." },
-    { type: 'order', tag: 'past_simple', q: "born / was / she / 1990 / in", a: "She was born in 1990.", exp: "Cấu trúc 'was born' luôn dùng ở quá khứ đơn.", trans: "Cô ấy sinh năm 1990." },
-    { type: 'order', tag: 'past_simple', q: "didn't / like / I / movie / the", a: "I didn't like the movie.", exp: "Phủ định: S + didn't + V-inf.", trans: "Tôi không thích bộ phim đó." },
-    { type: 'order', tag: 'past_simple', q: "when / arrive / you / did / ?", a: "When did you arrive?", exp: "Câu hỏi Wh-: Wh-word + did + S + V-inf?", trans: "Bạn đã đến khi nào?" },
-    { type: 'order', tag: 'past_simple', q: "home / walked / they / school / from", a: "They walked home from school.", exp: "Hành động đã xảy ra và kết thúc.", trans: "Họ đã đi bộ về nhà từ trường." },
-    { type: 'order', tag: 'past_simple', q: "it / rained / heavily / yesterday", a: "It rained heavily yesterday.", exp: "Dấu hiệu 'yesterday'.", trans: "Hôm qua trời mưa rất to." },
-    { type: 'order', tag: 'past_simple', q: "finished / work / he / at / 5", a: "He finished work at 5.", exp: "Thêm 'ed' cho động từ có quy tắc.", trans: "Anh ấy đã xong việc lúc 5 giờ." },
-    { type: 'order', tag: 'past_simple', q: "did / why / leave / early / she / ?", a: "Why did she leave early?", exp: "Wh-word + did + S + V-inf?", trans: "Tại sao cô ấy lại rời đi sớm?" },
-    
-    // FUTURE SIMPLE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'future_simple', q: "I think it ____ rain tomorrow.", opts: ["will", "is going to", "is", "shall"], a: "A", exp: "Dự đoán dựa trên quan điểm cá nhân (I think) -> Dùng 'Will'.", trans: "Tôi nghĩ ngày mai trời sẽ mưa." },
-    { type: 'mc', tag: 'future_simple', q: "Look at the clouds! It ____ rain.", opts: ["will", "is going to", "wills", "going to"], a: "B", exp: "Dự đoán có bằng chứng cụ thể ở hiện tại (clouds) -> Dùng 'Be going to'.", trans: "Nhìn mây kìa! Trời sắp mưa rồi." },
-    { type: 'mc', tag: 'future_simple', q: "I promise I ____ help you.", opts: ["am going to", "will", "am", "do"], a: "B", exp: "Lời hứa (Promise) -> Dùng 'Will'.", trans: "Tôi hứa tôi sẽ giúp bạn." },
-    { type: 'mc', tag: 'future_simple', q: "They ____ arrive at 8 PM.", opts: ["will", "is going to", "go to", "shall"], a: "A", exp: "Diễn tả một sự kiện sẽ xảy ra trong tương lai (Future fact).", trans: "Họ sẽ đến lúc 8 giờ tối." },
-    { type: 'mc', tag: 'future_simple', q: "I have to go now. I ____ call you later.", opts: ["am", "will", "am going", "going to"], a: "B", exp: "Quyết định đưa ra ngay lúc nói (Spontaneous decision) -> Dùng 'Will'.", trans: "Tôi phải đi rồi. Tôi sẽ gọi lại cho bạn sau." },
-    { type: 'mc', tag: 'future_simple', q: "We ____ have a meeting tomorrow morning.", opts: ["are going to", "wills", "go to", "shall"], a: "A", exp: "Kế hoạch/Dự định đã có từ trước (Plan) -> Dùng 'Be going to'.", trans: "Chúng tôi định sẽ có cuộc họp vào sáng mai." },
-    { type: 'mc', tag: 'future_simple', q: "She ____ study abroad next year.", opts: ["is", "is going to", "goes to", "shall"], a: "B", exp: "Kế hoạch chắc chắn trong tương lai -> Dùng 'Be going to'.", trans: "Cô ấy dự định đi du học vào năm sau." },
-    { type: 'mc', tag: 'future_simple', q: "____ you help me with this box?", opts: ["Will", "Are", "Do", "Shall"], a: "A", exp: "Câu yêu cầu/đề nghị (Request) -> Dùng 'Will'.", trans: "Bạn giúp tôi bê cái hộp này được không?" },
-    { type: 'mc', tag: 'future_simple', q: "Don't worry, I ____ be there on time.", opts: ["am", "will", "am going", "going to"], a: "B", exp: "Lời hứa/Sự đảm bảo (Assurance) -> Dùng 'Will'.", trans: "Đừng lo, tôi sẽ có mặt đúng giờ." },
-    { type: 'mc', tag: 'future_simple', q: "I think they ____ not come to the party.", opts: ["will", "are", "do", "is"], a: "A", exp: "Phủ định của tương lai đơn: Will not (Won't).", trans: "Tôi nghĩ họ sẽ không đến bữa tiệc đâu." },
-    { type: 'order', tag: 'future_simple', q: "travel / will / to / Japan / next / I / year", a: "I will travel to Japan next year.", exp: "Cấu trúc tương lai đơn: S + will + V.", trans: "Tôi sẽ đi Nhật vào năm sau." },
-    { type: 'order', tag: 'future_simple', q: "are / visit / going / to / we / our mom", a: "We are going to visit our mom.", exp: "Dự định: S + be going to + V.", trans: "Chúng tôi định đi thăm mẹ." },
-    { type: 'order', tag: 'future_simple', q: "call / you / I / back / later / will", a: "I will call you back later.", exp: "Quyết định tức thì: Will.", trans: "Tôi sẽ gọi lại cho bạn sau." },
-    { type: 'order', tag: 'future_simple', q: "going / is / to / she / doctor / the / see", a: "She is going to see the doctor.", exp: "Kế hoạch đi khám bệnh -> Dùng Be going to.", trans: "Cô ấy định đi gặp bác sĩ." },
-    { type: 'order', tag: 'future_simple', q: "will / tomorrow / what / you / do / ?", a: "What will you do tomorrow?", exp: "Câu hỏi Wh- với Will.", trans: "Ngày mai bạn sẽ làm gì?" },
-    { type: 'order', tag: 'future_simple', q: "not / I / going / am / to / that / eat", a: "I am not going to eat that.", exp: "Phủ định của tương lai gần: Be + not + going to.", trans: "Tôi không định ăn cái đó đâu." },
-    { type: 'order', tag: 'future_simple', q: "rain / it / will / tonight / ?", a: "Will it rain tonight?", exp: "Câu hỏi Yes/No về dự đoán.", trans: "Liệu tối nay trời có mưa không?" },
-    { type: 'order', tag: 'future_simple', q: "probably / will / he / late / be", a: "He will probably be late.", exp: "Vị trí trạng từ: Will + probably + V.", trans: "Anh ấy có lẽ sẽ đến muộn." },
-    { type: 'order', tag: 'future_simple', q: "are / to / we / movie / a / going / watch", a: "We are going to watch a movie.", exp: "Kế hoạch giải trí -> Be going to.", trans: "Chúng tôi định đi xem phim." },
-    { type: 'order', tag: 'future_simple', q: "will / when / arrive / guests / our / ?", a: "When will our guests arrive?", exp: "Câu hỏi về thời gian trong tương lai.", trans: "Khi nào khách của chúng ta sẽ đến?" },
-    
-    // PRESENT CONTINUOUS - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
-    { type: 'mc', tag: 'present_cont', q: "Listen! Someone ____ the piano.", opts: ["play", "plays", "is playing", "played"], a: "C", exp: "Dấu hiệu mệnh lệnh 'Listen!' -> Hành động đang xảy ra ngay lúc nói.", trans: "Nghe kìa! Có ai đó đang chơi đàn piano." },
-    { type: 'mc', tag: 'present_cont', q: "We ____ dinner at the moment.", opts: ["have", "are having", "had", "having"], a: "B", exp: "'At the moment' -> Hiện tại tiếp diễn. 'Have' ở đây nghĩa là 'ăn' nên được chia V-ing.", trans: "Chúng tôi đang dùng bữa tối ngay lúc này." },
-    { type: 'mc', tag: 'present_cont', q: "He ____ working today, he is sick.", opts: ["isn't", "doesn't", "not", "aren't"], a: "A", exp: "Hành động mang tính tạm thời (hôm nay nghỉ). Phủ định với 'is' -> isn't.", trans: "Hôm nay anh ấy không đi làm, anh ấy bị ốm." },
-    { type: 'mc', tag: 'present_cont', q: "____ you waiting for someone?", opts: ["Do", "Are", "Is", "Does"], a: "B", exp: "Câu hỏi Yes/No: Are + S + V-ing?", trans: "Bạn đang đợi ai đó phải không?" },
-    { type: 'mc', tag: 'present_cont', q: "She ____ a book right now.", opts: ["read", "reads", "is reading", "reading"], a: "C", exp: "Dấu hiệu 'Right now' -> Đang xảy ra.", trans: "Cô ấy đang đọc sách ngay bây giờ." },
-    { type: 'mc', tag: 'present_cont', q: "They ____ to London tomorrow.", opts: ["travel", "are traveling", "travels", "traveling"], a: "B", exp: "Kế hoạch tương lai đã được sắp xếp (Future arrangement) -> Dùng HTTD.", trans: "Họ sẽ đi London vào ngày mai (đã lên lịch)." },
-    { type: 'mc', tag: 'present_cont', q: "I ____ my homework now.", opts: ["do", "doing", "am doing", "does"], a: "C", exp: "Chủ ngữ 'I' đi với 'am' + doing.", trans: "Bây giờ tôi đang làm bài tập." },
-    { type: 'mc', tag: 'present_cont', q: "What ____ you doing?", opts: ["are", "is", "do", "does"], a: "A", exp: "Câu hỏi Wh-: Wh + be + S + V-ing?", trans: "Bạn đang làm cái gì thế?" },
-    { type: 'mc', tag: 'present_cont', q: "He ____ not coming to the party.", opts: ["is", "are", "am", "does"], a: "A", exp: "Chủ ngữ 'He' (số ít) -> dùng trợ động từ 'is'.", trans: "Anh ấy sẽ không đến bữa tiệc đâu." },
-    { type: 'mc', tag: 'present_cont', q: "The kids ____ in the garden.", opts: ["play", "plays", "are playing", "played"], a: "C", exp: "Hành động đang diễn ra. 'The kids' là số nhiều -> are playing.", trans: "Bọn trẻ đang chơi ngoài vườn." },
-    { type: 'order', tag: 'present_cont', q: "is / she / book / reading / a / now", a: "She is reading a book now.", exp: "Cấu trúc khẳng định: S + be + V-ing.", trans: "Cô ấy đang đọc một cuốn sách." },
-    { type: 'order', tag: 'present_cont', q: "why / crying / are / you / ?", a: "Why are you crying?", exp: "Câu hỏi Wh-: Tại sao bạn đang khóc?", trans: "Tại sao bạn lại khóc?" },
-    { type: 'order', tag: 'present_cont', q: "sleeping / baby / the / is / Shh!", a: "Shh! The baby is sleeping.", exp: "Câu mệnh lệnh cảnh báo + hành động đang xảy ra.", trans: "Suỵt! Em bé đang ngủ." },
-    { type: 'order', tag: 'present_cont', q: "am / I / TV / watching / not", a: "I am not watching TV.", exp: "Câu phủ định: I + am not + V-ing.", trans: "Tôi đang không xem TV." },
-    { type: 'order', tag: 'present_cont', q: "are / what / doing / you / tonight / ?", a: "What are you doing tonight?", exp: "Hỏi về kế hoạch tối nay.", trans: "Tối nay bạn định làm gì?" },
-    { type: 'order', tag: 'present_cont', q: "cooking / dinner / mom / is / my", a: "My mom is cooking dinner.", exp: "Hành động đang xảy ra tại thời điểm nói.", trans: "Mẹ tôi đang nấu bữa tối." },
-    { type: 'order', tag: 'present_cont', q: "they / are / where / going / ?", a: "Where are they going?", exp: "Câu hỏi về hướng di chuyển hiện tại.", trans: "Họ đang đi đâu vậy?" },
-    { type: 'order', tag: 'present_cont', q: "getting / is / dark / it", a: "It is getting dark.", exp: "Diễn tả sự thay đổi dần dần (Process of change).", trans: "Trời đang tối dần." },
-    { type: 'order', tag: 'present_cont', q: "not / working / computer / my / is", a: "My computer is not working.", exp: "Diễn tả tình trạng hỏng hóc/không hoạt động tạm thời.", trans: "Máy tính của tôi đang không chạy." },
-    { type: 'order', tag: 'present_cont', q: "waiting / who / for / you / are / ?", a: "Who are you waiting for?", exp: "Giới từ 'for' đặt cuối câu trong câu hỏi Wh-.", trans: "Bạn đang đợi ai thế?" },
-    
-    // PRESENT PERFECT - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
-    { type: 'mc', tag: 'present_perf', q: "I can't find my wallet. I ____ lost it.", opts: ["have", "has", "had", "did"], a: "A", exp: "Hành động xảy ra trong quá khứ nhưng để lại hậu quả ở hiện tại (chưa tìm thấy).", trans: "Tôi không tìm thấy ví. Tôi đã làm mất nó rồi." },
-    { type: 'mc', tag: 'present_perf', q: "She ____ visited London twice.", opts: ["have", "has", "is", "did"], a: "B", exp: "Nói về trải nghiệm trong đời (Life experience) -> Has + V3.", trans: "Cô ấy đã đến thăm London 2 lần." },
-    { type: 'mc', tag: 'present_perf', q: "We haven't ____ the movie yet.", opts: ["see", "saw", "seen", "seeing"], a: "C", exp: "Sau Have/Has phải là động từ ở cột 3 (V3/Past Participle).", trans: "Chúng tôi vẫn chưa xem bộ phim đó." },
-    { type: 'mc', tag: 'present_perf', q: "____ you ever been to Japan?", opts: ["Have", "Has", "Did", "Do"], a: "A", exp: "Câu hỏi về trải nghiệm: Have + S + ever + V3?", trans: "Bạn đã từng đến Nhật Bản bao giờ chưa?" },
-    { type: 'mc', tag: 'present_perf', q: "They ____ just arrived at the airport.", opts: ["have", "has", "had", "are"], a: "A", exp: "'Just' (vừa mới) chỉ hành động vừa xảy ra -> Have/Has + just + V3.", trans: "Họ vừa mới đến sân bay." },
-    { type: 'mc', tag: 'present_perf', q: "He ____ lived here since 2010.", opts: ["have", "has", "had", "is"], a: "B", exp: "'Since' + mốc thời gian (2010). Chủ ngữ 'He' dùng 'Has'.", trans: "Anh ấy đã sống ở đây từ năm 2010." },
-    { type: 'mc', tag: 'present_perf', q: "I ____ finished my homework, can I go out?", opts: ["have", "has", "am", "did"], a: "A", exp: "Hành động đã hoàn thành và quan trọng là kết quả hiện tại (xong rồi).", trans: "Con đã làm xong bài tập, con đi chơi được không?" },
-    { type: 'mc', tag: 'present_perf', q: "____ she eaten lunch yet?", opts: ["Has", "Have", "Did", "Does"], a: "A", exp: "Câu hỏi với 'Yet' ở cuối câu -> Thì hiện tại hoàn thành.", trans: "Cô ấy đã ăn trưa chưa?" },
-    { type: 'mc', tag: 'present_perf', q: "We ____ never seen that movie.", opts: ["have", "has", "had", "did"], a: "A", exp: "Dấu hiệu 'Never'. Vị trí: Have + never + V3.", trans: "Chúng tôi chưa bao giờ xem bộ phim đó." },
-    { type: 'mc', tag: 'present_perf', q: "How long ____ you known her?", opts: ["have", "has", "did", "do"], a: "A", exp: "Câu hỏi 'How long' (Bao lâu) thường đi với thì HTHT với động từ tri giác (know).", trans: "Bạn biết cô ấy được bao lâu rồi?" },
-    { type: 'order', tag: 'present_perf', q: "lived / have / I / here / years / for / two", a: "I have lived here for two years.", exp: "For + period of time.", trans: "Tôi đã sống ở đây 2 năm." },
-    { type: 'order', tag: 'present_perf', q: "just / has / he / finished / work", a: "He has just finished work.", exp: "'Just' comes between has and V3.", trans: "Anh ấy vừa mới xong việc." },
-    { type: 'order', tag: 'present_perf', q: "you / ever / eaten / sushi / have / ?", a: "Have you ever eaten sushi?", exp: "Experience question: Have + S + ever + V3?", trans: "Bạn đã bao giờ ăn sushi chưa?" },
-    { type: 'order', tag: 'present_perf', q: "has / she / not / yet / arrived", a: "She has not arrived yet.", exp: "'Yet' in negative present perfect.", trans: "Cô ấy vẫn chưa đến." },
-    { type: 'order', tag: 'present_perf', q: "since / known / I / have / him / 2015", a: "I have known him since 2015.", exp: "'Since' with specific point in time.", trans: "Tôi biết anh ấy từ năm 2015." },
-    { type: 'order', tag: 'present_perf', q: "been / have / where / you / ?", a: "Where have you been?", exp: "Question about recent whereabouts.", trans: "Bạn đã ở đâu?" },
-    { type: 'order', tag: 'present_perf', q: "already / seen / have / movie / I / that", a: "I have already seen that movie.", exp: "'Already' comes between have and V3.", trans: "Tôi đã xem bộ phim đó rồi." },
-    { type: 'order', tag: 'present_perf', q: "how / books / many / read / you / have / ?", a: "How many books have you read?", exp: "Question about quantity with present perfect.", trans: "Bạn đã đọc bao nhiêu quyển sách?" },
-    { type: 'order', tag: 'present_perf', q: "never / traveled / have / I / plane / by", a: "I have never traveled by plane.", exp: "'Never' with present perfect.", trans: "Tôi chưa bao giờ đi du lịch bằng máy bay." },
-    { type: 'order', tag: 'present_perf', q: "already / saved / have / money / we / enough", a: "We have already saved enough money.", exp: "'already' dùng cho hành động đã làm rồi, thường đứng sau 'have'.", trans: "Chúng tôi đã tiết kiệm đủ tiền rồi." },
-    
-    // PAST PERFECT - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'past_perf', q: "When I arrived at the station, the train ____ already left.", opts: ["has", "have", "had", "was"], a: "C", exp: "Hành động tàu đi xảy ra TRƯỚC hành động 'đến' (quá khứ của quá khứ) -> Had + V3.", trans: "Khi tôi đến ga, tàu đã đi mất rồi." },
-    { type: 'mc', tag: 'past_perf', q: "She was hungry because she ____ eaten anything all day.", opts: ["hasn't", "hadn't", "didn't", "wouldn't"], a: "B", exp: "Nguyên nhân (chưa ăn) xảy ra trước kết quả trong quá khứ (thấy đói).", trans: "Cô ấy đói vì trước đó cô ấy chưa ăn gì cả." },
-    { type: 'mc', tag: 'past_perf', q: "They ____ finished the project before the deadline yesterday.", opts: ["have", "has", "had", "were"], a: "C", exp: "Hoàn thành trước một mốc thời gian cụ thể trong quá khứ.", trans: "Họ đã hoàn thành dự án trước hạn chót ngày hôm qua." },
-    { type: 'mc', tag: 'past_perf', q: "I ____ never seen such a beautiful sunset before that trip.", opts: ["have", "has", "had", "did"], a: "C", exp: "Trải nghiệm tính đến một thời điểm trong quá khứ -> Dùng Had + never + V3.", trans: "Trước chuyến đi đó, tôi chưa từng thấy hoàng hôn nào đẹp như vậy." },
-    { type: 'mc', tag: 'past_perf', q: "____ you visited Paris before you moved to France?", opts: ["Have", "Had", "Did", "Were"], a: "B", exp: "Hỏi về một hành động xảy ra trước một hành động quá khứ khác (moved).", trans: "Bạn đã từng thăm Paris trước khi bạn chuyển sang Pháp sống chưa?" },
-    { type: 'mc', tag: 'past_perf', q: "He suddenly realized he ____ his wallet at home.", opts: ["forget", "forgot", "had forgotten", "has forgotten"], a: "C", exp: "Việc 'quên' xảy ra trước việc 'nhận ra'.", trans: "Anh ấy đột nhiên nhận ra mình đã quên ví ở nhà." },
-    { type: 'mc', tag: 'past_perf', q: "After they ____ dinner, they went out for a walk.", opts: ["had", "have", "had had", "have had"], a: "C", exp: "Cấu trúc: After + S + Had + V3. Ở đây V3 của 'have' (ăn) chính là 'had'.", trans: "Sau khi họ ăn tối xong, họ đã đi dạo." },
-    { type: 'mc', tag: 'past_perf', q: "She ____ already left the office when I called her.", opts: ["has", "have", "had", "was"], a: "C", exp: "Hành động 'rời đi' hoàn thành trước hành động 'gọi'.", trans: "Cô ấy đã rời văn phòng rồi khi tôi gọi cho cô ấy." },
-    { type: 'mc', tag: 'past_perf', q: "We ____ never met before that fateful day.", opts: ["have", "has", "had", "did"], a: "C", exp: "Dùng Had + never + V3 để nói về việc chưa từng làm trước một mốc quá khứ.", trans: "Chúng tôi chưa từng gặp nhau trước ngày định mệnh đó." },
-    { type: 'mc', tag: 'past_perf', q: "By the time we arrived at the cinema, the show ____.", opts: ["start", "started", "had started", "has started"], a: "C", exp: "Cấu trúc 'By the time + QKĐ, S + QKHT'.", trans: "Vào lúc chúng tôi đến rạp, buổi diễn đã bắt đầu rồi." },
-    { type: 'order', tag: 'past_perf', q: "had / finished / We / dinner / he / before / arrived", a: "We had finished dinner before he arrived.", exp: "Hành động ăn xong xảy ra trước khi anh ấy đến.", trans: "Chúng tôi đã ăn xong trước khi anh ấy đến." },
-    { type: 'order', tag: 'past_perf', q: "never / she / been / had / abroad / before", a: "She had never been abroad before.", exp: "Vị trí trạng từ: Had + never + V3.", trans: "Trước đó cô ấy chưa bao giờ ra nước ngoài." },
-    { type: 'order', tag: 'past_perf', q: "had / left / They / already / when / came / I", a: "They had already left when I came.", exp: "Already đứng giữa Had và V3.", trans: "Họ đã rời đi khi tôi đến." },
-    { type: 'order', tag: 'past_perf', q: "left / I / had / keys / my / home / at", a: "I had left my keys at home.", exp: "Cấu trúc khẳng định thì Quá khứ hoàn thành.", trans: "Tôi đã để quên chìa khóa ở nhà." },
-    { type: 'order', tag: 'past_perf', q: "had / she / studied / before / the / test", a: "She had studied before the test.", exp: "Hoàn thành việc học trước khi kỳ thi diễn ra.", trans: "Cô ấy đã ôn tập trước khi bài kiểm tra bắt đầu." },
-    { type: 'order', tag: 'past_perf', q: "had / he / never / flown / before / that", a: "He had never flown before that.", exp: "Kể về một trải nghiệm đầu tiên trong quá khứ.", trans: "Trước đó anh ấy chưa bao giờ đi máy bay." },
-    { type: 'order', tag: 'past_perf', q: "lost / had / weight / he / before / wedding / the", a: "He had lost weight before the wedding.", exp: "Hành động hoàn thành trước một sự kiện quá khứ.", trans: "Anh ấy đã giảm cân trước khi đám cưới diễn ra." },
-    { type: 'order', tag: 'past_perf', q: "finished / work / had / I / by / 6", a: "I had finished work by 6.", exp: "By + mốc thời gian quá khứ -> dùng QKHT.", trans: "Tôi đã xong việc vào lúc 6 giờ." },
-    { type: 'order', tag: 'past_perf', q: "met / had / they / before / never / that", a: "They had never met before that.", exp: "Phủ định trải nghiệm trong quá khứ.", trans: "Trước đó họ chưa từng gặp nhau." },
-    { type: 'order', tag: 'past_perf', q: "had / seen / movie / I / that / already", a: "I had already seen that movie.", exp: "S + had + already + V3.", trans: "Tôi đã xem bộ phim đó trước lúc ấy rồi." },
-    
-    // CONDITIONAL 3 - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'cond_3', q: "If I had known about the problem, I ____ told you.", opts: ["would", "will", "would have", "had"], a: "C", exp: "Câu điều kiện loại 3 (trái với quá khứ): If + S + had + V3, S + would have + V3.", trans: "Nếu lúc đó tôi biết thì tôi đã nói với bạn rồi." },
-    { type: 'mc', tag: 'cond_3', q: "If it hadn't rained yesterday, we ____ to the beach.", opts: ["went", "would go", "would have gone", "will go"], a: "C", exp: "Vế kết quả loại 3: diễn tả một việc đã không xảy ra trong quá khứ.", trans: "Nếu hôm qua trời không mưa, chúng tôi đã đi biển rồi." },
-    { type: 'mc', tag: 'cond_3', q: "She would have passed the exam if she ____ harder.", opts: ["studied", "had studied", "would study", "studies"], a: "B", exp: "Vế 'If' của câu điều kiện loại 3 luôn chia ở thì Quá khứ hoàn thành (had + V3).", trans: "Cô ấy đã đậu kỳ thi nếu cô ấy học chăm hơn." },
-    { type: 'mc', tag: 'cond_3', q: "If they ____ earlier, they wouldn't have missed the train.", opts: ["left", "had left", "would leave", "leave"], a: "B", exp: "Giả định một việc trái với thực tế đã lỡ tàu: dùng 'had left'.", trans: "Nếu họ rời đi sớm hơn, họ đã không lỡ chuyến tàu." },
-    { type: 'mc', tag: 'cond_3', q: "I ____ you if I had seen you at the mall.", opts: ["would help", "would have helped", "helped", "had helped"], a: "B", exp: "Cấu trúc: would have + V3 diễn tả một hành động có thể đã xảy ra.", trans: "Tôi đã giúp bạn nếu tôi nhìn thấy bạn ở trung tâm thương mại." },
-    { type: 'mc', tag: 'cond_3', q: "If he ____ the instructions, he wouldn't have made mistakes.", opts: ["followed", "had followed", "follows", "would follow"], a: "B", exp: "Diễn tả sự hối tiếc về một việc không làm trong quá khứ.", trans: "Nếu anh ấy làm theo hướng dẫn, anh ấy đã không mắc lỗi." },
-    { type: 'mc', tag: 'cond_3', q: "We ____ lost if we had taken a map with us.", opts: ["wouldn't have", "wouldn't", "hadn't", "didn't"], a: "A", exp: "Lưu ý: 'wouldn't have' + P.P (ở đây P.P 'gotten' được lược bớt hoặc hiểu ngầm).", trans: "Chúng tôi đã không bị lạc nếu chúng tôi mang theo bản đồ." },
-    { type: 'mc', tag: 'cond_3', q: "If she ____ about the meeting, she would have attended.", opts: ["knew", "had known", "knows", "would know"], a: "B", exp: "Sự thật là cô ấy không biết, nên giả định dùng Quá khứ hoàn thành.", trans: "Nếu cô ấy biết về cuộc họp, cô ấy đã tham dự rồi." },
-    { type: 'mc', tag: 'cond_3', q: "They ____ the game if they had practiced more.", opts: ["would win", "would have won", "won", "had won"], a: "B", exp: "Vế kết quả loại 3: would have + won (V3 của win).", trans: "Họ đã thắng trận đấu nếu họ luyện tập nhiều hơn." },
-    { type: 'mc', tag: 'cond_3', q: "If I ____ you were coming, I would have prepared dinner.", opts: ["know", "knew", "had known", "would know"], a: "C", exp: "Dùng để diễn tả một tình huống giả định: If + S + had + V3.", trans: "Nếu tôi biết bạn sẽ đến, tôi đã chuẩn bị bữa tối rồi." },
-    { type: 'order', tag: 'cond_3', q: "passed / you / had / if / studied harder / You / would / have", a: "You would have passed if you had studied harder.", exp: "Vế kết quả đứng trước, không cần dấu phẩy.", trans: "Bạn đã đậu nếu bạn chịu học chăm chỉ hơn." },
-    { type: 'order', tag: 'cond_3', q: "known / I / had / If / I / would / have / called", a: "If I had known I would have called.", exp: "Vế 'If' đứng đầu cần có dấu phẩy ngăn cách.", trans: "Nếu tôi biết, tôi đã gọi điện rồi." },
-    { type: 'order', tag: 'cond_3', q: "rained / hadn't / If / it / gone / we / would / have / out", a: "If it hadn't rained we would have gone out.", exp: "Giả định phủ định trong quá khứ.", trans: "Nếu trời không mưa, chúng tôi đã ra ngoài rồi." },
-    { type: 'order', tag: 'cond_3', q: "would / have / if / he / tried harder / made it / He / had", a: "He would have made it if he had tried harder.", exp: "S + would have + V3 + if + S + had + V3.", trans: "Anh ấy đã làm được nếu anh ấy cố gắng nhiều hơn." },
-    { type: 'order', tag: 'cond_3', q: "time / I'd / had / If / helped / would / have / I / you", a: "If I'd had time I would have helped you.", exp: "Lưu ý 'had had': trợ động từ 'had' và động từ chính 'had' (V3).", trans: "Nếu tôi có thời gian, tôi đã giúp bạn rồi." },
-    { type: 'order', tag: 'cond_3', q: "would / have / told / you / if / had / I / known / I", a: "I would have told you if I had known.", exp: "Cấu trúc thông dụng diễn tả việc lỡ mất cơ hội.", trans: "Tôi đã nói với bạn nếu tôi biết chuyện đó." },
-    { type: 'order', tag: 'cond_3', q: "taken / If / umbrella / wouldn't / have / gotten / you / wet / you / had / an", a: "If you had taken an umbrella you wouldn't have gotten wet.", exp: "Câu điều kiện loại 3 dạng phủ định.", trans: "Nếu bạn mang ô thì bạn đã không bị ướt." },
-    { type: 'order', tag: 'cond_3', q: "had / earlier / left / missed / wouldn't / have / They / flight / the / they / if", a: "They wouldn't have missed the flight if they had left earlier.", exp: "Kết quả đứng trước: wouldn't have + V3.", trans: "Họ đã không lỡ chuyến bay nếu họ rời đi sớm hơn." },
-    { type: 'order', tag: 'cond_3', q: "would / have / they / won / if / practiced / more / They / had", a: "They would have won if they had practiced more.", exp: "Diễn tả một kết quả trái với thực tế đã thua.", trans: "Họ đã thắng nếu họ luyện tập nhiều hơn." },
-    { type: 'order', tag: 'cond_3', q: "hadn't / If / met him / I / moved / wouldn't / have / here / I", a: "If I hadn't met him I wouldn't have moved here.", exp: "Câu điều kiện loại 3 dạng phủ định.", trans: "Nếu tôi không gặp anh ấy, tôi đã không chuyển đến đây." },
-    
-    // WISH - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'wish', q: "I don't have enough money. I wish I ____ rich.", opts: ["am", "will be", "were", "been"], a: "C", exp: "Ước trái với hiện tại: to be -> 'were' cho tất cả các ngôi, was có thể được dùng trong văn nói.", trans: "Tôi ước gì mình giàu có (thực tế là đang nghèo)." },
-    { type: 'mc', tag: 'wish', q: "I missed the bus this morning. I wish I ____ up earlier.", opts: ["get", "got", "had got", "have got"], a: "C", exp: "Ước trái với quá khứ (hối tiếc): dùng Quá khứ hoàn thành (Had + V3).", trans: "Tôi ước gì mình đã dậy sớm hơn." },
-    { type: 'mc', tag: 'wish', q: "I wish I ____ speak French fluently.", opts: ["can", "could", "will", "would"], a: "B", exp: "Ước về khả năng/năng lực: lùi 'can' thành 'could'.", trans: "Tôi ước tôi có thể nói tiếng Pháp trôi chảy." },
-    { type: 'mc', tag: 'wish', q: "She wishes she ____ taller to become a model.", opts: ["is", "was", "were", "be"], a: "C", exp: "Ước trái hiện tại với động từ to be -> dùng 'were', was có thể được dùng trong văn nói.", trans: "Cô ấy ước mình cao hơn để làm người mẫu." },
-    { type: 'mc', tag: 'wish', q: "It's so noisy outside. I wish it ____ stop raining.", opts: ["will", "would", "can", "could"], a: "B", exp: "Ước một sự vật/sự việc thay đổi (thường mang tính phàn nàn) -> dùng 'would'.", trans: "Ngoài trời ồn quá. Tôi ước gì trời ngừng mưa (cho đỡ ồn)." },
-    { type: 'mc', tag: 'wish', q: "They wish they ____ bought that house last year.", opts: ["have", "had", "would have", "will have"], a: "B", exp: "Hối tiếc về một việc đã không làm trong quá khứ -> Had + V3.", trans: "Họ ước là họ đã mua ngôi nhà đó vào năm ngoái." },
-    { type: 'mc', tag: 'wish', q: "You are being too loud! I wish you ____ be quiet.", opts: ["will", "would", "can", "could"], a: "B", exp: "Yêu cầu ai đó thay đổi hành vi gây khó chịu -> dùng 'would'.", trans: "Tôi ước gì bạn có thể im lặng một chút." },
-    { type: 'mc', tag: 'wish', q: "He wishes he ____ a supercar like his friend.", opts: ["have", "had", "has", "having"], a: "B", exp: "Ước về sở hữu ở hiện tại: lùi động từ về Quá khứ đơn (had).", trans: "Anh ấy ước mình có một chiếc siêu xe như bạn anh ấy." },
-    { type: 'mc', tag: 'wish', q: "I wish I ____ known the answer during the test.", opts: ["know", "knew", "had known", "would know"], a: "C", exp: "Hành động biết đã xảy ra trong quá khứ (lúc làm bài) -> dùng QKHT.", trans: "Tôi ước gì lúc đó tôi đã biết câu trả lời." },
-    { type: 'mc', tag: 'wish', q: "We wish we ____ on vacation right bây giờ.", opts: ["are", "were", "will be", "would be"], a: "B", exp: "Ước về một tình huống hiện tại đang không có thật.", trans: "Chúng tôi ước gì mình đang đi nghỉ mát." },
-    { type: 'order', tag: 'wish', q: "could / fly / I / wish / I", a: "I wish I could fly.", exp: "Wish for ability: Wish + S + could + V.", trans: "Tôi ước tôi có thể bay." },
-    { type: 'order', tag: 'wish', q: "wish / I / it / would / stop / raining", a: "I wish it would stop raining.", exp: "Wish for change with 'would'.", trans: "Tôi ước trời ngừng mưa." },
-    { type: 'order', tag: 'wish', q: "wish / I / I / knew / answer / the", a: "I wish I knew the answer.", exp: "Wish about present knowledge.", trans: "Tôi ước tôi biết câu trả lời." },
-    { type: 'order', tag: 'wish', q: "wish / you / would / listen / I", a: "I wish you would listen.", exp: "Wish for someone to change behavior.", trans: "Tôi ước bạn sẽ lắng nghe." },
-    { type: 'order', tag: 'wish', q: "wish / they / had / come / they", a: "They wish they had come.", exp: "Regret about past action.", trans: "Họ ước họ đã đến." },
-    { type: 'order', tag: 'wish', q: "wish / I / were / I / taller", a: "I wish I were taller.", exp: "Wish about physical characteristic.", trans: "Tôi ước tôi cao hơn." },
-    { type: 'order', tag: 'wish', q: "wishes / she / could / she / sing / better", a: "She wishes she could sing better.", exp: "Wish for ability.", trans: "Cô ấy ước cô ấy có thể hát hay hơn." },
-    { type: 'order', tag: 'wish', q: "wish / had / I / more / time / I", a: "I wish I had more time.", exp: "Wish about present possession.", trans: "Tôi ước tôi có nhiều thời gian hơn." },
-    { type: 'order', tag: 'wish', q: "wish / we / on / We / were / beach / the", a: "We wish we were on the beach.", exp: "Wish about current location.", trans: "Chúng tôi ước chúng tôi đang ở bãi biển." },
-    { type: 'order', tag: 'wish', q: "wish / had / studied / I / harder / I", a: "I wish I had studied harder.", exp: "Regret about past study.", trans: "Tôi ước tôi đã học chăm chỉ hơn." },
-    
-    // PASSIVE VOICE - 10 MC, 10 Order (ĐÃ SỬA LỖI)
-    { type: 'mc', tag: 'passive', q: "The cake ____ by my mom.", opts: ["bakes", "was baked", "baked", "is baking"], a: "B", exp: "Câu bị động: Be + V3. Có 'by' (bởi ai đó) là dấu hiệu bị động.", trans: "Cái bánh được nướng bởi mẹ tôi." },
-    { type: 'mc', tag: 'passive', q: "English ____ all over the world.", opts: ["speaks", "is spoken", "spoken", "speaking"], a: "B", exp: "Sự thật hiển nhiên dùng bị động Hiện tại đơn: Is/Are + V3.", trans: "Tiếng Anh được nói trên khắp thế giới." },
-    { type: 'mc', tag: 'passive', q: "The letter ____ yesterday.", opts: ["was written", "is written", "wrote", "writing"], a: "A", exp: "Dấu hiệu 'yesterday' -> Bị động Quá khứ đơn: Was/Were + V3.", trans: "Lá thư đã được viết vào ngày hôm qua." },
-    { type: 'mc', tag: 'passive', q: "The house ____ next year.", opts: ["will build", "will be built", "builds", "built"], a: "B", exp: "Bị động Tương lai đơn: Will + be + V3.", trans: "Ngôi nhà sẽ được xây dựng vào năm sau." },
-    { type: 'mc', tag: 'passive', q: "Coffee ____ in Brazil.", opts: ["grows", "is grown", "grown", "growing"], a: "B", exp: "Diễn tả sự thật khách quan ở hiện tại: Is/Are + V3.", trans: "Cà phê được trồng ở Brazil." },
-    { type: 'mc', tag: 'passive', q: "The car ____ at the moment.", opts: ["is repaired", "is being repaired", "repairs", "repaired"], a: "B", exp: "Dấu hiệu 'at the moment' -> Bị động Hiện tại tiếp diễn: Is/Are + being + V3.", trans: "Chiếc xe đang được sửa ngay lúc này." },
-    { type: 'mc', tag: 'passive', q: "The problem ____ by the engineer.", opts: ["solved", "was solved", "solves", "solving"], a: "B", exp: "Chủ ngữ số ít 'The problem' + was + V3.", trans: "Vấn đề đã được giải quyết bởi kỹ sư." },
-    { type: 'mc', tag: 'passive', q: "Lunch ____ right now.", opts: ["is served", "is being served", "serves", "served"], a: "B", exp: "Bị động Hiện tại tiếp diễn: Nhấn mạnh hành động đang diễn ra.", trans: "Bữa trưa đang được phục vụ ngay bây giờ." },
-    { type: 'mc', tag: 'passive', q: "The book ____ by millions of people.", opts: ["reads", "is read", "read", "reading"], a: "B", exp: "Sử dụng bị động hiện tại để nói về một thói quen/sự thật.", trans: "Cuốn sách được đọc bởi hàng triệu người." },
-    { type: 'mc', tag: 'passive', q: "The bridge ____ last month.", opts: ["was completed", "completed", "is completed", "completes"], a: "A", exp: "Bị động Quá khứ đơn với mốc thời gian xác định (last month).", trans: "Cây cầu đã được hoàn thành vào tháng trước." },
-    { type: 'order', tag: 'passive', q: "built / was / house / this / in / 1990", a: "This house was built in 1990.", exp: "Cấu trúc: Chủ ngữ + was/were + V3/ed.", trans: "Ngôi nhà này được xây vào năm 1990." },
-    { type: 'order', tag: 'passive', q: "be / will / work / the / done / tomorrow", a: "The work will be done tomorrow.", exp: "Cấu trúc bị động tương lai: Will + be + V3.", trans: "Công việc sẽ được hoàn thành vào ngày mai." },
-    { type: 'order', tag: 'passive', q: "being / repaired / car / the / is", a: "The car is being repaired.", exp: "Nhớ phải có 'being' trong câu bị động tiếp diễn.", trans: "Chiếc xe đang được sửa chữa." },
-    { type: 'order', tag: 'passive', q: "by / written / was / Shakespeare / play / the", a: "The play was written by Shakespeare.", exp: "By + tác giả (Shakespeare) đứng cuối câu.", trans: "Vở kịch được viết bởi Shakespeare." },
-    { type: 'order', tag: 'passive', q: "is / coffee / grown / where / ?", a: "Where is coffee grown?", exp: "Câu hỏi bị động: Wh- + is/are + S + V3?", trans: "Cà phê được trồng ở đâu?" },
-    { type: 'order', tag: 'passive', q: "being / washed / over there / car / your / is", a: "Your car is being washed over there.", exp: "Bị động hiện tại tiếp diễn.", trans: "Xe của bạn đang được rửa ở đằng kia." },
-    { type: 'order', tag: 'passive', q: "will / be / delivered / package / the / Monday / on", a: "The package will be delivered on Monday.", exp: "S + will be + V3 + thời gian.", trans: "Gói hàng sẽ được giao vào thứ Hai." },
-    { type: 'order', tag: 'passive', q: "from / made / cheese / milk / is", a: "Cheese is made from milk.", exp: "Dùng bị động để nói về nguồn gốc nguyên liệu.", trans: "Phô mai được làm từ sữa." },
-    { type: 'order', tag: 'passive', q: "was / invented / telephone / the / when / ?", a: "When was the telephone invented?", exp: "Câu hỏi bị động trong quá khứ.", trans: "Điện thoại được phát minh khi nào?" },
-    { type: 'order', tag: 'passive', q: "being / cooked / dinner / is / now", a: "Dinner is being cooked now.", exp: "Hiện tại tiếp diễn dạng bị động.", trans: "Bữa tối đang được nấu bây giờ." },
-    
-    // COMPARATIVE ADJECTIVES - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
-    { type: 'mc', tag: 'comp_adj', q: "My car is ____ than yours.", opts: ["fast", "faster", "more fast", "fastest"], a: "B", exp: "Tính từ ngắn (1 âm tiết): Adj + er + than.", trans: "Xe của tôi chạy nhanh hơn xe của bạn." },
-    { type: 'mc', tag: 'comp_adj', q: "This problem is ____ than that one.", opts: ["easy", "easier", "more easy", "easiest"], a: "B", exp: "Tính từ kết thúc bằng 'y': Đổi 'y' thành 'i' rồi thêm 'er'.", trans: "Vấn đề này dễ hơn vấn đề kia." },
-    { type: 'mc', tag: 'comp_adj', q: "She is ____ than her sister.", opts: ["more beautiful", "beautifuller", "beautifuler", "beautiful"], a: "A", exp: "Tính từ dài (3 âm tiết): more + Adj + than.", trans: "Cô ấy xinh đẹp hơn chị gái mình." },
-    { type: 'mc', tag: 'comp_adj', q: "Today is ____ than yesterday.", opts: ["cold", "colder", "coldest", "more cold"], a: "B", exp: "Cold là tính từ ngắn -> colder.", trans: "Hôm nay lạnh hơn hôm qua." },
-    { type: 'mc', tag: 'comp_adj', q: "This box is ____ than that one.", opts: ["heavier", "heavy", "heaviest", "more heavy"], a: "A", exp: "Heavy (kết thúc bằng y) -> heavier.", trans: "Cái hộp này nặng hơn cái kia." },
-    { type: 'mc', tag: 'comp_adj', q: "He is ____ than me at math.", opts: ["good", "better", "best", "more good"], a: "B", exp: "Trường hợp bất quy tắc: Good chuyển thành Better.", trans: "Anh ấy giỏi toán hơn tôi." },
-    { type: 'mc', tag: 'comp_adj', q: "The movie was ____ than the book.", opts: ["interesting", "more interesting", "interestinger", "most interesting"], a: "B", exp: "Interesting là tính từ dài -> dùng 'more'.", trans: "Bộ phim thú vị hơn cuốn sách." },
-    { type: 'mc', tag: 'comp_adj', q: "This test is ____ than the last one.", opts: ["difficult", "difficulter", "more difficult", "most difficult"], a: "C", exp: "Difficult là tính từ dài -> more difficult.", trans: "Bài kiểm tra này khó hơn bài trước." },
-    { type: 'mc', tag: 'comp_adj', q: "She is ____ than her brother.", opts: ["tall", "taller", "tallest", "more tall"], a: "B", exp: "Tall là tính từ ngắn -> taller.", trans: "Cô ấy cao hơn anh trai mình." },
-    { type: 'mc', tag: 'comp_adj', q: "My room is ____ than yours.", opts: ["big", "bigger", "biggest", "more big"], a: "B", exp: "Quy tắc 1 nguyên âm kẹp giữa 2 phụ âm: Gấp đôi phụ âm cuối (bigger).", trans: "Phòng của tôi lớn hơn phòng của bạn." },
-    { type: 'order', tag: 'comp_adj', q: "taller / is / Tom / me / than", a: "Tom is taller than me.", exp: "S + be + adj-er + than + O.", trans: "Tom cao hơn tôi." },
-    { type: 'order', tag: 'comp_adj', q: "more / is / beautiful / She / sister / her / than", a: "She is more beautiful than her sister.", exp: "Long adjective: more + adj.", trans: "Cô ấy xinh hơn chị cô ấy." },
-    { type: 'order', tag: 'comp_adj', q: "than / healthier / My mom / is / my dad", a: "My mom is healthier than my dad.", exp: "Đổi y thành i rồi thêm er.", trans: "Mẹ tôi khoẻ mạnh hơn ba tôi." },
-    { type: 'order', tag: 'comp_adj', q: "expensive / car / is / my / yours / than / more", a: "My car is more expensive than yours.", exp: "Comparative with expensive.", trans: "Xe tôi đắt hơn xe bạn." },
-    { type: 'order', tag: 'comp_adj', q: "than / better / am / I / you / at / singing", a: "I am better than you at singing.", exp: "Irregular comparative: good -> better.", trans: "Tôi hát hay hơn bạn." },
-    { type: 'order', tag: 'comp_adj', q: "is / weather / today / The / than / worse / yesterday", a: "The weather today is worse than yesterday.", exp: "Bad -> worse (irregular).", trans: "Thời tiết hôm nay tệ hơn hôm qua." },
-    { type: 'order', tag: 'comp_adj', q: "than / faster / bus / train / the / is / the", a: "The train is faster than the bus.", exp: "Short adjective comparative.", trans: "Tàu nhanh hơn xe buýt." },
-    { type: 'order', tag: 'comp_adj', q: "more / careful / be / you / should", a: "You should be more careful.", exp: "Comparative with modal verb.", trans: "Bạn nên cẩn thận hơn." },
-    { type: 'order', tag: 'comp_adj', q: "want / easier / job / I / an", a: "I want an easier job.", exp: "Easy -> easier (y to i).", trans: "Tôi muốn một công việc dễ hơn." },
-    { type: 'order', tag: 'comp_adj', q: "than / happier / She / is / me", a: "She is happier than me.", exp: "Happy -> happier.", trans: "Cô ấy hạnh phúc hơn tôi." },
-    
-    // SUPERLATIVE ADJECTIVES - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
-    { type: 'mc', tag: 'sup_adj', q: "He is the ____ boy in my class.", opts: ["smart", "smarter", "smartest", "most smart"], a: "C", exp: "Tính từ ngắn (1 âm tiết): dùng cấu trúc 'the + Adj-est'.", trans: "Anh ấy là cậu bé thông minh nhất lớp tôi." },
-    { type: 'mc', tag: 'sup_adj', q: "This is the ____ movie I have ever seen.", opts: ["good", "best", "better", "goodest"], a: "B", exp: "Trường hợp bất quy tắc: Good -> Better (hơn) -> Best (nhất).", trans: "Đây là bộ phim hay nhất mà tôi từng xem." },
-    { type: 'mc', tag: 'sup_adj', q: "Mount Everest is the ____ mountain in the world.", opts: ["high", "higher", "highest", "most high"], a: "C", exp: "High là tính từ ngắn: thêm đuôi -est và phải có 'the' phía trước.", trans: "Đỉnh Everest là ngọn núi cao nhất thế giới." },
-    { type: 'mc', tag: 'sup_adj', q: "She is the ____ student in school.", opts: ["intelligent", "most intelligent", "intelligenter", "more intelligent"], a: "B", exp: "Tính từ dài (3 âm tiết): dùng cấu trúc 'the most + Adj'.", trans: "Cô ấy là học sinh thông minh nhất trường." },
-    { type: 'mc', tag: 'sup_adj', q: "This is the ____ day of my life.", opts: ["happy", "happier", "happiest", "most happy"], a: "C", exp: "Tính từ 2 âm tiết kết thúc bằng 'y': đổi 'y' thành 'i' rồi thêm 'est'.", trans: "Đây là ngày hạnh phúc nhất đời tôi." },
-    { type: 'mc', tag: 'sup_adj', q: "It's the ____ building in the city.", opts: ["tall", "taller", "tallest", "most tall"], a: "C", exp: "Tall là tính từ ngắn -> the tallest.", trans: "Đó là tòa nhà cao nhất thành phố." },
-    { type: 'mc', tag: 'sup_adj', q: "This is the ____ chocolate I've ever tasted.", opts: ["bad", "worse", "worst", "most bad"], a: "C", exp: "Trường hợp bất quy tắc: Bad -> Worse (tệ hơn) -> Worst (tệ nhất).", trans: "Đây là loại chocolate tệ nhất tôi từng nếm." },
-    { type: 'mc', tag: 'sup_adj', q: "She told the ____ story at the party.", opts: ["funny", "funnier", "funniest", "most funny"], a: "C", exp: "Funny kết thúc bằng 'y' -> the funniest.", trans: "Cô ấy đã kể câu chuyện buồn cười nhất trong bữa tiệc." },
-    { type: 'mc', tag: 'sup_adj', q: "This is the ____ restaurant in town.", opts: ["expensive", "more expensive", "most expensive", "expensivest"], a: "C", exp: "Expensive là tính từ dài -> dùng 'the most expensive'.", trans: "Đây là nhà hàng đắt nhất thị trấn." },
-    { type: 'mc', tag: 'sup_adj', q: "He's the ____ person I know.", opts: ["kind", "kinder", "kindest", "most kind"], a: "C", exp: "Kind là tính từ ngắn -> dùng 'the kindest'.", trans: "Anh ấy là người tử tế nhất tôi biết." },
-    { type: 'order', tag: 'sup_adj', q: "biggest / the / Russia / country / is", a: "Russia is the biggest country.", exp: "Cấu trúc: S + be + the + Adj-est + Noun.", trans: "Nga là quốc gia lớn nhất." },
-    { type: 'order', tag: 'sup_adj', q: "subject / difficult / most / the / is / Math", a: "Math is the most difficult subject.", exp: "Với tính từ dài, 'the most' luôn đứng trước tính từ.", trans: "Toán là môn học khó nhất." },
-    { type: 'order', tag: 'sup_adj', q: "the / is / best / player / he / team / in / the", a: "He is the best player in the team.", exp: "So sánh nhất bất quy tắc của 'good' là 'the best'.", trans: "Anh ấy là cầu thủ giỏi nhất đội." },
-    { type: 'order', tag: 'sup_adj', q: "the / most / she / is / girl / beautiful", a: "She is the most beautiful girl.", exp: "Sắp xếp: Chủ ngữ + be + the most + tính từ dài + danh từ.", trans: "Cô ấy là cô gái xinh đẹp nhất." },
-    { type: 'order', tag: 'sup_adj', q: "tallest / building / world / the / in / is / the / what / ?", a: "What is the tallest building in the world?", exp: "Câu hỏi với từ để hỏi: Wh- + be + the + Adj-est...?", trans: "Tòa nhà cao nhất thế giới là tòa nhà nào?" },
-    { type: 'order', tag: 'sup_adj', q: "the / funniest / movie / is / this / ever", a: "This is the funniest movie ever.", exp: "'Ever' thường đứng cuối câu trong cấu trúc so sánh nhất để nhấn mạnh.", trans: "Đây là bộ phim hài hước nhất từ trước đến nay." },
-    { type: 'order', tag: 'sup_adj', q: "most / important / thing / the / is / health", a: "Health is the most important thing.", exp: "Tính từ dài 'important' đi với 'the most'.", trans: "Sức khỏe là điều quan trọng nhất." },
-    { type: 'order', tag: 'sup_adj', q: "the / smallest / planet / is / Mercury", a: "Mercury is the smallest planet.", exp: "Small là tính từ ngắn -> the smallest.", trans: "Sao Thủy là hành tinh nhỏ nhất." },
-    { type: 'order', tag: 'sup_adj', q: "the / richest / man / world / in / is / who / the / ?", a: "Who is the richest man in the world?", exp: "Câu hỏi tìm kiếm đối tượng đứng nhất (the richest).", trans: "Ai là người giàu nhất thế giới?" },
-    { type: 'order', tag: 'sup_adj', q: "worst / my / is / day / this / ever", a: "This is my worst day ever.", exp: "Lưu ý: Khi có tính từ sở hữu 'my', chúng ta không dùng 'the' trước 'worst'.", trans: "Đây là ngày tệ nhất của tôi từ trước tới giờ." },
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-header-row">
+          <div class="modal-title-group">
+            <span class="modal-title-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg>
+            </span>
+            <h3 id="confirm-title">Xác nhận</h3>
+          </div>
+          <button type="button" class="modal-close" data-action="close-confirm" aria-label="Đóng">
+            <span class="modal-close-circle" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-sec" data-action="close-confirm">Hủy</button>
+        <button type="button" id="confirm-ok-btn" class="btn-modal-ok" data-action="confirm-ok">Xác nhận</button>
+      </div>
+    </div>
+  </div>
 
-    // MODAL VERBS (can, will, should, must, may) - 10 MC, 10 Order
-    { type: 'mc', tag: 'modal_verbs', q: "She ____ speak three languages fluently.", opts: ["can", "cans", "is can", "could"], a: "A", exp: "Diễn tả khả năng ở hiện tại (Ability) -> dùng 'can'.", trans: "Cô ấy có thể nói trôi chảy ba ngôn ngữ." },
-    { type: 'mc', tag: 'modal_verbs', q: "You ____ eat more vegetables for your health.", opts: ["must", "should", "will", "may"], a: "B", exp: "Lời khuyên (Advice) -> dùng 'should'.", trans: "Bạn nên ăn nhiều rau hơn vì sức khỏe của mình." },
-    { type: 'mc', tag: 'modal_verbs', q: "Drivers ____ stop when the traffic lights are red.", opts: ["may", "should", "can", "must"], a: "D", exp: "Nghĩa vụ, bắt buộc theo luật (Obligation) -> dùng 'must'.", trans: "Người lái xe phải dừng lại khi đèn giao thông màu đỏ." },
-    { type: 'mc', tag: 'modal_verbs', q: "____ I come in, teacher?", opts: ["Must", "Will", "May", "Should"], a: "C", exp: "Xin phép một cách lịch sự (Permission) -> dùng 'may'.", trans: "Thưa thầy/cô, em có thể vào lớp được không ạ?" },
-    { type: 'mc', tag: 'modal_verbs', q: "Don't worry, I ____ help you with your homework.", opts: ["will", "must", "should", "may"], a: "A", exp: "Lời hứa hoặc quyết định ngay lúc nói (Promise) -> dùng 'will'.", trans: "Đừng lo, tôi sẽ giúp bạn làm bài tập về nhà." },
-    { type: 'mc', tag: 'modal_verbs', q: "It ____ rain this afternoon, so take an umbrella.", opts: ["must", "may", "should", "will"], a: "B", exp: "Diễn tả khả năng có thể xảy ra (Possibility) -> dùng 'may'.", trans: "Trời có thể mưa chiều nay đấy, nên hãy mang theo ô." },
-    { type: 'mc', tag: 'modal_verbs', q: "You ____ touch that wire. It's very dangerous!", opts: ["shouldn't", "mustn't", "can't", "won't"], a: "B", exp: "Sự cấm đoán (Prohibition) -> dùng 'mustn't'.", trans: "Bạn không được chạm vào sợi dây đó. Nó rất nguy hiểm!" },
-    { type: 'mc', tag: 'modal_verbs', q: "____ you open the door for me, please?", opts: ["Can", "Should", "Must", "May"], a: "A", exp: "Câu yêu cầu lịch sự (Request) -> dùng 'Can' (hoặc Could).", trans: "Bạn vui lòng mở cửa giúp tôi được không?" },
-    { type: 'mc', tag: 'modal_verbs', q: "I'm sorry, I ____ come to the meeting tomorrow.", opts: ["can't", "mustn't", "shouldn't", "may not"], a: "A", exp: "Diễn tả việc không thể thực hiện (Inability) -> dùng 'can't'.", trans: "Tôi xin lỗi, tôi không thể đến buổi họp ngày mai." },
-    { type: 'mc', tag: 'modal_verbs', q: "You ____ be late for the exam.", opts: ["will", "can", "shouldn't", "may"], a: "C", exp: "Lời khuyên không nên làm gì -> dùng 'shouldn't'.", trans: "Bạn không nên đi thi muộn." },
+  <!-- ==================== INSTALL APP MODAL ==================== -->
+  <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" inert>
+    <div class="modal-card modal-sm install-modal-card">
+      <div class="modal-header">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal-header-row">
+          <div class="modal-title-group">
+            <span class="modal-title-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+            </span>
+            <h3 id="install-modal-title">Cài đặt ứng dụng</h3>
+          </div>
+          <button type="button" class="modal-close" data-action="close-install" aria-label="Đóng">
+            <span class="modal-close-circle" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="modal-body install-modal-body">
+        <div class="install-app-card">
+          <span class="install-app-emblem" aria-hidden="true">
+            <img src="./assets/logo.svg" alt="" width="56" height="56" decoding="async">
+          </span>
+          <div class="install-app-meta">
+            <strong class="install-app-name">Grammar Master</strong>
+            <span class="install-app-brand">Be Heard English</span>
+            <span class="install-app-tag">Miễn phí · Nhẹ</span>
+          </div>
+        </div>
 
-    { type: 'order', tag: 'modal_verbs', q: "play / brother / the / can / my / guitar", a: "My brother can play the guitar.", exp: "Cấu trúc: S + modal verb + V-inf.", trans: "Anh trai tôi có thể chơi đàn guitar." },
-    { type: 'order', tag: 'modal_verbs', q: "see / you / should / doctor / a", a: "You should see a doctor.", exp: "Lời khuyên với 'should'.", trans: "Bạn nên đi gặp bác sĩ đi." },
-    { type: 'order', tag: 'modal_verbs', q: "wear / we / uniform / must / school / at", a: "We must wear uniform at school.", exp: "Quy định bắt buộc với 'must'.", trans: "Chúng tôi phải mặc đồng phục ở trường." },
-    { type: 'order', tag: 'modal_verbs', q: "I / borrow / may / pen / your / ?", a: "May I borrow your pen?", exp: "Câu hỏi xin phép lịch sự: May + S + V-inf?", trans: "Tôi có thể mượn bút của bạn được không?" },
-    { type: 'order', tag: 'modal_verbs', q: "be / late / will / he / not", a: "He will not be late.", exp: "Phủ định của 'will' là 'will not' (won't).", trans: "Anh ấy sẽ không đến muộn đâu." },
-    { type: 'order', tag: 'modal_verbs', q: "you / speak / can / French / ?", a: "Can you speak French?", exp: "Câu hỏi về khả năng: Can + S + V-inf?", trans: "Bạn có biết nói tiếng Pháp không?" },
-    { type: 'order', tag: 'modal_verbs', q: "we / what / do / should / ?", a: "What should we do?", exp: "Câu hỏi xin lời khuyên: Wh-word + should + S + V-inf?", trans: "Chúng ta nên làm gì bây giờ?" },
-    { type: 'order', tag: 'modal_verbs', q: "park / not / you / must / here", a: "You must not park here.", exp: "Cấm đỗ xe (Must not).", trans: "Bạn không được đỗ xe ở đây." },
-    { type: 'order', tag: 'modal_verbs', q: "be / true / it / may", a: "It may be true.", exp: "Diễn tả sự không chắc chắn.", trans: "Điều đó có thể là sự thật." },
-    { type: 'order', tag: 'modal_verbs', q: "forget / never / I / will / you", a: "I will never forget you.", exp: "Trạng từ 'never' đứng sau modal verb.", trans: "Tôi sẽ không bao giờ quên bạn." },
-    
-    // POSSESSIVE CASE - 10 MC, 10 Order (ĐÃ KIỂM TRA - OK)
-    { type: 'mc', tag: 'possessive', q: "This is ____ car.", opts: ["Tom", "Tom's", "Toms", "Toms'"], a: "B", exp: "Sở hữu cách với tên riêng số ít: thêm 's vào sau tên.", trans: "Đây là xe của Tom." },
-    { type: 'mc', tag: 'possessive', q: "The ____ room is messy.", opts: ["children", "childs", "children's", "childrens'"], a: "C", exp: "Danh từ số nhiều bất quy tắc (không có 's' ở cuối): vẫn thêm 's như danh từ số ít.", trans: "Phòng của bọn trẻ rất bừa bộn." },
-    { type: 'mc', tag: 'possessive', q: "Is this ____ bag?", opts: ["you", "your", "yours", "your's"], a: "B", exp: "Tính từ sở hữu (Your) luôn đứng trước danh từ.", trans: "Đây có phải là cái túi của bạn không?" },
-    { type: 'mc', tag: 'possessive', q: "That book is ____.", opts: ["my", "mine", "me", "I"], a: "B", exp: "Đại từ sở hữu (Mine) đứng một mình, dùng để thay thế cho 'my book'.", trans: "Quyển sách đó là của tôi." },
-    { type: 'mc', tag: 'possessive', q: "These are ____ shoes.", opts: ["Johns", "John's", "Johns'", "John"], a: "B", exp: "Sở hữu của John (số ít) -> John's.", trans: "Đây là đôi giày của John." },
-    { type: 'mc', tag: 'possessive', q: "The ____ tails are fluffy.", opts: ["cats", "cat's", "cats'", "cats's"], a: "C", exp: "Danh từ số nhiều có 's': chỉ cần thêm dấu nháy đơn (') vào cuối.", trans: "Đuôi của những con mèo rất mượt." },
-    { type: 'mc', tag: 'possessive', q: "That is ____ house.", opts: ["James", "James'", "James's", "B or C"], a: "D", exp: "Tên riêng kết thúc bằng 's': có thể thêm ' hoặc 's đều đúng ngữ pháp.", trans: "Đó là nhà của James." },
-    { type: 'mc', tag: 'possessive', q: "This pen is ____.", opts: ["her", "hers", "she", "her's"], a: "B", exp: "Đại từ sở hữu (Hers) đứng cuối câu, thay thế cho 'her pen'.", trans: "Cây bút này là của cô ấy." },
-    { type: 'mc', tag: 'possessive', q: "____ parents are doctors.", opts: ["He", "His", "Him", "He's"], a: "B", exp: "Sử dụng tính từ sở hữu (His) đứng trước danh từ 'parents'.", trans: "Bố mẹ anh ấy là bác sĩ." },
-    { type: 'mc', tag: 'possessive', q: "The ____ engine is loud.", opts: ["car", "cars", "car's", "cars'"], a: "C", exp: "Sở hữu của vật số ít: Car + 's.", trans: "Động cơ của chiếc xe rất ồn." },
-    { type: 'order', tag: 'possessive', q: "friend / mine / of / a / is / she", a: "She is a friend of mine.", exp: "Cấu trúc sở hữu kép: a friend of + đại từ sở hữu.", trans: "Cô ấy là một người bạn của tôi." },
-    { type: 'order', tag: 'possessive', q: "tail / dog's / the / wagging / is", a: "The dog's tail is wagging.", exp: "Sở hữu cách: Cái đuôi của con chó.", trans: "Đuôi con chó đang vẫy." },
-    { type: 'order', tag: 'possessive', q: "my / is / this / parents' / house", a: "This is my parents' house.", exp: "Parents là số nhiều có 's' nên chỉ thêm dấu nháy đơn.", trans: "Đây là nhà của bố mẹ tôi." },
-    { type: 'order', tag: 'possessive', q: "whose / book / this / is / ?", a: "Whose book is this?", exp: "Whose dùng để hỏi về sự sở hữu.", trans: "Đây là sách của ai?" },
-    { type: 'order', tag: 'possessive', q: "sister's / My / name / is / Anna", a: "My sister's name is Anna.", exp: "Sở hữu cách cho mối quan hệ: Tên của chị tôi.", trans: "Tên chị tôi là Anna." },
-    { type: 'order', tag: 'possessive', q: "children's / toys / my / are / these", a: "These are my children's toys.", exp: "Children (số nhiều) + 's + toys.", trans: "Đây là đồ chơi của bọn trẻ con tôi." },
-    { type: 'order', tag: 'possessive', q: "car / color / what / is / your / ?", a: "What color is your car?", exp: "Tính từ sở hữu 'your' bổ nghĩa cho 'car'.", trans: "Xe bạn màu gì?" },
-    { type: 'order', tag: 'possessive', q: "boss's / office / My / is / big", a: "My boss's office is big.", exp: "Văn phòng của ông chủ (số ít).", trans: "Văn phòng của ông chủ tôi rất lớn." },
-    { type: 'order', tag: 'possessive', q: "hers / not / is / bag / this", a: "This bag is not hers.", exp: "Sử dụng đại từ sở hữu 'hers' đứng một mình.", trans: "Cái túi này không phải của cô ấy." },
-    { type: 'order', tag: 'possessive', q: "teachers' / lounge / the / is / where / ?", a: "Where is the teachers' lounge?", exp: "Phòng của (nhiều) giáo viên: Teachers + dấu nháy đơn.", trans: "Phòng giáo viên ở đâu?" },
+        <ul class="install-benefits">
+          <li class="install-benefit-item">
+            <span class="install-benefit-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+            </span>
+            <span><strong>Mở nhanh một chạm</strong> ngay từ màn hình chính điện thoại.</span>
+          </li>
+          <li class="install-benefit-item">
+            <span class="install-benefit-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+            </span>
+            <span><strong>Hiển thị toàn màn hình</strong>, gọn gàng như ứng dụng riêng.</span>
+          </li>
+          <li class="install-benefit-item">
+            <span class="install-benefit-icon" aria-hidden="true">
+              <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="m9 9.5 2 2 4-4"/></svg>
+            </span>
+            <span><strong>Giữ sẵn chủ đề đã mở</strong>, tải lại nhanh và ổn định hơn.</span>
+          </li>
+        </ul>
 
-    // ===== 10 CÂU TRẮC NGHIỆM =====
-    {
-        id: 1,
-        type: 'mc',
-        tag: 'word_type',
-        q: "The ____ of the mountain was breathtaking.",
-        opts: [
-            "beauty (noun)", 
-            "beautiful (adjective)", 
-            "beautifully (adverb)", 
-            "beautify (verb)"
-        ],
-        a: "A",
-        exp: "'Beauty' là danh từ đóng vai trò chủ ngữ của câu. Các từ còn lại: beautiful (adj), beautifully (adv), beautify (v).",
-        trans: "Vẻ đẹp của ngọn núi thật ngoạn mục.",
-        difficulty: "easy"
-    },
-    {
-        id: 2,
-        type: 'mc',
-        tag: 'word_type',
-        q: "She sings ____ in the choir every Sunday.",
-        opts: [
-            "beauty (noun)", 
-            "beautiful (adjective)", 
-            "beautifully (adverb)", 
-            "beautify (verb)"
-        ],
-        a: "C",
-        exp: "'Beautifully' là trạng từ bổ nghĩa cho động từ 'sings'. Các từ còn lại: beauty (n), beautiful (adj), beautify (v).",
-        trans: "Cô ấy hát hay trong dàn hợp xướng mỗi Chủ nhật.",
-        difficulty: "easy"
-    },
-    {
-        id: 3,
-        type: 'mc',
-        tag: 'word_type',
-        q: "We need to ____ the garden before the party.",
-        opts: [
-            "beauty (noun)", 
-            "beautiful (adjective)", 
-            "beautifully (adverb)", 
-            "beautify (verb)"
-        ],
-        a: "D",
-        exp: "'Beautify' là động từ (cần động từ nguyên thể sau 'need to'). Các từ còn lại: beauty (n), beautiful (adj), beautifully (adv).",
-        trans: "Chúng ta cần làm đẹp khu vườn trước bữa tiệc.",
-        difficulty: "medium"
-    },
-    {
-        id: 4,
-        type: 'mc',
-        tag: 'word_type',
-        q: "His ____ explanation made the concept easy to understand.",
-        opts: [
-            "clear (adjective)", 
-            "clearly (adverb)", 
-            "clarity (noun)", 
-            "clarify (verb)"
-        ],
-        a: "A",
-        exp: "'Clear' là tính từ bổ nghĩa cho danh từ 'explanation'. Các từ còn lại: clearly (adv), clarity (n), clarify (v).",
-        trans: "Lời giải thích rõ ràng của anh ấy làm khái niệm dễ hiểu.",
-        difficulty: "medium"
-    },
-    {
-        id: 5,
-        type: 'mc',
-        tag: 'word_type',
-        q: "Please speak ____ so everyone can hear you.",
-        opts: [
-            "clear (adjective)", 
-            "clearly (adverb)", 
-            "clarity (noun)", 
-            "clarify (verb)"
-        ],
-        a: "B",
-        exp: "'Clearly' là trạng từ bổ nghĩa cho động từ 'speak'. Các từ còn lại: clear (adj), clarity (n), clarify (v).",
-        trans: "Xin hãy nói rõ ràng để mọi người có thể nghe bạn.",
-        difficulty: "easy"
-    },
-    {
-        id: 6,
-        type: 'mc',
-        tag: 'word_type',
-        q: "The ____ of his argument was impressive.",
-        opts: [
-            "logic (noun)", 
-            "logical (adjective)", 
-            "logically (adverb)", 
-            "logician (noun-person)"
-        ],
-        a: "A",
-        exp: "'Logic' là danh từ trừu tượng làm chủ ngữ. 'Logician' là danh từ chỉ người nhưng không phù hợp ngữ cảnh.",
-        trans: "Tính logic trong lập luận của anh ấy rất ấn tượng.",
-        difficulty: "medium"
-    },
-    {
-        id: 7,
-        type: 'mc',
-        tag: 'word_type',
-        q: "She thought ____ about the difficult problem.",
-        opts: [
-            "logic (noun)", 
-            "logical (adjective)", 
-            "logically (adverb)", 
-            "logician (noun-person)"
-        ],
-        a: "C",
-        exp: "'Logically' là trạng từ bổ nghĩa cho động từ 'thought'. Các từ còn lại: logic (n), logical (adj), logician (n).",
-        trans: "Cô ấy suy nghĩ một cách logic về vấn đề khó khăn.",
-        difficulty: "medium"
-    },
-    {
-        id: 8,
-        type: 'mc',
-        tag: 'word_type',
-        q: "The ____ child shared his toys willingly.",
-        opts: [
-            "kindness (noun)", 
-            "kind (adjective)", 
-            "kindly (adverb)", 
-            "kind-hearted (adjective)"
-        ],
-        a: "B",
-        exp: "'Kind' là tính từ bổ nghĩa cho danh từ 'child'. 'Kind-hearted' cũng là tính từ nhưng không có trong lựa chọn.",
-        trans: "Đứa trẻ tử tế sẵn sàng chia sẻ đồ chơi của mình.",
-        difficulty: "easy"
-    },
-    {
-        id: 9,
-        type: 'mc',
-        tag: 'word_type',
-        q: "He treated everyone with great ____.",
-        opts: [
-            "kindness (noun)", 
-            "kind (adjective)", 
-            "kindly (adverb)", 
-            "kind-hearted (adjective)"
-        ],
-        a: "A",
-        exp: "'Kindness' là danh từ, đứng sau giới từ 'with'. Các từ còn lại: kind (adj), kindly (adv), kind-hearted (adj).",
-        trans: "Anh ấy đối xử với mọi người bằng sự tử tế lớn.",
-        difficulty: "medium"
-    },
-    {
-        id: 10,
-        type: 'mc',
-        tag: 'word_type',
-        q: "The teacher ____ explained the complex topic.",
-        opts: [
-            "patience (noun)", 
-            "patient (adjective)", 
-            "patiently (adverb)", 
-            "patients (noun-plural)"
-        ],
-        a: "C",
-        exp: "'Patiently' là trạng từ bổ nghĩa cho động từ 'explained'. Các từ còn lại: patience (n), patient (adj), patients (n).",
-        trans: "Giáo viên kiên nhẫn giải thích chủ đề phức tạp.",
-        difficulty: "medium"
-    },
-    {
-        id: 11,
-        type: 'order',
-        tag: 'word_type',
-        q: "reads / book / interesting / an / she / every / night",
-        a: "She reads an interesting book every night.",
-        exp: "Cấu trúc: Chủ ngữ (She) + Động từ (reads) + Mạo từ (an) + Tính từ (interesting) + Danh từ (book) + Trạng từ chỉ thời gian (every night).",
-        trans: "Cô ấy đọc một cuốn sách thú vị mỗi tối.",
-        difficulty: "easy"
-    },
-    {
-        id: 12,
-        type: 'order',
-        tag: 'word_type',
-        q: "quickly / the / finished / assignment / he",
-        a: "He finished the assignment quickly.",
-        exp: "Cấu trúc: Chủ ngữ (He) + Động từ (finished) + Danh từ (assignment) + Trạng từ (quickly). Trạng từ có thể đứng cuối câu để bổ nghĩa cho động từ.",
-        trans: "Anh ấy hoàn thành bài tập nhanh chóng.",
-        difficulty: "easy"
-    },
-    {
-        id: 13,
-        type: 'order',
-        tag: 'word_type',
-        q: "beautiful / sings / song / she / a / beautifully",
-        a: "She sings a beautiful song beautifully.",
-        exp: "Cấu trúc: Chủ ngữ (She) + Động từ (sings) + Mạo từ (a) + Tính từ (beautiful) + Danh từ (song) + Trạng từ (beautifully). Tính từ bổ nghĩa cho danh từ, trạng từ bổ nghĩa cho động từ.",
-        trans: "Cô ấy hát một bài hát hay một cách tuyệt vời.",
-        difficulty: "medium"
-    },
-    {
-        id: 14,
-        type: 'order',
-        tag: 'word_type',
-        q: "carefully / driver / the / drove / car / the / experienced",
-        a: "The experienced driver drove the car carefully.",
-        exp: "Cấu trúc: Mạo từ (The) + Tính từ (experienced) + Danh từ (driver) + Động từ (drove) + Danh từ (car) + Trạng từ (carefully). Tính từ đứng trước danh từ nó bổ nghĩa.",
-        trans: "Người lái xe có kinh nghiệm lái xe cẩn thận.",
-        difficulty: "medium"
-    },
-    {
-        id: 15,
-        type: 'order',
-        tag: 'word_type',
-        q: "happily / children / playground / the / in / played",
-        a: "The children played happily in the playground.",
-        exp: "Cấu trúc: Mạo từ (The) + Danh từ (children) + Động từ (played) + Trạng từ (happily) + Giới từ (in) + Danh từ (playground).",
-        trans: "Những đứa trẻ chơi vui vẻ trong sân chơi.",
-        difficulty: "easy"
-    },
-    {
-        id: 16,
-        type: 'order',
-        tag: 'word_type',
-        q: "difficult / exam / very / was / the / yesterday",
-        a: "The exam yesterday was very difficult.",
-        exp: "Cấu trúc: Mạo từ (The) + Danh từ (exam) + Trạng từ chỉ thời gian (yesterday) + Động từ (was) + Trạng từ (very) + Tính từ (difficult).",
-        trans: "Bài kiểm tra ngày hôm qua rất khó.",
-        difficulty: "medium"
-    },
-    {
-        id: 17,
-        type: 'order',
-        tag: 'word_type',
-        q: "speaks / French / fluently / she / and / English",
-        a: "She speaks English and French fluently.",
-        exp: "Cấu trúc: Chủ ngữ (She) + Động từ (speaks) + Danh từ (English and French) + Trạng từ (fluently).",
-        trans: "Cô ấy nói tiếng Anh và tiếng Pháp trôi chảy.",
-        difficulty: "medium"
-    },
-    {
-        id: 18,
-        type: 'order',
-        tag: 'word_type',
-        q: "old / man / the / walked / slowly / street / down / the",
-        a: "The old man walked slowly down the street.",
-        exp: "Cấu trúc: Mạo từ (The) + Tính từ (old) + Danh từ (man) + Động từ (walked) + Trạng từ (slowly) + Giới từ (down) + Danh từ (street).",
-        trans: "Ông già đi chậm rãi xuống phố.",
-        difficulty: "easy"
-    },
-    {
-        id: 19,
-        type: 'order',
-        tag: 'word_type',
-        q: "student / hard / studies / the / intelligent / very",
-        a: "The intelligent student studies very hard.",
-        exp: "Cấu trúc: Mạo từ (The) + Tính từ (intelligent) + Danh từ (student) + Động từ (studies) + Trạng từ (very hard).",
-        trans: "Học sinh thông minh học tập rất chăm chỉ.",
-        difficulty: "medium"
-    },
-    {
-        id: 20,
-        type: 'order',
-        tag: 'word_type',
-        q: "weather / today / is / sunny / the / extremely",
-        a: "The weather today is extremely sunny.",
-        exp: "Cấu trúc: Mạo từ (The) + Danh từ (weather) + Trạng từ chỉ thời gian (today) + Động từ (is) + Trạng từ (extremely) + Tính từ (sunny).",
-        trans: "Thời tiết hôm nay cực kỳ nắng.",
-        difficulty: "medium"
-    }
-];
+        <div id="install-modal-dynamic" class="install-modal-dynamic" aria-live="polite"></div>
+      </div>
+      <div id="install-modal-footer" class="modal-footer install-modal-footer"></div>
+    </div>
+  </div>
 
-    // Để đảm bảo có đủ 10 câu mỗi loại, code này sẽ nhân bản DB nếu DB của bạn còn ít.
-    const fullDb = [...db, ...JSON.parse(JSON.stringify(db)), ...JSON.parse(JSON.stringify(db))]; 
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-    let currentQuiz = { mc: [], order: [] };
-
-    function startTest() {
-        const checkboxes = document.querySelectorAll('input[name="grammar"]:checked');
-        const errorMsg = document.getElementById('selection-error');
-        
-        if (checkboxes.length < 1 || checkboxes.length > 3) {
-            errorMsg.style.display = 'block';
-            window.scrollTo({top: 0, behavior: 'smooth'});
-            return;
-        }
-        errorMsg.style.display = 'none';
-
-        const selectedTags = Array.from(checkboxes).map(c => c.value);
-        const relevant = fullDb.filter(item => selectedTags.includes(item.tag));
-        
-        const mcPool = shuffle(relevant.filter(i => i.type === 'mc'));
-        const orderPool = shuffle(relevant.filter(i => i.type === 'order'));
-
-        // Chọn tối đa 10 câu mỗi loại
-        currentQuiz.mc = getUnique(mcPool, 10);
-        currentQuiz.order = getUnique(orderPool, 10);
-
-        renderQuiz();
-    }
-
-    function getUnique(pool, count) {
-        const unique = [];
-        const seen = new Set();
-        for(let item of pool) {
-            if(!seen.has(item.q)) {
-                unique.push(item);
-                seen.add(item.q);
-            }
-            if(unique.length === count) break;
-        }
-        return unique;
-    }
-
-    function shuffle(array) {
-        let currentIndex = array.length, randomIndex;
-        const newArr = [...array];
-        while (currentIndex != 0) {
-            randomIndex = Math.floor(Math.random() * currentIndex);
-            currentIndex--;
-            [newArr[currentIndex], newArr[randomIndex]] = [newArr[randomIndex], newArr[currentIndex]];
-        }
-        return newArr;
-    }
-
-    function renderQuiz() {
-        document.getElementById('setup-view').classList.add('hidden');
-        document.getElementById('test-view').classList.remove('hidden');
-
-        const mcContainer = document.getElementById('mc-container');
-        currentQuiz.mc.forEach((q, idx) => {
-            const card = document.createElement('div');
-            card.className = 'question-card';
-            card.innerHTML = `
-                <div class="q-title"><span>#${idx + 1}. ${q.q}</span></div>
-                <div class="mc-options">
-                    ${q.opts.map((opt, oid) => `
-                        <label class="mc-label">
-                            <input type="radio" name="mc_${idx}" value="${opt}">
-                            ${String.fromCharCode(65+oid)}. ${opt}
-                        </label>
-                    `).join('')}
-                </div>
-                <div id="fb-mc-${idx}" class="feedback-box"></div>
-            `;
-            mcContainer.appendChild(card);
-        });
-
-        const orderContainer = document.getElementById('order-container');
-        currentQuiz.order.forEach((q, idx) => {
-            const words = shuffle(q.q.split(' / ')); 
-            const card = document.createElement('div');
-            card.className = 'question-card';
-            card.innerHTML = `
-                <div class="q-title"><span>#${idx + 1}. Arrange the words correctly:</span></div>
-                <div class="reorder-area" id="ans-area-${idx}">
-                    <span style="color:#cbd5e1; font-size:0.9em;" id="placeholder-${idx}">Click words below...</span>
-                </div>
-                <div class="word-bank" id="pool-${idx}">
-                    ${words.map((w, wid) => `
-                        <button class="word-chip" id="w-${idx}-${wid}" onclick="selectWord('w-${idx}-${wid}', 'ans-area-${idx}', 'placeholder-${idx}')">${w}</button>
-                    `).join('')}
-                </div>
-                <div id="fb-order-${idx}" class="feedback-box"></div>
-            `;
-            orderContainer.appendChild(card);
-        });
-        window.scrollTo({top: 0, behavior: 'smooth'});
-    }
-
-    window.selectWord = function(wordId, targetAreaId, placeholderId) {
-        const btn = document.getElementById(wordId);
-        const target = document.getElementById(targetAreaId);
-        const placeholder = document.getElementById(placeholderId);
-        target.appendChild(btn);
-        btn.classList.add('in-answer');
-        btn.onclick = function() { removeWord(wordId, placeholderId); };
-        if(placeholder) placeholder.style.display = 'none';
-    };
-
-    window.removeWord = function(wordId, placeholderId) {
-        const parts = wordId.split('-');
-        const realPoolId = `pool-${parts[1]}`;
-        const btn = document.getElementById(wordId);
-        const pool = document.getElementById(realPoolId);
-        const ansArea = btn.parentElement;
-        pool.appendChild(btn);
-        btn.classList.remove('in-answer');
-        btn.onclick = function() { selectWord(wordId, ansArea.id, placeholderId); };
-        if(ansArea.querySelectorAll('.word-chip').length === 0) {
-             const ph = document.getElementById(placeholderId);
-             if(ph) ph.style.display = 'inline';
-        }
-    };
-
-    function submitAnswers() {
-        let score = 0;
-        const totalItems = currentQuiz.mc.length + currentQuiz.order.length;
-
-        currentQuiz.mc.forEach((q, idx) => {
-            const selected = document.querySelector(`input[name="mc_${idx}"]:checked`);
-            const fb = document.getElementById(`fb-mc-${idx}`);
-            const correctIndex = q.a.charCodeAt(0) - 65;
-            const correctText = q.opts[correctIndex];
-            fb.style.display = 'block';
-            if (selected && selected.value === correctText) {
-                score++;
-                fb.className = "feedback-box feedback-correct";
-                fb.innerHTML = `🌟 <strong>Great! Correct.</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
-            } else {
-                fb.className = "feedback-box feedback-wrong";
-                fb.innerHTML = `❌ <strong>Not quite.</strong> Correct is: <b>${q.a}. ${correctText}</b> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
-            }
-        });
-
-        currentQuiz.order.forEach((q, idx) => {
-            const ansArea = document.getElementById(`ans-area-${idx}`);
-            const userWords = Array.from(ansArea.querySelectorAll('.word-chip')).map(b => b.innerText);
-            const userSent = userWords.join(' ');
-            const fb = document.getElementById(`fb-order-${idx}`);
-            fb.style.display = 'block';
-            const cleanUser = userSent.toLowerCase().replace(/[^\w\s]/g, '').trim();
-            const cleanCorrect = q.a.toLowerCase().replace(/[^\w\s]/g, '').trim();
-            if (cleanUser === cleanCorrect && cleanUser.length > 0) {
-                score++;
-                fb.className = "feedback-box feedback-correct";
-                fb.innerHTML = `🌟 <strong>Perfect!</strong> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
-            } else {
-                fb.className = "feedback-box feedback-wrong";
-                fb.innerHTML = `❌ <strong>Incorrect.</strong> Correct answer: <em>"${q.a}"</em> <div class="explanation-text">💡 ${q.exp}<br>📝 ${q.trans}</div>`;
-            }
-        });
-
-        const scorePanel = document.getElementById('score-panel');
-        scorePanel.style.display = 'block';
-        document.getElementById('final-score').innerText = `Score: ${score} / ${totalItems}`;
-        const percentage = Math.round((score / totalItems) * 100);
-        document.getElementById('score-percent').innerText = `${percentage}%`;
-        
-        let msg = percentage >= 80 ? "Excellent Master! 🌟" : percentage >= 50 ? "Good Job! Keep Practice! 💪" : "Keep Learning! You can do it! 📚";
-        document.getElementById('encouragement').innerText = msg;
-        
-        window.scrollTo({top: 0, behavior: 'smooth'});
-        document.getElementById('submit-btn').classList.add('hidden');
-        document.getElementById('retry-btn').classList.remove('hidden');
-        document.querySelectorAll('input, .word-chip').forEach(el => el.style.pointerEvents = 'none');
-    }
-</script>
-
+  <script type="module" src="./js/app.js?v=3.6.1"></script>
 </body>
 </html>
