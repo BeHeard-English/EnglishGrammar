@@ -51,23 +51,29 @@ EnglishGrammar/
 ├── AGENTS.md                   # Router luật cục bộ (<= 60 dòng)
 ├── README.md                   # Hướng dẫn cho người học & biên tập viên
 ├── assets/                     # Tách logo in-app đầy đủ (logo.svg) khỏi favicon PA 3 thuần vector (favicon.{svg,ico}, favicon-16x16.png, favicon-32x32.png) + PNG PWA 180/192/512, maskable 192/512 & og-cover.png
+├── studio.html                 # Công cụ biên soạn nội bộ (noindex, không liên kết từ index.html, 0 Python)
 ├── css/
-│   └── style.css               # Royal Navy (#031383) + Sunny Gold (#FFD700), Light/Dark, motion tokens (0 transition: all), 360px–desktop (chuẩn 390×844), safe-area-inset-*
+│   ├── style.css               # Royal Navy (#031383) + Sunny Gold (#FFD700), Light/Dark, motion tokens (0 transition: all), 360px–desktop (chuẩn 390×844), safe-area-inset-*
+│   └── studio.css              # Stylesheet cho Grammar Studio nội bộ (Light/Dark, responsive, 0 transition: all)
 ├── js/
-│   ├── icons.js                # Self-contained inline Lucide SVG icon registry (không CDN)
+│   ├── icons.js                # Self-contained inline Lucide SVG icon registry (không CDN) + AVAILABLE_TOPIC_ICONS
 │   ├── storage.js              # Persistence layer, theme & sao lưu/khôi phục JSON v2
 │   ├── db-loader.js            # Lazy-load manifest & topic pools + normalizeItem
 │   ├── quiz-engine.js          # Quota, filter, Unseen-First LRU, anti-collision, shuffle
 │   ├── grader.js               # Chuẩn hóa chuỗi, viết tắt, Anh–Mỹ & chấm 4 mode
 │   ├── renderer.js             # Render DOM an toàn (escapeHtml, không inline on*=)
-│   └── app.js                  # Entry controller (DOM state, userBase preset, theme toggle, timer, event delegation)
-├── data/                       # THUẦN RUNTIME (~38M): chỉ gồm manifest.json + topics/
-│   ├── manifest.json           # Chỉ mục tổng hợp (TỰ SINH — không sửa tay, ~128K)
-│   └── topics/<topic_id>/      # 80 file (20 chủ đề × 4 mode × 500 câu = 40.000 câu, ~38M)
+│   ├── app.js                  # Entry controller (DOM state, userBase preset, theme toggle, timer, event delegation)
+│   └── studio/                 # Pure ES Modules cho Grammar Studio (manifest-builder, item-helpers, validator, workspace-fs, studio-app)
+├── data/                       # THUẦN RUNTIME: chỉ gồm manifest.json + topics/
+│   ├── manifest.json           # Chỉ mục tổng hợp (TỰ SINH — không sửa tay)
+│   └── topics/<topic_id>/      # 92 file (20 chủ đề published × 500 + 3 chủ đề draft × 1 câu mẫu = 40.012 câu)
 ├── scripts/
-│   ├── validate_db.py          # Kiểm định Schema v2 (inlined, thuần Python) & tỷ lệ (read-only)
-│   ├── build_manifest.py       # Sinh lại data/manifest.json
-│   └── test_engine.mjs         # 32 Node.js unit & full-bank integrity tests
+│   ├── topics_registry.json    # Single Source of Truth cho danh mục chủ đề (id, icon, status: published|draft, legacy)
+│   ├── validate_db.py          # Kiểm định Schema v2 (đọc động registry, hỗ trợ draft & --strict-drafts)
+│   ├── build_manifest.py       # Sinh lại data/manifest.json từ topics_registry.json
+│   ├── test_engine.mjs         # 32 Node.js unit & full-bank integrity tests
+│   └── test_studio.mjs         # Unit tests cho Grammar Studio & kiểm tra khớp 100% manifest.json
+├── .github/workflows/qa.yml    # CI tự động chạy validate_db, build_manifest, test_engine, test_studio, node --check
 └── docs/
     ├── DEVELOPMENT.md          # Chuẩn phát triển, UI/UX, motion 60fps, bảo mật, Git & Pages
     ├── ARCHITECTURE.md         # File này
@@ -202,8 +208,7 @@ EnglishGrammar/
 
 Sinh tự động bởi `scripts/build_manifest.py` (**không sửa tay**).
 
-- **Khóa cấp cao nhất** (giữ nguyên toàn bộ key gốc để tương thích `test_engine.mjs` và runtime): `schemaVersion` (`2`), `version` (`"3.4.0"`), `updatedAt`, `phase1Target` (`50`), `targetPerMode` (`500`), `totalQuestions` (`40000`), `coreQuestions` (`280` câu `curated + manual`), `modes` (4), `categories` (5), `contexts` (10), `topics` (20 — mỗi topic có thêm `coreCount` và từng `modes.<mode>.core` chứa thống kê riêng cho `curated + manual`).
-  *(Lưu ý: `phase1Target`/`targetPerMode`/`targetCount`/`core` chỉ là metadata kỹ thuật trong `manifest.json`, **không** lộ thuật ngữ dev lên UI học viên.)*
+- **Khóa cấp cao nhất** (giữ nguyên toàn bộ key runtime cho `test_engine.mjs` và ứng dụng): `schemaVersion` (`2`), `version` (`"3.4.0"`), `updatedAt`, `totalQuestions` (`40012`), `coreQuestions` (`280` câu `curated + manual`), `modes` (4), `categories` (5), `contexts` (10), `topics` (23 — mỗi topic có `icon`, `status: "published" | "draft"`, `coreCount` và từng `modes.<mode>.core` chứa thống kê riêng cho `curated + manual`). Đã loại bỏ các trường mục tiêu nội bộ (`phase1Target`, `targetPerMode`, `targetCount`) để không áp đặt hạn mức số câu cho giáo viên.
 - **Cảnh báo quan trọng về đường dẫn `file`:**
   ```json
   "modes": {

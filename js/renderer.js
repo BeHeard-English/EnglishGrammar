@@ -660,6 +660,11 @@ export function renderTopicsByCategory(
               : `<span class="topic-bank-hint">${cov.pct}%</span>`
           }`;
 
+      const draftPillHtml =
+        topic.status === 'draft'
+          ? '<span class="draft-pill">Bản nháp</span>'
+          : '';
+
       const card = htmlToElement(`
         <label class="topic-card ${isSelected ? 'is-selected' : ''} ${isWeak ? 'is-weak-topic' : ''} ${!isAvail ? 'is-disabled' : ''}" data-topic="${escapeHtml(topic.id)}" for="${escapeHtml(cbId)}" title="${escapeHtml(topicTooltip)}" ${!isAvail ? 'aria-disabled="true"' : ''}>
           <input
@@ -675,7 +680,10 @@ export function renderTopicsByCategory(
           <div class="topic-card-body">
             <div class="topic-card-top">
               <div class="topic-name-en">${escapeHtml(topic.name)}</div>
-              <span class="level-pill level-${escapeHtml(levelSlug)}">${escapeHtml(topic.level)}</span>
+              <div class="topic-card-pills">
+                ${draftPillHtml}
+                <span class="level-pill level-${escapeHtml(levelSlug)}">${escapeHtml(topic.level)}</span>
+              </div>
             </div>
             <div class="topic-name-vi">${escapeHtml(topic.nameVi)}</div>
             <div class="topic-card-footer">
@@ -1621,7 +1629,7 @@ export function buildQuestionCardElement({
   }
   if (showTopic && topicMeta) {
     pills.push(
-      `<span class="q-badge badge-topic">${topicIcon(topicMeta.id, { size: 12 })}<span>${escapeHtml(topicMeta.nameVi)}</span></span>`
+      `<span class="q-badge badge-topic">${topicIcon(topicMeta.id, { size: 12, iconName: topicMeta.icon })}<span>${escapeHtml(topicMeta.nameVi)}</span></span>`
     );
   }
   if (showCtx && ctxMeta) {
@@ -2142,7 +2150,7 @@ export function renderScorePanel(container, { grade, durationSec, passScore, cyc
     getItemMeta: (tid, st) => {
       const t = topicMap.get(tid);
       return {
-        iconHtml: topicIcon(tid, { size: 15 }),
+        iconHtml: topicIcon(tid, { size: 15, iconName: t?.icon }),
         title: t ? t.nameVi : tid,
         subtitle: t ? t.name : `${st.total} câu đã luyện`,
       };
@@ -2255,7 +2263,7 @@ export function renderStatsModalBody(
         <div class="stat-topic-row" title="${escapeHtml(rowTip)}">
           <div class="stat-topic-top">
             <span class="stat-topic-name">
-              ${topicIcon(t.id, { size: 15 })}
+              ${topicIcon(t.id, { size: 15, iconName: t.icon })}
               <span class="stat-topic-titles">
                 <strong>${escapeHtml(t.nameVi)}</strong>
                 <small>${escapeHtml(t.name)}</small>

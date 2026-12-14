@@ -1,0 +1,46 @@
+name: Grammar Master QA
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate question bank (Schema v2 + linguistic QA)
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/validate_db.py --all --strict --report
+
+      - name: Verify manifest.json is up to date
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python3 scripts/build_manifest.py --require-all
+
+      - name: Run quiz engine & full-bank tests
+        run: node scripts/test_engine.mjs
+
+      - name: Run Grammar Studio & manifest parity tests
+        run: node scripts/test_studio.mjs
+
+      - name: Check JS syntax
+        run: |
+          for f in js/*.js js/studio/*.js sw.js; do
+            node --check "$f"
+          done

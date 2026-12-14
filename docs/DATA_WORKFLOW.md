@@ -78,13 +78,14 @@ Cả 6 thì bổ sung (`category: "tenses"`, `100% authored`, `curated_n == 0`) 
 | 5 | `past_perf_cont` | `papc` | Past Perfect Continuous | Quá khứ hoàn thành tiếp diễn | B1 | `2.000` (`500×4`) |
 | 6 | `future_perf_cont` | `fpc` | Future Perfect Continuous | Tương lai hoàn thành tiếp diễn | B1 | `2.000` (`500×4`) |
 
-### Khi thêm một chủ đề ngữ pháp mới (chủ đề thứ 21+) — chỉ cần 3 nơi
+### Khi thêm một chủ đề ngữ pháp mới (chủ đề thứ 21+) — dùng Grammar Studio hoặc 2 bước tập trung
 
-1. **`scripts/validate_db.py`:** Thêm `<topic_id>: "<prefix>"` vào dict `TOPIC_PREFIXES` *(không thêm vào `LEGACY_TOPICS` vì chủ đề mới không có câu legacy `curated`; mọi rule Schema v2 đã gộp trực tiếp trong file này)*.
-2. **`scripts/build_manifest.py`:** Thêm metadata object (`id`, `name`, `nameVi`, `category`, `level`, `prefix`) vào `TOPICS_META`.
-3. **`data/topics/<new_topic>/`:** Tạo 4 file `mc.json`, `order.json`, `fill.json`, `error.json` biên soạn thủ công, qua đủ QA 2 lớp.
+> **Dành cho giáo viên non-tech (khuyến nghị):** Mở trang nội bộ `studio.html` (qua link GitHub Pages hoặc HTTP server cục bộ), chọn thư mục dự án đã clone → bấm **Thêm chủ đề mới** → soạn câu hỏi hoặc dán hàng loạt từ Excel/Google Sheets (`Ctrl+C / Ctrl+V`) → bấm **Lưu vào thư mục** (tự đồng bộ `scripts/topics_registry.json`, `data/topics/...`, và `data/manifest.json`) → Commit & Push bằng GitHub Desktop/VS Code.
 
-*(Tùy chọn: gán icon Lucide riêng trong `js/icons.js` `TOPIC_ICON_MAP` — mặc định fallback `'book-open'`. Toàn bộ thẻ chủ đề, bộ lọc, quota, thống kê, toast preset & lịch sử đều render động từ `data/manifest.json` sau khi chạy lại `scripts/build_manifest.py --require-all`.)*
+1. **`scripts/topics_registry.json`:** Nơi duy nhất khai báo metadata chủ đề (`id`, `name`, `nameVi`, `category`, `level`, `prefix`, `icon`, `status: "published" | "draft"`, `legacy: false`). Cả `scripts/build_manifest.py` lẫn `scripts/validate_db.py` đều tự đọc động từ file này (không cần sửa code Python hay `js/icons.js`).
+2. **`data/topics/<new_topic>/`:** Tạo 4 file `mc.json`, `order.json`, `fill.json`, `error.json` biên soạn thủ công, không ép giới hạn số lượng tối thiểu (`--min-count` mặc định `0` — cho phép một số dạng bài tạm thời để trống `items: []` để bổ sung sau). Khi mode có `0` câu, `build_manifest.py` tự đặt `available: false` để ứng dụng học viên tự ẩn/vô hiệu hóa dạng bài đó; chủ đề ở trạng thái `"published"` cần có ít nhất 1 câu hợp lệ ở tối thiểu 1 dạng bài. Chủ đề ở trạng thái `"draft"` (như `cond_1`, `cond_2`, `cond_mixed`) ẩn khỏi học viên thường, và xem trước được qua `?preview=draft`.
+
+*(Toàn bộ thẻ chủ đề, icon, bộ lọc, quota, thống kê, toast preset & lịch sử đều render động từ `data/manifest.json` sau khi chạy lại `scripts/build_manifest.py --require-all` hoặc lưu từ Grammar Studio.)*
 
 ---
 
@@ -100,19 +101,20 @@ Không cần cài đặt thư viện ngoài; kiểm tra trọn bộ ràng buộc
 | --- | --- |
 | `--topic ID` | Kiểm tra 1 chủ đề (có thể lặp lại nhiều lần) |
 | `--all` | Kiểm tra toàn bộ 20 chủ đề |
-| `--strict` | Nâng thiếu file, thiếu `min-count` và mọi lệch tỷ lệ thành **error** (exit code khác `0`) |
+| `--strict` | Nâng thiếu file và thiếu `min-count` thành **error** (exit code khác `0`) |
+| `--check-ratios` | Kiểm tra thêm các tỷ lệ phân bổ tùy chọn (độ khó, ngữ cảnh, subskill, A/B/C/D, tip) |
+| `--strict-drafts` | Ép kiểm tra luôn ngưỡng `min-count` và tỷ lệ lên các chủ đề đang ở `status: "draft"` |
 | `--report` | In bảng thống kê chi tiết độ khó, ngữ cảnh, hội thoại, `tip`, cân bằng A/B/C/D |
-| `--progress` | In bảng tiến độ tất cả chủ đề × 4 mode so với `--min-count` và `--target-count` |
-| `--min-count N` | Số câu tối thiểu mỗi file mode (mặc định: `50`; dùng `500` để khóa chuẩn hiện tại) |
-| `--target-count N` | Mục tiêu mỗi file cho `--progress` (mặc định: `500`) |
+| `--progress` | In bảng tổng quan số câu tất cả chủ đề × 4 mode và trạng thái `published`/`draft` |
+| `--min-count N` | Số câu tối thiểu mỗi file mode (mặc định: `0`, cho phép mode trống) |
 | `--sample N` | In ngẫu nhiên `N` câu để đọc duyệt QA Lớp 2 |
 | `--seed SEED` | Seed cố định cho `--sample` |
 | `--data-dir PATH` | Trỏ tới thư mục `data` tùy chỉnh (mặc định tự nhận diện) |
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --all --strict --min-count 500 --report
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --topic present_simple --topic past_simple --strict --min-count 500
-PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --progress --min-count 500 --target-count 500
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --all --strict --report
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --topic present_simple --topic past_simple --strict --check-ratios
+PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --progress
 PYTHONDONTWRITEBYTECODE=1 python3 scripts/validate_db.py --topic word_type --sample 12 --seed 42
 ```
 
@@ -131,8 +133,20 @@ PYTHONDONTWRITEBYTECODE=1 python3 scripts/build_manifest.py --require-all
 
 ### `scripts/test_engine.mjs` (Node.js Unit & Full-Bank Tests)
 
-Không dùng cờ CLI — chạy trực tiếp **`30`** bài test (`db-loader`, `quiz-engine`, `grader`, `storage`) kèm tự chấm 100% kho câu hỏi thật (**`40.000`** đáp án chính + **`14.907`** `altAnswers` + **`10.000/10.000`** `order` token multisets):
+Không dùng cờ CLI — chạy trực tiếp **`32`** bài test (`db-loader`, `quiz-engine`, `grader`, `storage`) kèm tự chấm 100% kho câu hỏi thật:
 
 ```bash
 node scripts/test_engine.mjs
 ```
+
+### `scripts/test_studio.mjs` (Node.js Grammar Studio & Manifest Parity Tests)
+
+Kiểm tra `js/studio/manifest-builder.js` khớp từng byte với `data/manifest.json` do `build_manifest.py` sinh ra, kiểm tra trợ lý soạn câu (`item-helpers.js`), nhập/xuất TSV, và validator tiếng Việt (`validator.js`):
+
+```bash
+node scripts/test_studio.mjs
+```
+
+### Tự Động Hóa QA Trên GitHub (`.github/workflows/qa.yml`)
+
+Mỗi lần đẩy code hoặc tạo Pull Request lên `main`, GitHub Actions tự động chạy toàn bộ 4 bước (`validate_db.py --all --strict --min-count 500 --report`, `build_manifest.py --require-all`, `test_engine.mjs`, `test_studio.mjs`, và `node --check`).

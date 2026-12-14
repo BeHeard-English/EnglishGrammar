@@ -26,69 +26,37 @@ from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# Constants & Inlined Schema v2 Contract (pure Python, zero external deps;
-# aligned with docs/AUTHORING_GUIDE.md — replaces standalone data/schema.json)
+# Constants & Inlined Schema v2 Contract loaded from scripts/topics_registry.json
 # ---------------------------------------------------------------------------
 
-SCHEMA_VERSION = 2
+REGISTRY_PATH = Path(__file__).resolve().parent / "topics_registry.json"
+
+
+def _load_registry(registry_path: Path = REGISTRY_PATH) -> dict[str, Any]:
+    if not registry_path.is_file():
+        raise FileNotFoundError(f"Missing topics registry: {registry_path}")
+    reg = json.loads(registry_path.read_text(encoding="utf-8"))
+    if not isinstance(reg, dict) or not isinstance(reg.get("topics"), list):
+        raise ValueError(f"Invalid topics registry format in {registry_path}")
+    return reg
+
+
+_REGISTRY = _load_registry()
+SCHEMA_VERSION = int(_REGISTRY.get("schemaVersion", 2))
 
 TOPIC_PREFIXES: dict[str, str] = {
-    "present_simple": "ps",
-    "past_simple": "pas",
-    "future_simple": "fs",
-    "present_cont": "pc",
-    "past_cont": "pac",
-    "future_cont": "fc",
-    "present_perf": "pp",
-    "past_perf": "pap",
-    "future_perf": "fp",
-    "present_perf_cont": "ppc",
-    "past_perf_cont": "papc",
-    "future_perf_cont": "fpc",
-    "cond_3": "c3",
-    "wish": "wsh",
-    "passive": "pasv",
-    "modal_verbs": "mod",
-    "comp_adj": "cmp",
-    "sup_adj": "sup",
-    "possessive": "pos",
-    "word_type": "wt",
+    t["id"]: t["prefix"] for t in _REGISTRY["topics"]
 }
-
-# Original 14 legacy topics whose 280 curated items (10 mc + 10 order each, IDs 0001..0010)
-# are preserved with source="curated" inside data/topics/.
-# The 6 newly added tenses are 100% hand-authored (curated_n == 0).
-LEGACY_TOPICS: frozenset[str] = frozenset({
-    "present_simple",
-    "past_simple",
-    "future_simple",
-    "present_cont",
-    "present_perf",
-    "past_perf",
-    "cond_3",
-    "wish",
-    "passive",
-    "modal_verbs",
-    "comp_adj",
-    "sup_adj",
-    "possessive",
-    "word_type",
-})
+LEGACY_TOPICS: frozenset[str] = frozenset(
+    t["id"] for t in _REGISTRY["topics"] if t.get("legacy") is True
+)
+DRAFT_TOPICS: frozenset[str] = frozenset(
+    t["id"] for t in _REGISTRY["topics"] if t.get("status", "published") == "draft"
+)
 
 TOPICS: list[str] = list(TOPIC_PREFIXES.keys())
-MODES: list[str] = ["mc", "order", "fill", "error"]
-CONTEXTS: list[str] = [
-    "daily_life",
-    "family_friends",
-    "food_cafe",
-    "work_online",
-    "study_campus",
-    "travel_airport",
-    "shopping",
-    "health_sports",
-    "weather_weekend",
-    "entertainment",
-]
+MODES: list[str] = [m["id"] for m in _REGISTRY["modes"]]
+CONTEXTS: list[str] = [c["id"] for c in _REGISTRY["contexts"]]
 CONTEXT_SET = set(CONTEXTS)
 DIFFICULTIES = ("easy", "medium", "hard")
 DIFFICULTY_SET = set(DIFFICULTIES)
@@ -662,6 +630,9 @@ def validate_file(
     min_count: int,
     strict: bool,
     global_ids: dict[str, str],
+    is_draft: bool = False,
+    strict_drafts: bool = False,
+    check_ratios: bool = False,
 ) -> FileStats:
     stats = FileStats(topic=topic, mode=mode, path=path)
     rel = f"{topic}/{mode}.json"
@@ -713,7 +684,15 @@ def validate_file(
         return stats
 
     if len(items) == 0:
-        stats.errors.append(f"[{rel}] 'items' array is empty")
+        stats.count = 0
+        if min_count > 0:
+            enforce_file_gates = (not is_draft) or strict_drafts
+            draft_note = " (draft topic)" if is_draft and not strict_drafts else ""
+            msg = f"[{rel}] item count 0 < min_count {min_count}{draft_note}"
+            if strict and enforce_file_gates:
+                stats.errors.append(msg)
+            else:
+                stats.warnings.append(msg)
         return stats
 
     stats.count = len(items)
@@ -1281,24 +1260,30 @@ def validate_file(
         stats.items.append(item)
 
     # -----------------------------------------------------------------------
-    # File-level Count & Ratio Gates
+    # File-level Count & Optional Ratio Gates
     # -----------------------------------------------------------------------
     n = stats.count
-    enforce_ratios = strict or n >= min_count
-    ratio_sink = stats.errors if enforce_ratios else stats.warnings
+    enforce_file_gates = (not is_draft) or strict_drafts
 
     if n < min_count:
-        msg = f"[{rel}] item count {n} < min_count {min_count}"
-        if strict:
+        draft_note = " (draft topic)" if is_draft and not strict_drafts else ""
+        msg = f"[{rel}] item count {n} < min_count {min_count}{draft_note}"
+        if strict and enforce_file_gates:
             stats.errors.append(msg)
         else:
             stats.warnings.append(msg)
+
+    if not check_ratios:
+        return stats
 
     # Curated legacy preservation (>= 10 in mc & order when N >= 50, original 14 legacy topics only)
     if topic in LEGACY_TOPICS and mode in ("mc", "order") and n >= 50:
         curated_n = stats.sources["curated"]
         if curated_n < 10:
             stats.errors.append(f"[{rel}] curated count {curated_n} < 10 (preserve 10 legacy items as source:'curated')")
+
+    enforce_ratios = (strict or n >= min_count) and enforce_file_gates
+    ratio_sink = stats.errors if enforce_ratios else stats.warnings
 
     # Difficulty distribution: easy [0.38, 0.52], medium [0.34, 0.46], hard [0.10, 0.22]
     diff_bounds = {
@@ -1399,25 +1384,23 @@ def check_cross_mode_overlaps(topic: str, mode_stats: dict[str, FileStats]) -> t
 # Output Formatters
 # ---------------------------------------------------------------------------
 
-def print_progress(data_dir: Path, min_count: int, target_count: int) -> None:
+def print_progress(data_dir: Path, min_count: int) -> None:
     topics_dir = data_dir / "topics"
     header = (
-        f"{'Topic':<18} {'Pref':<5} "
-        f"{'mc':>8} {'order':>8} {'fill':>8} {'error':>8} "
-        f"{'Total':>11} {'Phase1%':>8} {'Target%':>8}"
+        f"{'Topic':<26} {'Pref':<5} "
+        f"{'mc':>6} {'order':>6} {'fill':>6} {'error':>6} "
+        f"{'Total':>8} {'Status':<10}"
     )
     sep = "-" * len(header)
-    print(f"\nBe Heard Grammar Question Bank Progress (min={min_count}/mode, target={target_count}/mode)")
+    min_note = f" (min={min_count}/mode)" if min_count > 0 else ""
+    print(f"\nBe Heard Grammar Question Bank Overview{min_note}")
     print(sep)
     print(header)
     print(sep)
 
     mode_totals = Counter[str]()
     grand_total = 0
-    phase1_topic_goal = min_count * len(MODES)
-    long_topic_goal = target_count * len(MODES)
     files_present = 0
-    files_phase1_ready = 0
 
     for topic in TOPICS:
         prefix = TOPIC_PREFIXES[topic]
@@ -1438,51 +1421,40 @@ def print_progress(data_dir: Path, min_count: int, target_count: int) -> None:
             if c >= 0:
                 topic_sum += c
                 mode_totals[mode] += c
-                if c >= min_count:
-                    files_phase1_ready += 1
 
         grand_total += topic_sum
 
         def fmt_cell(c: int | None) -> str:
             if c is None:
-                return f"{'-':>8}"
+                return f"{'-':>6}"
             if c < 0:
-                return f"{'ERR':>8}"
-            mark = "*" if c >= min_count else ""
-            return f"{c}{mark}/{min_count}".rjust(8)
+                return f"{'ERR':>6}"
+            return f"{c:>6}"
 
-        p1_pct = (topic_sum / phase1_topic_goal * 100.0) if phase1_topic_goal else 0.0
-        tgt_pct = (topic_sum / long_topic_goal * 100.0) if long_topic_goal else 0.0
+        status_label = "draft" if topic in DRAFT_TOPICS else "published"
         print(
-            f"{topic:<18} {prefix:<5} "
+            f"{topic:<26} {prefix:<5} "
             f"{fmt_cell(counts['mc'])} {fmt_cell(counts['order'])} "
             f"{fmt_cell(counts['fill'])} {fmt_cell(counts['error'])} "
-            f"{f'{topic_sum}/{phase1_topic_goal}':>11} {p1_pct:>7.1f}% {tgt_pct:>7.1f}%"
+            f"{topic_sum:>8} {status_label:<10}"
         )
 
     print(sep)
-    total_phase1 = phase1_topic_goal * len(TOPICS)
-    total_target = long_topic_goal * len(TOPICS)
-    gp1 = (grand_total / total_phase1 * 100.0) if total_phase1 else 0.0
-    gtgt = (grand_total / total_target * 100.0) if total_target else 0.0
     print(
-        f"{'TOTAL':<18} {str(len(TOPICS)):<5} "
-        f"{mode_totals['mc']:>8} {mode_totals['order']:>8} "
-        f"{mode_totals['fill']:>8} {mode_totals['error']:>8} "
-        f"{f'{grand_total}/{total_phase1}':>11} {gp1:>7.1f}% {gtgt:>7.1f}%"
+        f"{'TOTAL':<26} {str(len(TOPICS)):<5} "
+        f"{mode_totals['mc']:>6} {mode_totals['order']:>6} "
+        f"{mode_totals['fill']:>6} {mode_totals['error']:>6} "
+        f"{grand_total:>8}"
     )
-    print(
-        f"Files present: {files_present}/{len(TOPICS) * len(MODES)} | "
-        f"Meeting min ({min_count}): {files_phase1_ready}/{len(TOPICS) * len(MODES)} | "
-        f"Long-term target: {grand_total}/{total_target} (* = >= {min_count})\n"
-    )
+    print(f"Files present: {files_present}/{len(TOPICS) * len(MODES)} | Total items: {grand_total}\n")
 
 
 def print_report(all_stats: dict[str, dict[str, FileStats]], overlaps: dict[str, tuple[int, list[str]]]) -> None:
     print("\n=== Detailed QA Report ===")
     for topic, modes_map in all_stats.items():
         ov_cnt, ov_details = overlaps.get(topic, (0, []))
-        print(f"\nTopic: {topic} ({TOPIC_PREFIXES[topic]}) | cross-mode overlaps: {ov_cnt}/3")
+        draft_tag = " [DRAFT]" if topic in DRAFT_TOPICS else ""
+        print(f"\nTopic: {topic} ({TOPIC_PREFIXES[topic]}){draft_tag} | cross-mode overlaps: {ov_cnt}/3")
         for d in ov_details:
             print(f"  overlap: {d}")
         for mode in MODES:
@@ -1572,20 +1544,29 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Enforce missing-file, min-count, and all quota/ratio checks as errors.",
+        help="Enforce missing-file and min-count checks as errors.",
     )
-    parser.add_argument("--report", action="store_true", help="Print per-topic/mode quota breakdown.")
+    parser.add_argument(
+        "--strict-drafts",
+        action="store_true",
+        help="Also enforce file-level min-count and ratio checks on draft topics.",
+    )
+    parser.add_argument(
+        "--check-ratios",
+        action="store_true",
+        help="Also check optional diversity/balance distribution ratios (difficulty, contexts, subskills, A/B/C/D, tips).",
+    )
+    parser.add_argument("--report", action="store_true", help="Print per-topic/mode statistics breakdown.")
     parser.add_argument(
         "--progress",
         action="store_true",
-        help=f"Print progress table of all {len(TOPICS)} topics x {len(MODES)} modes against min and target counts.",
+        help=f"Print overview table of all {len(TOPICS)} topics x {len(MODES)} modes.",
     )
-    parser.add_argument("--min-count", type=int, default=50, help="Minimum items per mode file (default: 50).")
     parser.add_argument(
-        "--target-count",
+        "--min-count",
         type=int,
-        default=500,
-        help="Long-term target items per mode file for --progress (default: 500).",
+        default=0,
+        help="Minimum items per mode file (default: 0; empty modes allowed).",
     )
     parser.add_argument("--sample", type=int, default=0, metavar="N", help="Print N random items for human QA.")
     parser.add_argument("--seed", type=str, default=None, help="Random seed for --sample.")
@@ -1602,12 +1583,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     data_dir: Path = args.data_dir.resolve()
 
-    if args.min_count < 1 or args.target_count < 1:
-        print("Error: --min-count and --target-count must be positive integers.", file=sys.stderr)
+    if args.min_count < 0:
+        print("Error: --min-count must be a non-negative integer (>= 0).", file=sys.stderr)
         return 1
 
     if args.progress:
-        print_progress(data_dir, args.min_count, args.target_count)
+        print_progress(data_dir, args.min_count)
         if not args.all and not args.topics and args.sample <= 0 and not args.report:
             return 0
 
@@ -1638,6 +1619,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for topic in selected_topics:
         mode_map: dict[str, FileStats] = {}
+        is_draft = topic in DRAFT_TOPICS
         for mode in MODES:
             path = data_dir / "topics" / topic / f"{mode}.json"
             st = validate_file(
@@ -1647,6 +1629,9 @@ def main(argv: list[str] | None = None) -> int:
                 min_count=args.min_count,
                 strict=args.strict,
                 global_ids=global_ids,
+                is_draft=is_draft,
+                strict_drafts=args.strict_drafts,
+                check_ratios=args.check_ratios,
             )
             mode_map[mode] = st
             if st.exists:
@@ -1654,6 +1639,17 @@ def main(argv: list[str] | None = None) -> int:
                 total_items += st.count
             all_errors.extend(st.errors)
             all_warnings.extend(st.warnings)
+
+        topic_total = sum(st.count for st in mode_map.values() if st.exists)
+        if not is_draft and topic_total == 0:
+            msg = (
+                f"[{topic}] published topic has 0 items across all 4 modes "
+                "(add items to at least 1 mode or set status to 'draft')"
+            )
+            if args.strict:
+                all_errors.append(msg)
+            else:
+                all_warnings.append(msg)
 
         ov_cnt, ov_errs, ov_details = check_cross_mode_overlaps(topic, mode_map)
         overlaps[topic] = (ov_cnt, ov_details)

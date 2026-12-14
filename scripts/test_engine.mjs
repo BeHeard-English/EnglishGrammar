@@ -124,8 +124,9 @@ const getManifestModeCount = (topicId, modeId) => {
   const topic = manifest.topics.find((t) => t.id === topicId);
   assert.ok(topic, `Topic ${topicId} missing from manifest`);
   const mode = topic.modes?.[modeId];
-  assert.ok(mode && mode.available, `Mode ${topicId}:${modeId} missing/unavailable in manifest`);
-  return mode.count;
+  assert.ok(mode, `Mode ${topicId}:${modeId} missing from manifest`);
+  assert.equal(Boolean(mode.available), mode.count > 0, `${topicId}:${modeId} available flag mismatch`);
+  return mode.count || 0;
 };
 
 /* ==================== 1. DB-LOADER ==================== */
@@ -146,10 +147,19 @@ await suite('1. db-loader (real manifest + lazy loading + caching + legacy)', as
     assert.equal(manifest.contexts.length, 10, 'Expected 10 contexts in manifest');
     const summedQuestions = manifest.topics.reduce((sum, t) => {
       const modeSum = MODE_ORDER.reduce((ms, m) => {
-        assert.ok(t.modes[m]?.available, `${t.id}:${m} must be available`);
-        assert.ok(t.modes[m].count > 0, `${t.id}:${m} must have > 0 items`);
-        return ms + t.modes[m].count;
+        const modeMeta = t.modes[m];
+        assert.ok(modeMeta, `${t.id}:${m} mode entry must exist`);
+        assert.ok(modeMeta.count >= 0, `${t.id}:${m} count must be >= 0`);
+        assert.equal(
+          Boolean(modeMeta.available),
+          modeMeta.count > 0,
+          `${t.id}:${m} available must match count > 0`
+        );
+        return ms + modeMeta.count;
       }, 0);
+      if (t.status !== 'draft') {
+        assert.ok(modeSum > 0, `Published topic ${t.id} must have > 0 total items across 4 modes`);
+      }
       assert.equal(t.count, modeSum, `Topic ${t.id} count must equal sum of mode counts`);
       return sum + modeSum;
     }, 0);
@@ -159,13 +169,25 @@ await suite('1. db-loader (real manifest + lazy loading + caching + legacy)', as
       summedQuestions,
       `Expected manifest.totalQuestions (${manifest.totalQuestions}) to equal summed mode counts (${summedQuestions})`
     );
-    assert.equal(manifest.coreQuestions, 280, 'Expected 280 curated+manual coreQuestions in manifest');
-    const psManifest = manifest.topics.find((t) => t.id === 'present_simple');
-    assert.equal(psManifest.coreCount, 20, 'present_simple should have 20 core items');
-    assert.equal(psManifest.modes.mc.core.count, 10);
-    assert.equal(psManifest.modes.order.core.count, 10);
-    assert.equal(psManifest.modes.fill.core.count, 0);
-    assert.equal(psManifest.modes.error.core.count, 0);
+    const summedCore = manifest.topics.reduce((sum, t) => {
+      const modeCoreSum = MODE_ORDER.reduce((ms, m) => {
+        const meta = t.modes[m];
+        const expectedModeCore = (meta.sources?.curated || 0) + (meta.sources?.manual || 0);
+        assert.equal(
+          meta.core.count,
+          expectedModeCore,
+          `${t.id}:${m} core.count must equal curated + manual`
+        );
+        return ms + meta.core.count;
+      }, 0);
+      assert.equal(t.coreCount, modeCoreSum, `${t.id}.coreCount must equal sum of mode core.count`);
+      return sum + modeCoreSum;
+    }, 0);
+    assert.equal(
+      manifest.coreQuestions,
+      summedCore,
+      `Expected manifest.coreQuestions (${manifest.coreQuestions}) to equal summed core counts (${summedCore})`
+    );
     const pacManifest = manifest.topics.find((t) => t.id === 'past_cont');
     assert.equal(pacManifest.coreCount, 0, 'Added tenses should have 0 core items');
   });
@@ -265,6 +287,80 @@ await suite('1. db-loader (real manifest + lazy loading + caching + legacy)', as
     assert.equal(pools['past_cont:mc'], undefined);
   });
 
+  await test('loadPools skips empty 0-item modes (available: false / count: 0) and buildQuiz works on partial-mode topics', async () => {
+    const partialManifest = {
+      version: '3.6.1',
+      topics: [
+        {
+          id: 'partial_topic',
+          name: 'Partial Topic',
+          nameVi: 'Chủ đề 2 dạng bài',
+          status: 'published',
+          modes: {
+            mc: { file: 'data/topics/present_simple/mc.json', available: true, count: 10 },
+            order: { file: 'data/topics/present_simple/order.json', available: true, count: 10 },
+            fill: { file: 'data/topics/present_simple/fill.json', available: false, count: 0 },
+            error: { file: 'data/topics/present_simple/error.json', available: false, count: 0 },
+          },
+        },
+        {
+          id: 'full_topic',
+          name: 'Full Topic',
+          nameVi: 'Chủ đề đủ 4 dạng',
+          status: 'published',
+          modes: {
+            mc: { file: 'data/topics/past_simple/mc.json', available: true, count: 10 },
+            order: { file: 'data/topics/past_simple/order.json', available: true, count: 10 },
+            fill: { file: 'data/topics/past_simple/fill.json', available: true, count: 10 },
+            error: { file: 'data/topics/past_simple/error.json', available: true, count: 10 },
+          },
+        },
+      ],
+    };
+    const partialLog = [];
+    const partialLoader = createDbLoader(createFsFetch(APP_ROOT, partialLog));
+    const pools = await partialLoader.loadPools(
+      partialManifest,
+      ['partial_topic', 'full_topic'],
+      ['mc', 'order', 'fill', 'error']
+    );
+    assert.equal(partialLog.length, 6, 'Should only fetch 2 modes for partial_topic + 4 modes for full_topic');
+    assert.equal(pools['partial_topic:fill'], undefined);
+    assert.equal(pools['partial_topic:error'], undefined);
+    assert.ok(Array.isArray(pools['partial_topic:mc']));
+    assert.ok(Array.isArray(pools['partial_topic:order']));
+
+    // Partial-only quiz with mc + order
+    const quizPartialOnly = buildQuiz({
+      pools,
+      config: {
+        selectedTopics: ['partial_topic'],
+        enabledModes: ['mc', 'order'],
+        countMode: 'per_mode',
+        perModeCounts: { mc: 5, order: 5 },
+        poolStrategy: 'all',
+      },
+      rng: mulberry32(101),
+    });
+    assert.equal(quizPartialOnly.actualTotal, 10);
+    assert.equal(quizPartialOnly.warnings.length, 0);
+
+    // Mixed quiz: partial + full across all 4 modes
+    const quizMixed = buildQuiz({
+      pools,
+      config: {
+        selectedTopics: ['partial_topic', 'full_topic'],
+        enabledModes: ['mc', 'order', 'fill', 'error'],
+        countMode: 'per_mode',
+        perModeCounts: { mc: 4, order: 4, fill: 4, error: 4 },
+        poolStrategy: 'all',
+      },
+      rng: mulberry32(102),
+    });
+    assert.equal(quizMixed.actualTotal, 16);
+    assert.equal(quizMixed.warnings.length, 0);
+  });
+
   await test('normalizeItem supports legacy order q: "a / b / c" and numeric mc.a', () => {
     const legacyOrder = normalizeItem(
       {
@@ -316,8 +412,11 @@ await suite('1. db-loader (real manifest + lazy loading + caching + legacy)', as
 // Load all pools (topics x modes) once for all remaining tests
 const allPools = await loader.loadPools(manifest, ALL_TOPIC_IDS, [...MODE_ORDER]);
 const allPoolKeys = Object.keys(allPools);
-const expectedPoolCount = ALL_TOPIC_IDS.length * MODE_ORDER.length;
-assert.equal(allPoolKeys.length, expectedPoolCount, `Expected ${expectedPoolCount} topic:mode pools`);
+const expectedPoolCount = manifest.topics.reduce(
+  (sum, t) => sum + MODE_ORDER.filter((m) => t.modes[m]?.available && t.modes[m].count > 0).length,
+  0
+);
+assert.equal(allPoolKeys.length, expectedPoolCount, `Expected ${expectedPoolCount} available topic:mode pools`);
 const totalLoadedItems = Object.values(allPools).reduce((s, arr) => s + arr.length, 0);
 assert.equal(
   totalLoadedItems,
@@ -364,10 +463,19 @@ await suite('2. quiz-engine (unlimited topics, quotas, filters, distributions, u
 
         const seenTopics = new Set(res.items.map((it) => it.tag));
         for (const t of topics) {
-          assert.ok(
-            seenTopics.has(t),
-            `Topic ${t} missing when quota=${allCount} and ${topics.length} topics selected`
-          );
+          const hasItems = modes.some((m) => (allPools[`${t}:${m}`]?.length || 0) > 0);
+          if (hasItems) {
+            assert.ok(
+              seenTopics.has(t),
+              `Topic ${t} missing when quota=${allCount} and ${topics.length} topics selected`
+            );
+          } else {
+            assert.equal(
+              seenTopics.has(t),
+              false,
+              `Empty topic ${t} should not appear when its selected modes have 0 items`
+            );
+          }
         }
 
         const seenModes = new Set(res.items.map((it) => it.type));
@@ -1036,25 +1144,30 @@ await suite('2. quiz-engine (unlimited topics, quotas, filters, distributions, u
   });
 
   await test('useExpandedBank=false returns ONLY curated/manual items and returns 0 for empty core modes/topics', () => {
+    const perMode = { mc: 30, order: 30, fill: 10, error: 10 };
     const coreReal = buildQuiz({
       pools: allPools,
       config: {
         selectedTopics: ['present_simple', 'past_cont'],
         enabledModes: ['mc', 'order', 'fill', 'error'],
         countMode: 'per_mode',
-        perModeCounts: { mc: 30, order: 30, fill: 10, error: 10 },
+        perModeCounts: perMode,
         poolStrategy: 'all',
         useExpandedBank: false,
       },
       rng: mulberry32(1101),
     });
-    assert.equal(coreReal.actualTotal, 20, 'Should yield 10 curated mc + 10 curated order items');
+    const expectedCoreTotal = ['mc', 'order', 'fill', 'error'].reduce((sum, m) => {
+      const avail = [...(allPools[`present_simple:${m}`] || []), ...(allPools[`past_cont:${m}`] || [])]
+        .filter((it) => it.source === 'curated' || it.source === 'manual').length;
+      return sum + Math.min(perMode[m], avail);
+    }, 0);
+    assert.equal(coreReal.actualTotal, expectedCoreTotal, 'Should yield all available curated+manual items up to perMode cap');
     assert.ok(
       coreReal.items.every(
         (it) =>
           (it.source === 'curated' || it.source === 'manual') &&
-          it.tag === 'present_simple' &&
-          (it.type === 'mc' || it.type === 'order')
+          (it.tag === 'present_simple' || it.tag === 'past_cont')
       ),
       'Every returned item when useExpandedBank=false must be curated or manual'
     );
@@ -1272,7 +1385,7 @@ await suite(`3. grader (edge cases + ALL ${manifest.totalQuestions.toLocaleStrin
     let count = 0;
     let altCount = 0;
     for (const t of ALL_TOPIC_IDS) {
-      for (const item of allPools[`${t}:order`]) {
+      for (const item of allPools[`${t}:order`] || []) {
         count += 1;
         const tokenBag = sortedWordMultiset(formatOrderTokens(item.tokens));
         assert.deepEqual(
@@ -1305,7 +1418,7 @@ await suite(`3. grader (edge cases + ALL ${manifest.totalQuestions.toLocaleStrin
     let count = 0;
     let altCount = 0;
     for (const t of ALL_TOPIC_IDS) {
-      for (const item of allPools[`${t}:fill`]) {
+      for (const item of allPools[`${t}:fill`] || []) {
         count += 1;
         const r = gradeItem(item, item.a);
         assert.equal(r.correct, true, `fill ${item.id} failed self-grade on a="${item.a}"`);
@@ -1325,7 +1438,7 @@ await suite(`3. grader (edge cases + ALL ${manifest.totalQuestions.toLocaleStrin
     let mcCount = 0;
     let errCount = 0;
     for (const t of ALL_TOPIC_IDS) {
-      for (const item of allPools[`${t}:mc`]) {
+      for (const item of allPools[`${t}:mc`] || []) {
         mcCount += 1;
         assert.equal(item.opts.length, 4, `mc ${item.id} must have 4 opts`);
         assert.equal(gradeItem(item, item.answerIndex).correct, true, `mc ${item.id} failed on answerIndex=${item.answerIndex}`);
@@ -1335,7 +1448,7 @@ await suite(`3. grader (edge cases + ALL ${manifest.totalQuestions.toLocaleStrin
           }
         }
       }
-      for (const item of allPools[`${t}:error`]) {
+      for (const item of allPools[`${t}:error`] || []) {
         errCount += 1;
         assert.equal(item.opts.length, 4, `error ${item.id} must have 4 opts`);
         assert.equal(gradeItem(item, item.answerIndex).correct, true, `error ${item.id} failed on answerIndex=${item.answerIndex}`);

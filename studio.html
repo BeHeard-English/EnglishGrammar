@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#031383">
+  <title>Be Heard | Grammar Studio — Công cụ biên soạn nội bộ</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=3.5.2">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png?v=3.5.2">
+  <script>
+    (function () {
+      var theme = 'light';
+      try {
+        var saved = window.localStorage.getItem('beheard_grammar_v2_theme');
+        if (saved === 'light' || saved === 'dark') {
+          theme = saved;
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          theme = 'dark';
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#070c1f' : '#031383');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/theme.css?v=3.6.4">
+  <link rel="stylesheet" href="./css/studio.css">
+</head>
+<body>
+  <div id="studio-shell" class="studio-shell">
+    <header class="studio-topbar">
+      <div class="topbar-brand">
+        <img class="topbar-logo" src="./assets/logo.svg" alt="" width="44" height="44">
+        <div>
+          <div class="topbar-badge">BIÊN SOẠN NỘI BỘ</div>
+          <h1 class="topbar-title">Be Heard Studio</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="ws-status-pill" class="ws-pill is-disconnected ws-only">Chưa kết nối</span>
+        <button type="button" class="st-btn st-btn-ghost ws-only" data-action="open-folder-smart" title="Đổi thư mục bài tập">
+          <span data-icon="upload" data-icon-size="16"></span>
+          <span>Đổi thư mục</span>
+        </button>
+        <button type="button" id="save-workspace-btn" class="st-btn st-btn-primary ws-only" data-action="save-workspace" disabled>
+          <span data-icon="save" data-icon-size="16"></span>
+          <span id="save-workspace-label">Lưu</span>
+        </button>
+        <a class="st-btn st-btn-ghost" href="./index.html?preview=draft" target="_blank" rel="noopener">
+          <span data-icon="play" data-icon-size="16"></span>
+          <span>Xem App</span>
+        </a>
+        <button type="button" id="studio-theme-btn" class="st-btn st-btn-icon" data-action="toggle-theme" aria-label="Đổi giao diện sáng hoặc tối" title="Đổi giao diện sáng/tối">
+          <span data-icon="moon" data-icon-size="18"></span>
+        </button>
+      </div>
+    </header>
+
+    <input type="file" id="fallback-dir-input" name="fallback-dir-input" webkitdirectory directory multiple class="sr-only">
+  <input type="file" id="bulk-xlsx-input" name="bulk-xlsx-input" accept=".xlsx,.tsv,.txt" class="sr-only">
+
+    <main class="studio-main" id="studio-main">
+      <!-- Welcome Screen -->
+      <section id="studio-welcome" class="welcome-screen">
+        <div class="welcome-card">
+          <div class="welcome-head">
+            <span class="welcome-kicker">Biên soạn trực quan · Không cần cài đặt</span>
+            <h2>Soạn bài và tạo chủ đề mới ngay trên trình duyệt</h2>
+            <p>Dành cho giáo viên soạn và cập nhật câu hỏi trực tiếp từ thư mục bài tập đã lưu trên máy tính.</p>
+          </div>
+
+          <div class="welcome-steps">
+            <div class="w-step">
+              <span class="w-step-num">1</span>
+              <div>
+                <strong>Lấy bản mới nhất về máy</strong>
+                <p>Mở ứng dụng quản lý thư mục học liệu và cập nhật bản mới nhất về máy.</p>
+              </div>
+            </div>
+            <div class="w-step">
+              <span class="w-step-num">2</span>
+              <div>
+                <strong>Mở thư mục bài tập</strong>
+                <p>Bấm nút bên dưới và chọn thư mục bài tập đang lưu trên máy tính của bạn.</p>
+              </div>
+            </div>
+            <div class="w-step">
+              <span class="w-step-num">3</span>
+              <div>
+                <strong>Soạn bài, Lưu &amp; Đồng bộ lên web</strong>
+                <p>Bấm <em>Lưu thay đổi</em> trong Studio rồi gửi bản cập nhật lên hệ thống.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-cta-row">
+            <button type="button" id="welcome-open-btn" class="st-btn st-btn-gold st-btn-lg" data-action="open-folder-smart">
+              <span data-icon="upload" data-icon-size="18"></span>
+              <span>Mở thư mục bài tập</span>
+            </button>
+            <button type="button" class="st-btn st-btn-outline st-btn-lg" data-action="open-preview-demo">
+              <span>Xem thử dữ liệu</span>
+            </button>
+          </div>
+          <p id="welcome-browser-note" class="welcome-note"></p>
+        </div>
+      </section>
+
+      <!-- Workspace -->
+      <div id="studio-workspace" class="workspace-grid hidden">
+        <div id="drawer-backdrop" class="drawer-backdrop" data-action="close-drawer"></div>
+        <aside id="studio-sidebar" class="studio-sidebar" aria-label="Danh sách chủ đề">
+          <div class="sidebar-drawer-head">
+            <strong>Danh sách chủ đề</strong>
+            <button type="button" class="st-close-btn" data-action="close-drawer" aria-label="Đóng danh sách chủ đề">
+              <span data-icon="x" data-icon-size="18"></span>
+            </button>
+          </div>
+          <div class="sidebar-top">
+            <button type="button" class="st-btn st-btn-gold st-btn-full" data-action="open-topic-modal" data-topic-mode="create">
+              <span data-icon="plus" data-icon-size="16"></span>
+              <span>Thêm chủ đề</span>
+            </button>
+            <div class="sidebar-search-wrap">
+              <label for="topic-search-input" class="sr-only">Tìm chủ đề</label>
+              <input type="search" id="topic-search-input" name="topic-search-input" class="st-input" placeholder="Tìm chủ đề...">
+            </div>
+            <div class="sidebar-filter-pills" role="group" aria-label="Lọc trạng thái chủ đề">
+              <button type="button" class="filter-pill is-active" data-action="filter-topic-status" data-status="all">Tất cả</button>
+              <button type="button" class="filter-pill" data-action="filter-topic-status" data-status="published" data-help-key="topic_status">Hiển thị</button>
+              <button type="button" class="filter-pill" data-action="filter-topic-status" data-status="draft" data-help-key="topic_status">Nháp</button>
+            </div>
+          </div>
+          <div id="sidebar-topic-list" class="sidebar-topic-list"></div>
+        </aside>
+
+        <section class="studio-editor-pane">
+          <div id="topic-header-card" class="topic-header-card"></div>
+
+          <div class="mode-tabs-bar" role="tablist" aria-label="4 dạng bài tập" id="mode-tabs-bar"></div>
+
+          <div class="workspace-panel">
+            <div class="panel-top-row">
+              <div class="subtab-bar" role="tablist" aria-label="Chế độ làm việc">
+                <button type="button" class="subtab-btn is-active" role="tab" aria-selected="true" data-action="switch-subview" data-subview="list">
+                  <span data-icon="layout-list" data-icon-size="16"></span>
+                  <span>Danh sách</span>
+                </button>
+                <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-action="switch-subview" data-subview="bulk" data-help-key="bulk_import">
+                  <span data-icon="upload" data-icon-size="16"></span>
+                  <span>Nhập Excel</span>
+                </button>
+                <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-action="switch-subview" data-subview="qa">
+                  <span data-icon="search-check" data-icon-size="16"></span>
+                  <span>Kiểm tra</span>
+                  <span id="qa-error-badge" class="qa-tab-badge hidden">0</span>
+                </button>
+              </div>
+              <button type="button" class="st-btn st-btn-gold" data-action="new-question">
+                <span data-icon="plus" data-icon-size="16"></span>
+                <span>Thêm câu</span>
+              </button>
+            </div>
+
+            <div id="subview-list" class="subview-panel"></div>
+            <div id="subview-bulk" class="subview-panel hidden"></div>
+            <div id="subview-qa" class="subview-panel hidden"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Question Editor Modal (with Live Preview) -->
+  <div id="question-modal" class="st-modal-backdrop" inert>
+    <div class="st-modal st-modal-xl" role="dialog" aria-modal="true" aria-labelledby="q-modal-title">
+      <div class="st-modal-header">
+        <div>
+          <h2 id="q-modal-title">Soạn câu hỏi</h2>
+          <p id="q-modal-subtitle" class="st-modal-sub"></p>
+        </div>
+        <button type="button" class="st-close-btn" data-action="close-question-modal" aria-label="Đóng cửa sổ">
+          <span data-icon="x" data-icon-size="18"></span>
+        </button>
+      </div>
+      <div class="modal-mobile-tabs" role="tablist" aria-label="Chuyển giữa biên soạn và xem trước">
+        <button type="button" class="mobile-tab-btn is-active" data-action="switch-editor-pane" data-pane="form">Biên soạn</button>
+        <button type="button" class="mobile-tab-btn" data-action="switch-editor-pane" data-pane="preview">Xem trước</button>
+      </div>
+      <div class="st-modal-body q-editor-split" id="q-editor-split" data-mobile-pane="form">
+        <form id="q-editor-form" class="q-editor-form"></form>
+        <div class="q-preview-col">
+          <div class="preview-box">
+            <div class="preview-box-head">
+              <span data-icon="play" data-icon-size="15"></span>
+              <strong>Xem trước</strong>
+            </div>
+            <div id="q-live-preview" class="q-live-preview"></div>
+          </div>
+          <div class="preview-box">
+            <div class="preview-box-head">
+              <span data-icon="search-check" data-icon-size="15"></span>
+              <strong>Kiểm tra tự động</strong>
+            </div>
+            <div id="q-live-lint" class="q-live-lint"></div>
+          </div>
+        </div>
+      </div>
+      <div class="st-modal-footer">
+        <button type="button" class="st-btn st-btn-ghost" data-action="close-question-modal">Hủy</button>
+        <button type="button" id="q-save-btn" class="st-btn st-btn-gold" data-action="save-question">
+          <span data-icon="check" data-icon-size="16"></span>
+          <span>Lưu câu hỏi</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Create / Edit Modal -->
+  <div id="topic-modal" class="st-modal-backdrop" inert>
+    <div class="st-modal st-modal-md" role="dialog" aria-modal="true" aria-labelledby="t-modal-title">
+      <div class="st-modal-header">
+        <div>
+          <h2 id="t-modal-title">Thêm chủ đề</h2>
+          <p class="st-modal-sub">Tạo sẵn 4 dạng bài trống — soạn trước dạng cần dùng, bổ sung sau.</p>
+        </div>
+        <button type="button" class="st-close-btn" data-action="close-topic-modal" aria-label="Đóng cửa sổ">
+          <span data-icon="x" data-icon-size="18"></span>
+        </button>
+      </div>
+      <div class="st-modal-body">
+        <form id="topic-form" class="st-form-grid"></form>
+      </div>
+      <div class="st-modal-footer">
+        <button type="button" class="st-btn st-btn-ghost" data-action="close-topic-modal">Hủy</button>
+        <button type="button" class="st-btn st-btn-gold" data-action="save-topic">
+          <span data-icon="check" data-icon-size="16"></span>
+          <span>Lưu chủ đề</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-delete-modal" class="st-modal-backdrop st-modal-backdrop-top" inert>
+    <div class="st-modal st-modal-sm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-del-title" aria-describedby="confirm-del-body">
+      <div class="st-modal-header">
+        <div>
+          <h2 id="confirm-del-title">Xác nhận xóa câu hỏi</h2>
+          <p class="st-modal-sub">Thao tác này sẽ gỡ câu hỏi khỏi danh sách hiện tại.</p>
+        </div>
+        <button type="button" class="st-close-btn" data-action="close-confirm-delete" aria-label="Đóng cửa sổ">
+          <span data-icon="x" data-icon-size="18"></span>
+        </button>
+      </div>
+      <div class="st-modal-body" id="confirm-del-body"></div>
+      <div class="st-modal-footer">
+        <button type="button" class="st-btn st-btn-ghost" data-action="close-confirm-delete">Hủy</button>
+        <button type="button" id="confirm-del-btn" class="st-btn st-btn-danger" data-action="confirm-delete">
+          <span data-icon="trash-2" data-icon-size="16"></span>
+          <span>Xác nhận xóa</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="studio-pophelper" class="studio-pophelper" role="tooltip" hidden></div>
+
+  <div id="studio-toast-region" class="studio-toast-region" aria-live="polite"></div>
+
+  <script type="module" src="./js/studio/studio-app.js"></script>
+</body>
+</html>

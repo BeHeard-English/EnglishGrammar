@@ -14,12 +14,11 @@ import {
   resetSeen,
   loadHistory,
   addHistory,
-  loadTheme,
-  saveTheme,
   clearAll,
   exportBackup,
   importBackup,
 } from './storage.js';
+import { createThemeController, prefersReducedMotion } from './theme.js';
 import { loadManifest, loadPools } from './db-loader.js';
 import { buildQuiz, computeModeQuotas, MODE_ORDER } from './quiz-engine.js';
 import { gradeItem, gradeQuiz } from './grader.js';
@@ -45,11 +44,6 @@ import {
   buildQuestionCardElement,
 } from './renderer.js';
 
-const THEME_META_COLOR = Object.freeze({
-  light: '#031383',
-  dark: '#070c1f',
-});
-
 const state = {
   manifest: null,
   topicMap: new Map(),
@@ -73,16 +67,6 @@ const state = {
   allowUnload: false,
   presetPulseTimer: null,
   presetPulseCleanups: [],
-  vtThemeTimer: null,
-  themeSaveTimer: null,
-  pendingThemeSave: null,
-  themeVeilEl: null,
-  themeVeilAnim: null,
-  themeVeilTimer: null,
-  themeVeilRaf: null,
-  pendingTheme: null,
-  themeTransitionAnim: null,
-  themeTransitionSeq: 0,
   lastWrongCount: -1,
   lastStreak: 0,
 
@@ -225,16 +209,6 @@ const pillHideTimers = new WeakMap();
 const pillHideHandlers = new WeakMap();
 const pillEnterRafs = new WeakMap();
 
-function prefersReducedMotion() {
-  try {
-    return Boolean(
-      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    );
-  } catch {
-    return false;
-  }
-}
-
 function triggerPopAnimation(el, cls = 'is-pop', durationMs = 260) {
   if (!el || prefersReducedMotion()) return;
   const prevTimer = popTimers.get(el);
@@ -347,453 +321,17 @@ function setPillVisible(el, show) {
   pillHideTimers.set(el, tid);
 }
 
-function getSystemTheme() {
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-  } catch {
-    // Ignore matchMedia errors
-  }
-  return 'light';
-}
-
-function getCurrentTheme() {
-  const attr = document.documentElement.getAttribute('data-theme');
-  if (attr === 'dark' || attr === 'light') return attr;
-  return loadTheme() || getSystemTheme();
-}
-
-function syncThemeColorMeta(theme) {
-  const resolved = theme === 'dark' ? 'dark' : 'light';
-  if (dom.themeColorMeta) {
-    const target = THEME_META_COLOR[resolved];
-    if (dom.themeColorMeta.getAttribute('content') !== target) {
-      dom.themeColorMeta.setAttribute('content', target);
-    }
-  }
-}
-
-function applyTheme(theme, options = {}) {
-  const resolved = theme === 'dark' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', resolved);
-  if (!(options && options.deferMeta === true)) {
-    syncThemeColorMeta(resolved);
-  }
-  if (dom.themeToggleBtn) {
-    const isDark = resolved === 'dark';
-    dom.themeToggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    dom.themeToggleBtn.setAttribute(
-      'aria-label',
-      isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'
-    );
-    dom.themeToggleBtn.setAttribute(
-      'title',
-      isDark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'
-    );
-  }
-}
+const themeController = createThemeController({
+  getToggleBtn: () => dom.themeToggleBtn,
+  getThemeMeta: () => dom.themeColorMeta,
+});
 
 function initTheme() {
-  const saved = loadTheme();
-  applyTheme(saved || getSystemTheme());
-  window.addEventListener('pagehide', flushPendingThemeSave);
-
-  try {
-    if (window.matchMedia) {
-      const mq = window.matchMedia('(prefers-color-scheme: dark)');
-      const onSystemChange = (e) => {
-        if (!loadTheme() && state.pendingThemeSave === null) {
-          applyTheme(e.matches ? 'dark' : 'light');
-        }
-      };
-      if (typeof mq.addEventListener === 'function') {
-        mq.addEventListener('change', onSystemChange);
-      } else if (typeof mq.addListener === 'function') {
-        mq.addListener(onSystemChange);
-      }
-    }
-  } catch {
-    // Ignore unsupported listener APIs
-  }
-}
-
-function shouldUseLowPowerThemeFade() {
-  try {
-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    if (conn && conn.saveData === true) return true;
-    if (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2) return true;
-    if (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2) {
-      return true;
-    }
-  } catch {
-    // Ignore restricted navigator properties
-  }
-  return false;
-}
-
-function computeThemeWipeDuration(maxR) {
-  return Math.max(320, Math.min(440, Math.round(220 + maxR * 0.13)));
-}
-
-function flushPendingThemeSave() {
-  if (state.themeSaveTimer !== null) {
-    window.clearTimeout(state.themeSaveTimer);
-    state.themeSaveTimer = null;
-  }
-  if (state.pendingThemeSave !== null) {
-    const themeToSave = state.pendingThemeSave;
-    state.pendingThemeSave = null;
-    saveTheme(themeToSave);
-  }
-}
-
-function scheduleThemeSave(theme, seq) {
-  state.pendingThemeSave = theme;
-  if (state.themeSaveTimer !== null) {
-    window.clearTimeout(state.themeSaveTimer);
-  }
-  state.themeSaveTimer = window.setTimeout(() => {
-    state.themeSaveTimer = null;
-    if (state.themeTransitionSeq !== seq) return;
-    flushPendingThemeSave();
-  }, 0);
-}
-
-function beginVtThemeFreeze(seq, safetyMs = 620) {
-  if (state.vtThemeTimer !== null) {
-    window.clearTimeout(state.vtThemeTimer);
-    state.vtThemeTimer = null;
-  }
-  const rootClass = document.documentElement.classList;
-  if (!rootClass.contains('is-vt-theme')) {
-    rootClass.add('is-vt-theme');
-  }
-  state.vtThemeTimer = window.setTimeout(() => {
-    if (state.themeTransitionSeq === seq) {
-      cancelThemeTransitionAnim();
-      document.documentElement.classList.remove('is-vt-theme');
-      state.vtThemeTimer = null;
-      syncThemeColorMeta(getCurrentTheme());
-      flushPendingThemeSave();
-    }
-  }, safetyMs);
-}
-
-function endVtThemeFreeze(seq) {
-  if (seq !== undefined && state.themeTransitionSeq !== seq) return;
-  if (state.vtThemeTimer !== null) {
-    window.clearTimeout(state.vtThemeTimer);
-    state.vtThemeTimer = null;
-  }
-  document.documentElement.classList.remove('is-vt-theme');
-}
-
-function cancelThemeFadeVeil() {
-  if (state.themeVeilRaf !== null) {
-    window.cancelAnimationFrame(state.themeVeilRaf);
-    state.themeVeilRaf = null;
-  }
-  if (state.themeVeilTimer !== null) {
-    window.clearTimeout(state.themeVeilTimer);
-    state.themeVeilTimer = null;
-  }
-  if (state.themeVeilAnim) {
-    try {
-      state.themeVeilAnim.cancel();
-    } catch {
-      // Ignore errors when cancelling finished or detached animations
-    }
-    state.themeVeilAnim = null;
-  }
-  if (state.themeVeilEl) {
-    state.themeVeilEl.remove();
-    state.themeVeilEl = null;
-  }
-}
-
-function cancelThemeTransitionAnim() {
-  if (state.themeTransitionAnim) {
-    try {
-      state.themeTransitionAnim.cancel();
-    } catch {
-      // Ignore errors when cancelling finished or detached animations
-    }
-    state.themeTransitionAnim = null;
-  }
-  try {
-    const rootEl = document.documentElement;
-    const anims =
-      typeof document.getAnimations === 'function'
-        ? document.getAnimations()
-        : rootEl && typeof rootEl.getAnimations === 'function'
-          ? rootEl.getAnimations({ subtree: true })
-          : [];
-    for (const anim of anims) {
-      if (anim && anim.effect && anim.effect.pseudoElement === '::view-transition-new(root)') {
-        try {
-          anim.cancel();
-        } catch {
-          // Ignore errors when cancelling finished or detached animations
-        }
-      }
-    }
-  } catch {
-    // Ignore unsupported or restricted getAnimations APIs
-  }
-}
-
-function applyThemeWithGpuFade(prevTheme, next, transitionSeq) {
-  cancelThemeTransitionAnim();
-  cancelThemeFadeVeil();
-  state.pendingTheme = null;
-
-  const fallbackBg = prevTheme === 'dark' ? '#070c1f' : '#f0f7ff';
-  let prevBg = fallbackBg;
-  try {
-    const bodyBg = document.body ? window.getComputedStyle(document.body).backgroundColor : '';
-    if (bodyBg && bodyBg !== 'rgba(0, 0, 0, 0)' && bodyBg !== 'transparent') {
-      prevBg = bodyBg;
-    }
-  } catch {
-    prevBg = fallbackBg;
-  }
-
-  if (!document.body) {
-    endVtThemeFreeze(transitionSeq);
-    applyTheme(next);
-    scheduleThemeSave(next, transitionSeq);
-    return;
-  }
-
-  const veil = document.createElement('div');
-  veil.className = 'theme-fade-veil';
-  veil.setAttribute('aria-hidden', 'true');
-  veil.style.backgroundColor = prevBg;
-  document.body.appendChild(veil);
-  state.themeVeilEl = veil;
-
-  // Freeze CSS transitions while flipping theme so zero heavy box-shadow repaints occur
-  beginVtThemeFreeze(transitionSeq, 360);
-  applyTheme(next);
-  scheduleThemeSave(next, transitionSeq);
-
-  const cleanup = () => {
-    if (state.themeVeilEl === veil) {
-      cancelThemeFadeVeil();
-    } else {
-      veil.remove();
-    }
-    endVtThemeFreeze(transitionSeq);
-  };
-
-  state.themeVeilTimer = window.setTimeout(cleanup, 360);
-
-  const startFade = () => {
-    state.themeVeilRaf = null;
-    if (state.themeTransitionSeq !== transitionSeq || state.themeVeilEl !== veil) return;
-    endVtThemeFreeze(transitionSeq);
-    if (state.themeVeilTimer !== null) {
-      window.clearTimeout(state.themeVeilTimer);
-    }
-    state.themeVeilTimer = window.setTimeout(cleanup, 280);
-    if (typeof veil.animate === 'function') {
-      try {
-        const anim = veil.animate(
-          { opacity: [0.72, 0] },
-          {
-            duration: 200,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            fill: 'forwards',
-          }
-        );
-        state.themeVeilAnim = anim;
-        if (anim && anim.finished && typeof anim.finished.then === 'function') {
-          anim.finished.then(cleanup, cleanup);
-        }
-        return;
-      } catch {
-        // Fall back to explicit opacity CSS transition if WAAPI throws
-      }
-    }
-    veil.style.transition = 'opacity 200ms cubic-bezier(0.22, 1, 0.36, 1)';
-    veil.style.opacity = '0';
-  };
-
-  if (typeof window.requestAnimationFrame === 'function') {
-    // Allow 1 painted frame with html.is-vt-theme active before releasing transitions & fading veil
-    state.themeVeilRaf = window.requestAnimationFrame(() => {
-      if (state.themeTransitionSeq !== transitionSeq || state.themeVeilEl !== veil) return;
-      state.themeVeilRaf = window.requestAnimationFrame(startFade);
-    });
-  } else {
-    startFade();
-  }
+  themeController.initTheme();
 }
 
 function toggleTheme() {
-  const current = state.pendingTheme || getCurrentTheme();
-  const next = current === 'dark' ? 'light' : 'dark';
-  const transitionSeq = ++state.themeTransitionSeq;
-
-  if (prefersReducedMotion()) {
-    cancelThemeTransitionAnim();
-    cancelThemeFadeVeil();
-    endVtThemeFreeze();
-    state.pendingTheme = null;
-    if (state.themeSaveTimer !== null) {
-      window.clearTimeout(state.themeSaveTimer);
-      state.themeSaveTimer = null;
-    }
-    state.pendingThemeSave = null;
-    applyTheme(next);
-    saveTheme(next);
-    return;
-  }
-
-  if (typeof document.startViewTransition === 'function' && !shouldUseLowPowerThemeFade()) {
-    const rect = dom.themeToggleBtn?.getBoundingClientRect();
-    const x =
-      rect && (rect.width > 0 || rect.height > 0)
-        ? rect.left + rect.width / 2
-        : window.innerWidth - 40;
-    const y =
-      rect && (rect.width > 0 || rect.height > 0)
-        ? rect.top + rect.height / 2
-        : 40;
-
-    cancelThemeFadeVeil();
-    if (state.themeSaveTimer !== null) {
-      window.clearTimeout(state.themeSaveTimer);
-      state.themeSaveTimer = null;
-    }
-    state.pendingTheme = next;
-    state.pendingThemeSave = next;
-    beginVtThemeFreeze(transitionSeq, 620);
-
-    let applied = false;
-    try {
-      const vt = document.startViewTransition(() => {
-        applied = true;
-        if (state.themeTransitionSeq === transitionSeq) {
-          state.pendingTheme = null;
-          applyTheme(next, { deferMeta: true });
-        }
-      });
-      if (vt && vt.ready && typeof vt.ready.then === 'function') {
-        vt.ready
-          .then(() => {
-            if (state.themeTransitionSeq !== transitionSeq) return;
-            cancelThemeTransitionAnim();
-            try {
-              const rootEl = document.documentElement;
-              const vv = window.visualViewport;
-              const readPseudoSize = (pseudo) => {
-                try {
-                  const cs = window.getComputedStyle(rootEl, pseudo);
-                  return [parseFloat(cs.width) || 0, parseFloat(cs.height) || 0];
-                } catch {
-                  return [0, 0];
-                }
-              };
-              let [snapPseudoW, snapPseudoH] = readPseudoSize('::view-transition-new(root)');
-              if (snapPseudoW <= 0 || snapPseudoH <= 0) {
-                const [vtW, vtH] = readPseudoSize('::view-transition');
-                if (snapPseudoW <= 0) snapPseudoW = vtW;
-                if (snapPseudoH <= 0) snapPseudoH = vtH;
-              }
-              const snapX = x + (vv ? vv.offsetLeft : 0);
-              const snapY = y + (vv ? vv.offsetTop : 0);
-              const snapW = Math.max(
-                window.innerWidth || 0,
-                rootEl.clientWidth || 0,
-                vv ? vv.width + vv.offsetLeft : 0,
-                snapPseudoW
-              );
-              const snapH = Math.max(
-                window.innerHeight || 0,
-                rootEl.clientHeight || 0,
-                vv ? vv.height + vv.offsetTop : 0,
-                snapPseudoH
-              );
-              const cornerR = Math.hypot(
-                Math.max(snapX, snapW - snapX),
-                Math.max(snapY, snapH - snapY)
-              );
-              // Slight overshoot past the farthest corner so the arc glides off-screen smoothly
-              // without crawling inside the bottom-left wedge or stopping short of mobile safe-areas.
-              const maxR = Math.ceil(cornerR * 1.06) + 28;
-              const duration = computeThemeWipeDuration(maxR);
-              beginVtThemeFreeze(transitionSeq, duration + 180);
-
-              const anim = rootEl.animate(
-                {
-                  clipPath: [
-                    `circle(0px at ${snapX}px ${snapY}px)`,
-                    `circle(${maxR}px at ${snapX}px ${snapY}px)`,
-                  ],
-                },
-                {
-                  duration,
-                  easing: 'cubic-bezier(0.37, 0, 0.63, 1)',
-                  fill: 'backwards',
-                  pseudoElement: '::view-transition-new(root)',
-                }
-              );
-              state.themeTransitionAnim = anim;
-            } catch {
-              // Ignore animation errors on rapid toggles or partial pseudo-element support
-            }
-          })
-          .catch(() => {});
-      }
-      if (vt && vt.updateCallbackDone && typeof vt.updateCallbackDone.then === 'function') {
-        vt.updateCallbackDone.then(
-          () => {},
-          () => {
-            if (state.themeTransitionSeq === transitionSeq) {
-              state.pendingTheme = null;
-              if (!applied) applyTheme(next);
-              cancelThemeTransitionAnim();
-              endVtThemeFreeze(transitionSeq);
-              syncThemeColorMeta(getCurrentTheme());
-              flushPendingThemeSave();
-            }
-          }
-        );
-      }
-      if (vt && vt.finished && typeof vt.finished.then === 'function') {
-        const onFinished = () => {
-          if (state.themeTransitionSeq === transitionSeq) {
-            state.pendingTheme = null;
-            cancelThemeTransitionAnim();
-            endVtThemeFreeze(transitionSeq);
-            syncThemeColorMeta(getCurrentTheme());
-            flushPendingThemeSave();
-          }
-        };
-        vt.finished.then(onFinished, onFinished);
-      } else {
-        syncThemeColorMeta(getCurrentTheme());
-        scheduleThemeSave(next, transitionSeq);
-      }
-      return;
-    } catch {
-      if (state.themeTransitionSeq === transitionSeq) {
-        state.pendingTheme = null;
-      }
-      cancelThemeTransitionAnim();
-      endVtThemeFreeze(transitionSeq);
-      if (applied) {
-        syncThemeColorMeta(getCurrentTheme());
-        scheduleThemeSave(next, transitionSeq);
-        return;
-      }
-      // Fall through to pure-GPU opacity veil fallback if startViewTransition throws
-    }
-  }
-
-  applyThemeWithGpuFade(current, next, transitionSeq);
+  themeController.toggleTheme();
 }
 
 /* ==================== TOAST & MODALS ==================== */
@@ -4817,7 +4355,16 @@ async function init() {
   initServiceWorker();
 
   try {
-    const manifest = await loadManifest();
+    const rawManifest = await loadManifest();
+    const previewDraft =
+      new URLSearchParams(window.location.search).get('preview') === 'draft';
+    const visibleTopics = previewDraft
+      ? rawManifest.topics || []
+      : (rawManifest.topics || []).filter((t) => t.status !== 'draft');
+    const manifest = {
+      ...rawManifest,
+      topics: visibleTopics,
+    };
     state.manifest = manifest;
     state.topicMap = new Map((manifest.topics || []).map((t) => [t.id, t]));
     state.contextMap = new Map((manifest.contexts || []).map((c) => [c.id, c]));
@@ -4852,6 +4399,9 @@ async function init() {
     renderSetup();
     syncViewClasses();
     initStickyBarObserver();
+    if (previewDraft) {
+      showToast('Đang xem trước các chủ đề bản nháp.', 'info');
+    }
   } catch (err) {
     console.error(err);
     if (dom.appError) {

@@ -4,7 +4,7 @@
  * opened topic files are cached opportunistically up to MAX_CACHED_TOPICS.
  */
 
-const SHELL_CACHE = 'beheard-grammar-shell-v3.6.1';
+const SHELL_CACHE = 'beheard-grammar-shell-v3.6.4';
 const TOPIC_CACHE = 'beheard-grammar-topics-v1';
 const MAX_CACHED_TOPICS = 40;
 
@@ -12,7 +12,9 @@ const SHELL_ASSETS = [
   './',
   './index.html',
   './site.webmanifest',
+  './css/theme.css?v=3.6.4',
   './css/style.css?v=3.6.1',
+  './js/theme.js',
   './js/app.js?v=3.6.1',
   './js/storage.js',
   './js/db-loader.js',
@@ -178,14 +180,22 @@ self.addEventListener('fetch', (event) => {
 
   if (!url.href.startsWith(scopeUrl.href) && !isBareScopeNav) return;
 
+  const relPath = url.pathname.startsWith(scopePath)
+    ? url.pathname.slice(scopePath.length)
+    : '';
+
+  if (
+    relPath === 'studio.html' ||
+    relPath.startsWith('js/studio/') ||
+    relPath === 'css/studio.css'
+  ) {
+    return;
+  }
+
   if (request.mode === 'navigate') {
     event.respondWith(handleNavigation(request));
     return;
   }
-
-  const relPath = url.pathname.startsWith(scopePath)
-    ? url.pathname.slice(scopePath.length)
-    : '';
 
   if (relPath.startsWith('data/topics/') && relPath.endsWith('.json')) {
     event.respondWith(handleTopicPool(request, event));
