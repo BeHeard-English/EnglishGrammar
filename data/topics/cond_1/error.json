@@ -1,3509 +1,1066 @@
 {
+  "topic": "cond_1",
+  "mode": "error",
   "schemaVersion": 2,
-  "version": "3.4.0",
-  "updatedAt": "2026-12-15",
-  "totalQuestions": 49,
-  "coreQuestions": 49,
-  "modes": [
+  "items": [
     {
-      "id": "mc",
-      "name": "Multiple Choice",
-      "nameVi": "Trắc nghiệm",
-      "description": "Choose the single best American English option for the blank."
-    },
-    {
-      "id": "order",
-      "name": "Sentence Order",
-      "nameVi": "Sắp xếp câu",
-      "description": "Arrange single-word tokens into a natural American English sentence."
-    },
-    {
-      "id": "fill",
-      "name": "Fill in the Blank",
-      "nameVi": "Điền vào chỗ trống",
-      "description": "Type the correct form using the provided cue."
-    },
-    {
-      "id": "error",
-      "name": "Error Identification",
-      "nameVi": "Tìm và sửa lỗi sai",
-      "description": "Spot the single erroneous slot [A]–[D] and learn the fix."
-    }
-  ],
-  "categories": [
-    {
-      "id": "tenses",
-      "name": "Verb Tenses",
-      "nameVi": "Các thì động từ"
-    },
-    {
-      "id": "clauses",
-      "name": "Conditionals & Wishes",
-      "nameVi": "Câu điều kiện & Câu ước"
-    },
-    {
-      "id": "structures",
-      "name": "Core Structures",
-      "nameVi": "Cấu trúc trọng tâm"
-    },
-    {
-      "id": "modifiers",
-      "name": "Comparisons & Possessives",
-      "nameVi": "So sánh & Sở hữu"
-    },
-    {
-      "id": "vocabulary",
-      "name": "Word Forms",
-      "nameVi": "Từ loại"
-    }
-  ],
-  "contexts": [
-    {
-      "id": "daily_life",
-      "name": "Daily Life & Routines",
-      "nameVi": "Đời sống hằng ngày"
-    },
-    {
-      "id": "family_friends",
-      "name": "Family & Friends",
-      "nameVi": "Gia đình & Bạn bè"
-    },
-    {
-      "id": "food_cafe",
-      "name": "Food & Coffee Shops",
-      "nameVi": "Ẩm thực & Quán cà phê"
-    },
-    {
-      "id": "work_online",
-      "name": "Work & Online Meetings",
-      "nameVi": "Công việc & Họp online"
-    },
-    {
-      "id": "study_campus",
-      "name": "Study & Campus",
-      "nameVi": "Học tập & Giảng đường"
-    },
-    {
-      "id": "travel_airport",
-      "name": "Travel & Airports",
-      "nameVi": "Du lịch & Sân bay"
-    },
-    {
-      "id": "shopping",
-      "name": "Shopping & Errands",
-      "nameVi": "Mua sắm & Giao dịch"
-    },
-    {
-      "id": "health_sports",
-      "name": "Health & Sports",
-      "nameVi": "Sức khỏe & Thể thao"
-    },
-    {
-      "id": "weather_weekend",
-      "name": "Weather & Weekends",
-      "nameVi": "Thời tiết & Cuối tuần"
-    },
-    {
-      "id": "entertainment",
-      "name": "Entertainment & Media",
-      "nameVi": "Giải trí & Truyền thông"
-    }
-  ],
-  "topics": [
-    {
-      "id": "present_simple",
-      "name": "Present Simple",
-      "nameVi": "Hiện tại đơn",
-      "category": "tenses",
-      "level": "A1",
-      "prefix": "ps",
-      "icon": "repeat",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/present_simple/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/present_simple/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/present_simple/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/present_simple/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "past_simple",
-      "name": "Past Simple",
-      "nameVi": "Quá khứ đơn",
-      "category": "tenses",
-      "level": "A1",
-      "prefix": "pas",
-      "icon": "history",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/past_simple/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/past_simple/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/past_simple/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/past_simple/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "future_simple",
-      "name": "Future Simple",
-      "nameVi": "Tương lai đơn",
-      "category": "tenses",
-      "level": "A1-A2",
-      "prefix": "fs",
-      "icon": "calendar-plus",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/future_simple/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/future_simple/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/future_simple/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/future_simple/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "present_cont",
-      "name": "Present Continuous",
-      "nameVi": "Hiện tại tiếp diễn",
-      "category": "tenses",
-      "level": "A1",
-      "prefix": "pc",
-      "icon": "activity",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/present_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/present_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/present_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/present_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "past_cont",
-      "name": "Past Continuous",
-      "nameVi": "Quá khứ tiếp diễn",
-      "category": "tenses",
-      "level": "A2",
-      "prefix": "pac",
-      "icon": "rewind",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/past_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/past_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/past_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/past_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "future_cont",
-      "name": "Future Continuous",
-      "nameVi": "Tương lai tiếp diễn",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "fc",
-      "icon": "fast-forward",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/future_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/future_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/future_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/future_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "present_perf",
-      "name": "Present Perfect",
-      "nameVi": "Hiện tại hoàn thành",
-      "category": "tenses",
-      "level": "A2",
-      "prefix": "pp",
-      "icon": "check-check",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/present_perf/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/present_perf/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/present_perf/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/present_perf/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "past_perf",
-      "name": "Past Perfect",
-      "nameVi": "Quá khứ hoàn thành",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "pap",
-      "icon": "skip-back",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/past_perf/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/past_perf/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/past_perf/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/past_perf/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "future_perf",
-      "name": "Future Perfect",
-      "nameVi": "Tương lai hoàn thành",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "fp",
-      "icon": "flag",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/future_perf/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/future_perf/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/future_perf/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/future_perf/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "present_perf_cont",
-      "name": "Present Perfect Continuous",
-      "nameVi": "Hiện tại hoàn thành tiếp diễn",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "ppc",
-      "icon": "hourglass",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/present_perf_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/present_perf_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/present_perf_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/present_perf_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "past_perf_cont",
-      "name": "Past Perfect Continuous",
-      "nameVi": "Quá khứ hoàn thành tiếp diễn",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "papc",
-      "icon": "timer-reset",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/past_perf_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/past_perf_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/past_perf_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/past_perf_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "future_perf_cont",
-      "name": "Future Perfect Continuous",
-      "nameVi": "Tương lai hoàn thành tiếp diễn",
-      "category": "tenses",
-      "level": "B1",
-      "prefix": "fpc",
-      "icon": "calendar-clock",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/future_perf_cont/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/future_perf_cont/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/future_perf_cont/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/future_perf_cont/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
-    },
-    {
-      "id": "cond_1",
-      "name": "Conditional Type 1",
-      "nameVi": "Câu điều kiện loại 1",
-      "category": "clauses",
-      "level": "A2",
-      "prefix": "c1",
-      "icon": "git-branch",
-      "status": "published",
-      "count": 49,
-      "coreCount": 49,
-      "difficulties": {
-        "easy": 15,
-        "medium": 20,
-        "hard": 14
-      },
-      "contexts": {
-        "daily_life": 4,
-        "family_friends": 3,
-        "food_cafe": 4,
-        "work_online": 7,
-        "study_campus": 6,
-        "travel_airport": 5,
-        "shopping": 6,
-        "health_sports": 4,
-        "weather_weekend": 5,
-        "entertainment": 5
-      },
-      "subskills": [
-        "as_long_as",
-        "as_soon_as",
-        "even_if",
-        "future_continuous_main",
-        "future_perfect_main",
-        "if_happen_to",
-        "if_negative",
-        "if_only_for",
-        "if_present_continuous",
-        "if_present_perfect",
-        "if_present_simple",
-        "in_case",
-        "inversion_should",
-        "inversion_should_neg",
-        "main_going_to",
-        "main_imperative",
-        "main_modal",
-        "main_negative",
-        "main_will",
-        "or_else_equivalent",
-        "passive_type1",
-        "provided_that",
-        "supposing",
-        "unless_clause"
+      "id": "c1_error_0001",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "daily_life",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If I [A:will finish] my report [B:before five], I will meet [C:you] at [D:the coffee shop].",
+      "opts": [
+        "will finish",
+        "before five",
+        "you",
+        "the coffee shop"
       ],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 49
-      },
-      "miniDialogues": 0,
-      "tips": 49,
-      "modes": {
-        "mc": {
-          "file": "data/topics/cond_1/mc.json",
-          "available": true,
-          "count": 49,
-          "difficulties": {
-            "easy": 15,
-            "medium": 20,
-            "hard": 14
-          },
-          "contexts": {
-            "daily_life": 4,
-            "family_friends": 3,
-            "food_cafe": 4,
-            "work_online": 7,
-            "study_campus": 6,
-            "travel_airport": 5,
-            "shopping": 6,
-            "health_sports": 4,
-            "weather_weekend": 5,
-            "entertainment": 5
-          },
-          "subskills": [
-            "as_long_as",
-            "as_soon_as",
-            "even_if",
-            "future_continuous_main",
-            "future_perfect_main",
-            "if_happen_to",
-            "if_negative",
-            "if_only_for",
-            "if_present_continuous",
-            "if_present_perfect",
-            "if_present_simple",
-            "in_case",
-            "inversion_should",
-            "inversion_should_neg",
-            "main_going_to",
-            "main_imperative",
-            "main_modal",
-            "main_negative",
-            "main_will",
-            "or_else_equivalent",
-            "passive_type1",
-            "provided_that",
-            "supposing",
-            "unless_clause"
-          ],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 49
-          },
-          "miniDialogues": 0,
-          "tips": 49,
-          "core": {
-            "count": 49,
-            "difficulties": {
-              "easy": 15,
-              "medium": 20,
-              "hard": 14
-            },
-            "contexts": {
-              "daily_life": 4,
-              "family_friends": 3,
-              "food_cafe": 4,
-              "work_online": 7,
-              "study_campus": 6,
-              "travel_airport": 5,
-              "shopping": 6,
-              "health_sports": 4,
-              "weather_weekend": 5,
-              "entertainment": 5
-            },
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/cond_1/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/cond_1/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/cond_1/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "a": "A",
+      "correction": "finish",
+      "correctedSentence": "If I finish my report before five, I will meet you at the coffee shop.",
+      "exp": "Không dùng 'will' trong mệnh đề 'If' của câu điều kiện loại 1. Mệnh đề 'If' phải chia thì Hiện tại đơn ('finish') để diễn tả điều kiện có thật ở tương lai.",
+      "trans": "Nếu tôi làm xong báo cáo trước năm giờ, tôi sẽ gặp bạn ở quán cà phê.",
+      "tip": "Học viên Việt hay dịch từng chữ 'Nếu tôi sẽ...' nên viết nhầm 'If I will...'. Hãy nhớ mẹo: 'If' và 'will' không bao giờ đứng chung một vế!"
     },
     {
-      "id": "cond_2",
-      "name": "Conditional Type 2",
-      "nameVi": "Câu điều kiện loại 2",
-      "category": "clauses",
-      "level": "A2-B1",
-      "prefix": "c2",
-      "icon": "sparkles",
-      "status": "draft",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/cond_2/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/cond_2/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/cond_2/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/cond_2/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0002",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "work_online",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:the client] [B:approve] our design proposal [C:tomorrow morning], we will start building [D:the homepage] right away.",
+      "opts": [
+        "the client",
+        "approve",
+        "tomorrow morning",
+        "the homepage"
+      ],
+      "a": "B",
+      "correction": "approves",
+      "correctedSentence": "If the client approves our design proposal tomorrow morning, we will start building the homepage right away.",
+      "exp": "Chủ ngữ 'the client' là danh từ số ít ngôi thứ ba, nên động từ ở thì Hiện tại đơn trong mệnh đề 'If' phải thêm '-s' → 'approves'.",
+      "trans": "Nếu khách hàng duyệt đề xuất thiết kế của tụi mình vào sáng mai, tụi mình sẽ bắt đầu dựng trang chủ ngay.",
+      "tip": "Khi nói nhanh, đuôi '-s' trong 'approves' đọc là âm hữu thanh /z/ (/əˈpruːvz/), đừng bỏ quên âm cuối này!"
     },
     {
-      "id": "cond_3",
-      "name": "Conditional Type 3",
-      "nameVi": "Câu điều kiện loại 3",
-      "category": "clauses",
-      "level": "B1",
-      "prefix": "c3",
-      "icon": "git-branch",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/cond_3/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/cond_3/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/cond_3/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/cond_3/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0003",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "travel_airport",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:our flight] [B:land] on time [C:in Da Nang], we will catch [D:the sunset] by the beach.",
+      "opts": [
+        "our flight",
+        "land",
+        "in Da Nang",
+        "the sunset"
+      ],
+      "a": "B",
+      "correction": "lands",
+      "correctedSentence": "If our flight lands on time in Da Nang, we will catch the sunset by the beach.",
+      "exp": "Trong câu điều kiện loại 1, mệnh đề 'If' chia Hiện tại đơn. Với chủ ngữ số ít 'our flight', động từ 'land' cần thêm '-s' → 'lands'.",
+      "trans": "Nếu chuyến bay của tụi mình hạ cánh đúng giờ ở Đà Nẵng, tụi mình sẽ kịp ngắm hoàng hôn bên bãi biển."
     },
     {
-      "id": "cond_mixed",
-      "name": "Mixed Conditionals",
-      "nameVi": "Câu điều kiện hỗn hợp",
-      "category": "clauses",
-      "level": "B1",
-      "prefix": "cm",
-      "icon": "shuffle",
-      "status": "draft",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/cond_mixed/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/cond_mixed/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/cond_mixed/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/cond_mixed/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0004",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "study_campus",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:Minh] [B:study] the vocabulary list [C:tonight], he will pass [D:tomorrow's speaking quiz] easily.",
+      "opts": [
+        "Minh",
+        "study",
+        "tonight",
+        "tomorrow's speaking quiz"
+      ],
+      "a": "B",
+      "correction": "studies",
+      "correctedSentence": "If Minh studies the vocabulary list tonight, he will pass tomorrow's speaking quiz easily.",
+      "exp": "Chủ ngữ 'Minh' là ngôi thứ ba số ít; động từ 'study' kết thúc bằng phụ âm + 'y' nên khi chia Hiện tại đơn phải đổi 'y' thành 'ies' → 'studies'.",
+      "trans": "Nếu tối nay Minh học danh sách từ vựng, cậu ấy sẽ dễ dàng vượt qua bài kiểm tra nói ngày mai."
     },
     {
-      "id": "wish",
-      "name": "Wish Sentences",
-      "nameVi": "Câu ước với Wish",
-      "category": "clauses",
-      "level": "A2-B1",
-      "prefix": "wsh",
-      "icon": "star",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/wish/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/wish/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/wish/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/wish/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0005",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "shopping",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:you] [B:will order] those running shoes [C:before noon], the store will ship them [D:the same day].",
+      "opts": [
+        "you",
+        "will order",
+        "before noon",
+        "the same day"
+      ],
+      "a": "B",
+      "correction": "order",
+      "correctedSentence": "If you order those running shoes before noon, the store will ship them the same day.",
+      "exp": "Dù nói về hành động đặt hàng trong tương lai ('before noon'), mệnh đề 'If' của điều kiện loại 1 luôn dùng Hiện tại đơn 'order', không dùng 'will order'.",
+      "trans": "Nếu bạn đặt đôi giày chạy bộ đó trước buổi trưa, cửa hàng sẽ giao hàng ngay trong ngày."
     },
     {
-      "id": "passive",
-      "name": "Passive Voice",
-      "nameVi": "Câu bị động",
-      "category": "structures",
-      "level": "A2-B1",
-      "prefix": "pasv",
-      "icon": "repeat-2",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/passive/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/passive/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/passive/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/passive/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0006",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_neg",
+      "context": "weather_weekend",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:it] [B:don't rain] [C:this afternoon], we will ride our bikes [D:along the river].",
+      "opts": [
+        "it",
+        "don't rain",
+        "this afternoon",
+        "along the river"
+      ],
+      "a": "B",
+      "correction": "doesn't rain",
+      "correctedSentence": "If it doesn't rain this afternoon, we will ride our bikes along the river.",
+      "exp": "Với chủ ngữ ngôi thứ ba số ít 'it', trợ động từ phủ định ở thì Hiện tại đơn phải là 'doesn't', không dùng 'don't' → 'doesn't rain'.",
+      "trans": "Nếu chiều nay trời không mưa, tụi mình sẽ đạp xe dọc bờ sông."
     },
     {
-      "id": "modal_verbs",
-      "name": "Modal Verbs",
-      "nameVi": "Động từ khuyết thiếu",
-      "category": "structures",
-      "level": "A1-A2",
-      "prefix": "mod",
-      "icon": "key-round",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/modal_verbs/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/modal_verbs/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/modal_verbs/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/modal_verbs/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0007",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_neg",
+      "context": "food_cafe",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:the bakery] [B:won't have] fresh croissants left, I will grab [C:two blueberry muffins] [D:for breakfast].",
+      "opts": [
+        "the bakery",
+        "won't have",
+        "two blueberry muffins",
+        "for breakfast"
+      ],
+      "a": "B",
+      "correction": "doesn't have",
+      "correctedSentence": "If the bakery doesn't have fresh croissants left, I will grab two blueberry muffins for breakfast.",
+      "exp": "Không dùng 'won't' trong mệnh đề 'If' của câu điều kiện loại 1. Chủ ngữ 'the bakery' số ít nên dùng phủ định Hiện tại đơn 'doesn't have'.",
+      "trans": "Nếu tiệm bánh không còn bánh sừng bò mới ra lò, mình sẽ mua hai chiếc bánh muffin việt quất cho bữa sáng.",
+      "tip": "Từ 'croissant' trong tiếng Anh Mỹ thường đọc là /krəˈsɑːnt/ (nhấn âm hai, âm 't' cuối thường được giữ nhẹ)."
     },
     {
-      "id": "comp_adj",
-      "name": "Comparative Adjectives",
-      "nameVi": "So sánh hơn",
-      "category": "modifiers",
-      "level": "A1-A2",
-      "prefix": "cmp",
-      "icon": "scale",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/comp_adj/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/comp_adj/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/comp_adj/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/comp_adj/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0008",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_neg",
+      "context": "daily_life",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:you] [B:doesn't leave] the house [C:within ten minutes], you will miss [D:the express bus].",
+      "opts": [
+        "you",
+        "doesn't leave",
+        "within ten minutes",
+        "the express bus"
+      ],
+      "a": "B",
+      "correction": "don't leave",
+      "correctedSentence": "If you don't leave the house within ten minutes, you will miss the express bus.",
+      "exp": "Chủ ngữ 'you' đi với trợ động từ phủ định 'don't' ở thì Hiện tại đơn, không dùng 'doesn't' → 'don't leave'.",
+      "trans": "Nếu bạn không rời khỏi nhà trong vòng mười phút nữa, bạn sẽ lỡ chuyến xe buýt nhanh đấy."
     },
     {
-      "id": "sup_adj",
-      "name": "Superlative Adjectives",
-      "nameVi": "So sánh nhất",
-      "category": "modifiers",
-      "level": "A1-A2",
-      "prefix": "sup",
-      "icon": "crown",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/sup_adj/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/sup_adj/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/sup_adj/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/sup_adj/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0009",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_neg",
+      "context": "work_online",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:David] doesn't [B:checks] his calendar [C:before scheduling], he will double-book [D:the conference room].",
+      "opts": [
+        "David",
+        "checks",
+        "before scheduling",
+        "the conference room"
+      ],
+      "a": "B",
+      "correction": "check",
+      "correctedSentence": "If David doesn't check his calendar before scheduling, he will double-book the conference room.",
+      "exp": "Sau trợ động từ phủ định 'doesn't', động từ chính luôn quay về dạng nguyên mẫu không '-s' → 'check', không chia 'checks'.",
+      "trans": "Nếu David không kiểm tra lịch trước khi xếp hẹn, anh ấy sẽ đặt trùng phòng họp mất.",
+      "tip": "Động từ 'double-book' (đặt trùng lịch/trùng chỗ) rất hữu ích trong môi trường công sở và khách sạn."
     },
     {
-      "id": "possessive",
-      "name": "Possessive Case",
-      "nameVi": "Sở hữu cách & Đại từ sở hữu",
-      "category": "modifiers",
-      "level": "A1",
-      "prefix": "pos",
-      "icon": "bookmark",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/possessive/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/possessive/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/possessive/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/possessive/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0010",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_neg",
+      "context": "family_friends",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:my sister] [B:not call] me [C:by eight tonight], I will text her [D:to check in].",
+      "opts": [
+        "my sister",
+        "not call",
+        "by eight tonight",
+        "to check in"
+      ],
+      "a": "B",
+      "correction": "doesn't call",
+      "correctedSentence": "If my sister doesn't call me by eight tonight, I will text her to check in.",
+      "exp": "Câu phủ định ở thì Hiện tại đơn bắt buộc phải có trợ động từ 'doesn't' (với chủ ngữ số ít 'my sister') trước động từ nguyên mẫu → 'doesn't call'.",
+      "trans": "Nếu tối nay trước tám giờ em gái tôi không gọi cho tôi, tôi sẽ nhắn tin hỏi thăm em ấy."
     },
     {
-      "id": "word_type",
-      "name": "Word Type",
-      "nameVi": "Từ loại",
-      "category": "vocabulary",
-      "level": "A2-B1",
-      "prefix": "wt",
-      "icon": "shapes",
-      "status": "published",
-      "count": 0,
-      "coreCount": 0,
-      "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
-      },
-      "contexts": {},
-      "subskills": [],
-      "sources": {
-        "curated": 0,
-        "authored": 0,
-        "manual": 0
-      },
-      "miniDialogues": 0,
-      "tips": 0,
-      "modes": {
-        "mc": {
-          "file": "data/topics/word_type/mc.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "order": {
-          "file": "data/topics/word_type/order.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "fill": {
-          "file": "data/topics/word_type/fill.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        },
-        "error": {
-          "file": "data/topics/word_type/error.json",
-          "available": false,
-          "count": 0,
-          "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
-          },
-          "contexts": {},
-          "subskills": [],
-          "sources": {
-            "curated": 0,
-            "authored": 0,
-            "manual": 0
-          },
-          "miniDialogues": 0,
-          "tips": 0,
-          "core": {
-            "count": 0,
-            "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
-            },
-            "contexts": {},
-            "miniDialogues": 0
-          }
-        }
-      }
+      "id": "c1_error_0011",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_pos",
+      "context": "health_sports",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:you] stretch for ten minutes [B:after jogging], your legs [C:felt] much less sore [D:tomorrow morning].",
+      "opts": [
+        "you",
+        "after jogging",
+        "felt",
+        "tomorrow morning"
+      ],
+      "a": "C",
+      "correction": "will feel",
+      "correctedSentence": "If you stretch for ten minutes after jogging, your legs will feel much less sore tomorrow morning.",
+      "exp": "Mệnh đề 'If' chia Hiện tại đơn ('stretch') kèm mốc tương lai 'tomorrow morning' cho thấy đây là câu điều kiện loại 1. Vế kết quả phải dùng 'will + V nguyên mẫu' → 'will feel', không dùng quá khứ 'felt'.",
+      "trans": "Nếu bạn giãn cơ mười phút sau khi chạy bộ, chân bạn sẽ đỡ đau nhức hơn nhiều vào sáng mai."
+    },
+    {
+      "id": "c1_error_0012",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_pos",
+      "context": "entertainment",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:we] book the concert tickets [B:tonight], we [C:will gets] seats [D:near the stage].",
+      "opts": [
+        "we",
+        "tonight",
+        "will gets",
+        "near the stage"
+      ],
+      "a": "C",
+      "correction": "will get",
+      "correctedSentence": "If we book the concert tickets tonight, we will get seats near the stage.",
+      "exp": "Sau động từ khuyết thiếu 'will' luôn là động từ nguyên mẫu không '-s' → 'will get', không chia 'gets'.",
+      "trans": "Nếu tối nay tụi mình đặt vé hòa nhạc, tụi mình sẽ có chỗ ngồi gần sân khấu."
+    },
+    {
+      "id": "c1_error_0013",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_pos",
+      "context": "travel_airport",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:Trang] packs only [B:a carry-on bag], she [C:would save] thirty minutes [D:at baggage claim].",
+      "opts": [
+        "Trang",
+        "a carry-on bag",
+        "would save",
+        "at baggage claim"
+      ],
+      "a": "C",
+      "correction": "will save",
+      "correctedSentence": "If Trang packs only a carry-on bag, she will save thirty minutes at baggage claim.",
+      "exp": "Mệnh đề 'If' đang ở Hiện tại đơn ('packs' — tình huống có thật sắp diễn ra), nên vế kết quả dùng 'will save' (loại 1) thay vì 'would save' (loại 2).",
+      "trans": "Nếu Trang chỉ mang hành lý xách tay, cô ấy sẽ tiết kiệm được ba mươi phút ở khu nhận hành lý.",
+      "tip": "Khu vực băng chuyền nhận hành lý ký gửi ở sân bay trong tiếng Anh Mỹ gọi là 'baggage claim'."
+    },
+    {
+      "id": "c1_error_0014",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_pos",
+      "context": "shopping",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:you] show your student card [B:at the counter], the cashier [C:will giving] you [D:a ten-percent discount].",
+      "opts": [
+        "you",
+        "at the counter",
+        "will giving",
+        "a ten-percent discount"
+      ],
+      "a": "C",
+      "correction": "will give",
+      "correctedSentence": "If you show your student card at the counter, the cashier will give you a ten-percent discount.",
+      "exp": "Sau 'will' trong vế kết quả điều kiện loại 1 phải là động từ nguyên mẫu 'give', không dùng V-ing 'giving'.",
+      "trans": "Nếu bạn xuất trình thẻ sinh viên tại quầy, thu ngân sẽ giảm giá mười phần trăm cho bạn."
+    },
+    {
+      "id": "c1_error_0015",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_pos",
+      "context": "daily_life",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:the plumber] arrives [B:before noon], he [C:fix] the leaking kitchen faucet [D:before lunch].",
+      "opts": [
+        "the plumber",
+        "before noon",
+        "fix",
+        "before lunch"
+      ],
+      "a": "C",
+      "correction": "will fix",
+      "correctedSentence": "If the plumber arrives before noon, he will fix the leaking kitchen faucet before lunch.",
+      "exp": "Vế kết quả của câu điều kiện loại 1 diễn tả hành động sẽ xảy ra ở tương lai ('before lunch'), nên cần thêm 'will' trước động từ nguyên mẫu → 'will fix'.",
+      "trans": "Nếu thợ sửa ống nước đến trước trưa, anh ấy sẽ sửa xong vòi nước bếp bị rò trước bữa trưa."
+    },
+    {
+      "id": "c1_error_0016",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_neg",
+      "context": "food_cafe",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:we] don't reserve a table [B:for Friday night], we [C:won't got] a spot [D:on the patio].",
+      "opts": [
+        "we",
+        "for Friday night",
+        "won't got",
+        "on the patio"
+      ],
+      "a": "C",
+      "correction": "won't get",
+      "correctedSentence": "If we don't reserve a table for Friday night, we won't get a spot on the patio.",
+      "exp": "Sau trợ động từ phủ định 'won't' (will not) bắt buộc dùng động từ nguyên mẫu 'get', không dùng dạng quá khứ 'got'.",
+      "trans": "Nếu tụi mình không đặt bàn cho tối thứ Sáu, tụi mình sẽ không có chỗ ngồi ngoài hiên đâu."
+    },
+    {
+      "id": "c1_error_0017",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_neg",
+      "context": "study_campus",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:Lan] doesn't submit [B:her essay] before midnight, the portal [C:didn't accept] her file [D:automatically].",
+      "opts": [
+        "Lan",
+        "her essay",
+        "didn't accept",
+        "automatically"
+      ],
+      "a": "C",
+      "correction": "won't accept",
+      "correctedSentence": "If Lan doesn't submit her essay before midnight, the portal won't accept her file automatically.",
+      "exp": "Vế 'If' chia Hiện tại đơn ('doesn't submit') cho biết hạn chót nửa đêm sắp tới. Vế kết quả phải dùng tương lai đơn phủ định 'won't accept', không dùng quá khứ đơn 'didn't accept'.",
+      "trans": "Nếu Lan không nộp bài luận trước nửa đêm, cổng nộp bài sẽ không tự động nhận tệp của bạn ấy nữa."
+    },
+    {
+      "id": "c1_error_0018",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_neg",
+      "context": "work_online",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:you] don't back up [B:your project files] tonight, you [C:wouldn't recover] them if [D:the hard drive] crashes.",
+      "opts": [
+        "you",
+        "your project files",
+        "wouldn't recover",
+        "the hard drive"
+      ],
+      "a": "C",
+      "correction": "won't recover",
+      "correctedSentence": "If you don't back up your project files tonight, you won't recover them if the hard drive crashes.",
+      "exp": "Các mệnh đề điều kiện đều chia Hiện tại đơn ('don't back up', 'crashes') diễn tả cảnh báo có thật, nên vế kết quả phủ định dùng 'won't recover' thay vì 'wouldn't recover' (loại 2).",
+      "trans": "Nếu tối nay bạn không sao lưu các tệp dự án, bạn sẽ không khôi phục được chúng nếu ổ cứng bị hỏng."
+    },
+    {
+      "id": "c1_error_0019",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_neg",
+      "context": "weather_weekend",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:the wind] picks up [B:this evening], the ferry [C:won't runs] across [D:the bay].",
+      "opts": [
+        "the wind",
+        "this evening",
+        "won't runs",
+        "the bay"
+      ],
+      "a": "C",
+      "correction": "won't run",
+      "correctedSentence": "If the wind picks up this evening, the ferry won't run across the bay.",
+      "exp": "Sau 'won't' luôn là động từ nguyên mẫu không chia '-s' → 'won't run', không viết 'won't runs'.",
+      "trans": "Nếu tối nay gió nổi lên mạnh, phà sẽ không chạy qua vịnh nữa."
+    },
+    {
+      "id": "c1_error_0020",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "result_neg",
+      "context": "family_friends",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "If [A:we] leave [B:right after breakfast], we [C:willn't hit] heavy traffic on [D:the highway].",
+      "opts": [
+        "we",
+        "right after breakfast",
+        "willn't hit",
+        "the highway"
+      ],
+      "a": "C",
+      "correction": "won't hit",
+      "correctedSentence": "If we leave right after breakfast, we won't hit heavy traffic on the highway.",
+      "exp": "Dạng viết tắt chuẩn của 'will not' trong tiếng Anh là 'won't', không bao giờ viết 'willn't' → 'won't hit'.",
+      "trans": "Nếu tụi mình xuất phát ngay sau bữa sáng, tụi mình sẽ không gặp cảnh kẹt xe trên đường cao tốc."
+    },
+    {
+      "id": "c1_error_0021",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "flipped_clause",
+      "context": "shopping",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "I will pick up [A:some fresh fruit] on [B:my way home] if [C:the market] [D:will still be] open.",
+      "opts": [
+        "some fresh fruit",
+        "my way home",
+        "the market",
+        "will still be"
+      ],
+      "a": "D",
+      "correction": "is still",
+      "correctedSentence": "I will pick up some fresh fruit on my way home if the market is still open.",
+      "exp": "Dù mệnh đề 'if' đứng ở cuối câu (đảo vế), nó vẫn phải chia Hiện tại đơn và không chứa 'will'. Với chủ ngữ số ít 'the market', sửa 'will still be' thành 'is still'.",
+      "trans": "Mình sẽ ghé mua ít trái cây tươi trên đường về nhà nếu chợ vẫn còn mở cửa."
+    },
+    {
+      "id": "c1_error_0022",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "flipped_clause",
+      "context": "health_sports",
+      "difficulty": "easy",
+      "source": "authored",
+      "q": "Coach Nam [A:will let] you play in [B:Saturday's match] if [C:your ankle] [D:feel] completely fine.",
+      "opts": [
+        "will let",
+        "Saturday's match",
+        "your ankle",
+        "feel"
+      ],
+      "a": "D",
+      "correction": "feels",
+      "correctedSentence": "Coach Nam will let you play in Saturday's match if your ankle feels completely fine.",
+      "exp": "Trong mệnh đề 'if' đứng sau, chủ ngữ 'your ankle' là số ít nên động từ ở thì Hiện tại đơn phải thêm '-s' → 'feels'.",
+      "trans": "Huấn luyện viên Nam sẽ cho bạn thi đấu trận thứ Bảy nếu cổ chân của bạn thấy hoàn toàn ổn."
+    },
+    {
+      "id": "c1_error_0023",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "flipped_clause",
+      "context": "entertainment",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "We [A:would stream] that new sci-fi movie [B:tonight] if everyone [C:finishes] dinner before [D:eight o'clock].",
+      "opts": [
+        "would stream",
+        "tonight",
+        "finishes",
+        "eight o'clock"
+      ],
+      "a": "A",
+      "correction": "will stream",
+      "correctedSentence": "We will stream that new sci-fi movie tonight if everyone finishes dinner before eight o'clock.",
+      "exp": "Vế 'if' đứng sau chia Hiện tại đơn ('finishes') cùng mốc tương lai 'tonight', nên vế kết quả đứng trước phải dùng 'will stream' (loại 1), không dùng 'would stream' (loại 2).",
+      "trans": "Tối nay tụi mình sẽ xem trực tuyến bộ phim khoa học viễn tưởng mới đó nếu mọi người ăn tối xong trước tám giờ."
+    },
+    {
+      "id": "c1_error_0024",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "flipped_clause",
+      "context": "work_online",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "Our team will launch [A:the updated app] on [B:Monday] if [C:the QA testers] [D:found] no major bugs today.",
+      "opts": [
+        "the updated app",
+        "Monday",
+        "the QA testers",
+        "found"
+      ],
+      "a": "D",
+      "correction": "find",
+      "correctedSentence": "Our team will launch the updated app on Monday if the QA testers find no major bugs today.",
+      "exp": "Vế chính dùng 'will launch ... on Monday' (điều kiện loại 1). Mệnh đề 'if' phía sau nói về việc kiểm thử hôm nay phải dùng Hiện tại đơn 'find', không dùng quá khứ 'found'.",
+      "trans": "Nhóm của tụi mình sẽ ra mắt ứng dụng cập nhật vào thứ Hai nếu đội kiểm thử không phát hiện lỗi nghiêm trọng nào hôm nay."
+    },
+    {
+      "id": "c1_error_0025",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "flipped_clause",
+      "context": "travel_airport",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "You won't have [A:to pay] an extra baggage fee at [B:the gate] if your backpack [C:will fit] under [D:the front seat].",
+      "opts": [
+        "to pay",
+        "the gate",
+        "will fit",
+        "the front seat"
+      ],
+      "a": "C",
+      "correction": "fits",
+      "correctedSentence": "You won't have to pay an extra baggage fee at the gate if your backpack fits under the front seat.",
+      "exp": "Không dùng 'will' trong mệnh đề 'if'. Chủ ngữ 'your backpack' là danh từ số ít nên động từ ở thì Hiện tại đơn phải thêm '-s' → 'fits'.",
+      "trans": "Bạn sẽ không phải trả phí hành lý phát sinh ở cửa lên máy bay nếu chiếc ba lô của bạn để vừa dưới ghế phía trước."
+    },
+    {
+      "id": "c1_error_0026",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "modal_can_may",
+      "context": "study_campus",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:you] finish your lab notes [B:early], you [C:can to leave] the classroom [D:ten minutes before the bell].",
+      "opts": [
+        "you",
+        "early",
+        "can to leave",
+        "ten minutes before the bell"
+      ],
+      "a": "C",
+      "correction": "can leave",
+      "correctedSentence": "If you finish your lab notes early, you can leave the classroom ten minutes before the bell.",
+      "exp": "Sau động từ khuyết thiếu 'can' luôn là động từ nguyên mẫu không 'to' → 'can leave', không viết 'can to leave'.",
+      "trans": "Nếu bạn hoàn thành ghi chép thí nghiệm sớm, bạn có thể rời lớp trước tiếng chuông mười phút."
+    },
+    {
+      "id": "c1_error_0027",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "modal_can_may",
+      "context": "food_cafe",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:anyone] [B:have] a peanut allergy, please let the server know [C:so the kitchen] can prepare [D:a separate dish].",
+      "opts": [
+        "anyone",
+        "have",
+        "so the kitchen",
+        "a separate dish"
+      ],
+      "a": "B",
+      "correction": "has",
+      "correctedSentence": "If anyone has a peanut allergy, please let the server know so the kitchen can prepare a separate dish.",
+      "exp": "Đại từ bất định 'anyone' luôn được chia như chủ ngữ ngôi thứ ba số ít ở thì Hiện tại đơn → 'has', không dùng 'have'.",
+      "trans": "Nếu ai bị dị ứng đậu phộng, vui lòng báo cho nhân viên phục vụ biết để bếp chuẩn bị món riêng.",
+      "tip": "Tất cả đại từ bất định như 'anyone, everyone, someone, nobody' đều đi với động từ số ít ('has', 'is', 'needs')."
+    },
+    {
+      "id": "c1_error_0028",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "modal_can_may",
+      "context": "daily_life",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:the traffic] on Nguyen Van Linh stays light, we [B:might reached] the airport [C:twenty minutes] [D:ahead of schedule].",
+      "opts": [
+        "the traffic",
+        "might reached",
+        "twenty minutes",
+        "ahead of schedule"
+      ],
+      "a": "B",
+      "correction": "might reach",
+      "correctedSentence": "If the traffic on Nguyen Van Linh stays light, we might reach the airport twenty minutes ahead of schedule.",
+      "exp": "Trong câu điều kiện loại 1, có thể dùng 'might + V nguyên mẫu' ở vế kết quả để chỉ khả năng có thể xảy ra ở tương lai. Sau 'might' dùng nguyên mẫu 'reach', không chia quá khứ 'reached'.",
+      "trans": "Nếu giao thông trên đường Nguyễn Văn Linh thông thoáng, có thể tụi mình sẽ tới sân bay sớm hơn dự kiến hai mươi phút."
+    },
+    {
+      "id": "c1_error_0029",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "modal_can_may",
+      "context": "work_online",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:you] need help [B:with the quarterly slides], you [C:could ask] Linh—she [D:will be] online all afternoon.",
+      "opts": [
+        "you",
+        "with the quarterly slides",
+        "could ask",
+        "will be"
+      ],
+      "a": "C",
+      "correction": "can ask",
+      "correctedSentence": "If you need help with the quarterly slides, you can ask Linh—she will be online all afternoon.",
+      "exp": "Vế 'If' chia Hiện tại đơn ('need') và vế sau xác nhận 'she will be online all afternoon' (tình huống có thật sắp tới), nên dùng 'can ask' để chỉ khả năng/gợi ý thực tế trong điều kiện loại 1.",
+      "trans": "Nếu bạn cần hỗ trợ làm bộ slide hàng quý, bạn có thể nhờ Linh—chiều nay bạn ấy sẽ trực tuyến suốt buổi."
+    },
+    {
+      "id": "c1_error_0030",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "modal_can_may",
+      "context": "weather_weekend",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:the fog] clears [B:before nine], hikers [C:may seeing] the entire valley from [D:the wooden lookout].",
+      "opts": [
+        "the fog",
+        "before nine",
+        "may seeing",
+        "the wooden lookout"
+      ],
+      "a": "C",
+      "correction": "may see",
+      "correctedSentence": "If the fog clears before nine, hikers may see the entire valley from the wooden lookout.",
+      "exp": "Sau động từ khuyết thiếu 'may' luôn là động từ nguyên mẫu 'see' (diễn tả khả năng ở tương lai trong điều kiện loại 1), không dùng V-ing 'seeing'.",
+      "trans": "Nếu sương mù tan trước chín giờ, người đi bộ đường dài có thể ngắm trọn thung lũng từ đài quan sát bằng gỗ."
+    },
+    {
+      "id": "c1_error_0031",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "imperative",
+      "context": "daily_life",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:the package] [B:will arrive] while I'm in a meeting, please [C:leave it] with [D:the front desk].",
+      "opts": [
+        "the package",
+        "will arrive",
+        "leave it",
+        "the front desk"
+      ],
+      "a": "B",
+      "correction": "arrives",
+      "correctedSentence": "If the package arrives while I'm in a meeting, please leave it with the front desk.",
+      "exp": "Câu điều kiện loại 1 kết hợp mệnh lệnh thức ('please leave it...') vẫn dùng thì Hiện tại đơn ở mệnh đề 'If', không dùng 'will arrive'. Chủ ngữ 'the package' số ít → 'arrives'.",
+      "trans": "Nếu kiện hàng tới trong lúc tôi đang họp, vui lòng gửi nó ở quầy lễ tân giúp tôi."
+    },
+    {
+      "id": "c1_error_0032",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "imperative",
+      "context": "work_online",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:the Wi-Fi] drops [B:during the webinar], [C:restarting] your router [D:before rejoining] the call.",
+      "opts": [
+        "the Wi-Fi",
+        "during the webinar",
+        "restarting",
+        "before rejoining"
+      ],
+      "a": "C",
+      "correction": "restart",
+      "correctedSentence": "If the Wi-Fi drops during the webinar, restart your router before rejoining the call.",
+      "exp": "Vế kết quả ở dạng câu mệnh lệnh hướng dẫn trực tiếp phải bắt đầu bằng động từ nguyên mẫu không 'to' → 'restart', không dùng V-ing 'restarting'.",
+      "trans": "Nếu mạng Wi-Fi bị rớt trong lúc hội thảo trực tuyến, hãy khởi động lại bộ phát trước khi vào lại cuộc gọi."
+    },
+    {
+      "id": "c1_error_0033",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "imperative",
+      "context": "food_cafe",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:the soup] [B:taste] a little bland, add [C:a squeeze] of fresh lime juice [D:before serving].",
+      "opts": [
+        "the soup",
+        "taste",
+        "a squeeze",
+        "before serving"
+      ],
+      "a": "B",
+      "correction": "tastes",
+      "correctedSentence": "If the soup tastes a little bland, add a squeeze of fresh lime juice before serving.",
+      "exp": "Chủ ngữ 'the soup' là danh từ không đếm được (chia như số ít), nên động từ ở thì Hiện tại đơn trong mệnh đề 'If' phải thêm '-s' → 'tastes'.",
+      "trans": "Nếu món súp nếm thấy hơi nhạt, hãy vắt thêm một chút nước cốt chanh tươi trước khi dọn ra.",
+      "tip": "Tính từ 'bland' (/blænd/) dùng để chê đồ ăn bị nhạt nhẽo, thiếu gia vị ('The broth is a bit bland')."
+    },
+    {
+      "id": "c1_error_0034",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "imperative",
+      "context": "shopping",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "If [A:you] want to exchange [B:that jacket] later, [C:not throw] away [D:the paper receipt].",
+      "opts": [
+        "you",
+        "that jacket",
+        "not throw",
+        "the paper receipt"
+      ],
+      "a": "C",
+      "correction": "don't throw",
+      "correctedSentence": "If you want to exchange that jacket later, don't throw away the paper receipt.",
+      "exp": "Câu mệnh lệnh phủ định ở vế kết quả điều kiện loại 1 bắt buộc dùng 'Don't + V nguyên mẫu' → 'don't throw', không viết 'not throw'.",
+      "trans": "Nếu sau này bạn muốn đổi chiếc áo khoác đó, đừng vứt hóa đơn giấy đi nhé."
+    },
+    {
+      "id": "c1_error_0035",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "imperative",
+      "context": "travel_airport",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "Call [A:me] right away if [B:your train] [C:will be] delayed by more than [D:twenty minutes].",
+      "opts": [
+        "me",
+        "your train",
+        "will be",
+        "twenty minutes"
+      ],
+      "a": "C",
+      "correction": "is",
+      "correctedSentence": "Call me right away if your train is delayed by more than twenty minutes.",
+      "exp": "Vế chính là mệnh lệnh thức ('Call me right away'), nên mệnh đề 'if' phía sau chia Hiện tại đơn ('is delayed'), không dùng 'will be'.",
+      "trans": "Gọi cho mình ngay nếu chuyến tàu của bạn bị trễ hơn hai mươi phút nhé."
+    },
+    {
+      "id": "c1_error_0036",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "study_campus",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "Unless [A:you] [B:don't register] for the workshop [C:by Friday], your seat will go to someone on [D:the waitlist].",
+      "opts": [
+        "you",
+        "don't register",
+        "by Friday",
+        "the waitlist"
+      ],
+      "a": "B",
+      "correction": "register",
+      "correctedSentence": "Unless you register for the workshop by Friday, your seat will go to someone on the waitlist.",
+      "exp": "'Unless' đã mang nghĩa phủ định ('If ... not' — trừ khi), nên động từ theo sau 'Unless' phải ở dạng khẳng định ('register') để tránh phủ định kép.",
+      "trans": "Trừ khi bạn đăng ký buổi hội thảo trước thứ Sáu, suất của bạn sẽ được nhường cho người trong danh sách chờ.",
+      "tip": "Mẹo kiểm tra nhanh: thay 'Unless' bằng 'If ... not' xem câu có xuôi nghĩa không. 'Unless you register' = 'If you don't register'."
+    },
+    {
+      "id": "c1_error_0037",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "health_sports",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "Unless [A:the rain] [B:will stop] within fifteen minutes, the referee will postpone [C:the tennis match] until [D:tomorrow].",
+      "opts": [
+        "the rain",
+        "will stop",
+        "the tennis match",
+        "tomorrow"
+      ],
+      "a": "B",
+      "correction": "stops",
+      "correctedSentence": "Unless the rain stops within fifteen minutes, the referee will postpone the tennis match until tomorrow.",
+      "exp": "Giống như 'If', sau liên từ điều kiện 'Unless' luôn chia thì Hiện tại đơn, không dùng 'will'. Chủ ngữ số ít 'the rain' → 'stops'.",
+      "trans": "Trừ khi trời tạnh mưa trong vòng mười lăm phút nữa, trọng tài sẽ hoãn trận quần vợt sang ngày mai."
+    },
+    {
+      "id": "c1_error_0038",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "work_online",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "The new security update [A:won't install] [B:automatically] unless [C:your laptop] [D:will be plugged] into a power outlet.",
+      "opts": [
+        "won't install",
+        "automatically",
+        "your laptop",
+        "will be plugged"
+      ],
+      "a": "D",
+      "correction": "is plugged",
+      "correctedSentence": "The new security update won't install automatically unless your laptop is plugged into a power outlet.",
+      "exp": "Mệnh đề sau 'unless' không dùng 'will', mà chia bị động Hiện tại đơn 'is plugged' (với chủ ngữ số ít 'your laptop').",
+      "trans": "Bản cập nhật bảo mật mới sẽ không tự động cài đặt trừ khi máy tính xách tay của bạn được cắm vào ổ điện."
+    },
+    {
+      "id": "c1_error_0039",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "question_cond1",
+      "context": "entertainment",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "What [A:you will do] [B:this weekend] if the outdoor music festival [C:gets canceled] because of [D:the storm]?",
+      "opts": [
+        "you will do",
+        "this weekend",
+        "gets canceled",
+        "the storm"
+      ],
+      "a": "A",
+      "correction": "will you do",
+      "correctedSentence": "What will you do this weekend if the outdoor music festival gets canceled because of the storm?",
+      "exp": "Trong câu hỏi Wh- trực tiếp, PHẢI đảo trợ động từ 'will' lên trước chủ ngữ 'you' → 'will you do', không giữ trật tự câu khẳng định 'you will do'.",
+      "trans": "Cuối tuần này bạn sẽ làm gì nếu lễ hội âm nhạc ngoài trời bị hủy vì bão?"
+    },
+    {
+      "id": "c1_error_0040",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "question_cond1",
+      "context": "travel_airport",
+      "difficulty": "medium",
+      "source": "authored",
+      "q": "Will [A:the airline] [B:books] us on the next flight if [C:our connection] in Seoul [D:arrives late]?",
+      "opts": [
+        "the airline",
+        "books",
+        "our connection",
+        "arrives late"
+      ],
+      "a": "B",
+      "correction": "book",
+      "correctedSentence": "Will the airline book us on the next flight if our connection in Seoul arrives late?",
+      "exp": "Trong câu hỏi với 'Will', động từ chính đứng sau chủ ngữ luôn ở dạng nguyên mẫu không '-s' → 'book', không chia 'books'.",
+      "trans": "Hãng hàng không có đặt cho tụi mình sang chuyến bay kế tiếp không nếu chuyến nối chuyến ở Seoul đến trễ?"
+    },
+    {
+      "id": "c1_error_0041",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "passive_cond1",
+      "context": "shopping",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "If [A:your order] [B:is place] before three o'clock, the warehouse team will pack it [C:before their evening shift] [D:ends].",
+      "opts": [
+        "your order",
+        "is place",
+        "before their evening shift",
+        "ends"
+      ],
+      "a": "B",
+      "correction": "is placed",
+      "correctedSentence": "If your order is placed before three o'clock, the warehouse team will pack it before their evening shift ends.",
+      "exp": "Chủ ngữ 'your order' (đơn hàng của bạn) chịu tác động 'được đặt', nên cần thể bị động Hiện tại đơn 'is + V3' → 'is placed', không để nguyên mẫu 'place'.",
+      "trans": "Nếu đơn hàng của bạn được đặt trước ba giờ chiều, đội kho sẽ đóng gói nó trước khi ca tối của họ kết thúc."
+    },
+    {
+      "id": "c1_error_0042",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "passive_cond1",
+      "context": "work_online",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "If [A:the final invoice] isn't approved [B:by Thursday], the vendor payment [C:will delay] until [D:next month].",
+      "opts": [
+        "the final invoice",
+        "by Thursday",
+        "will delay",
+        "next month"
+      ],
+      "a": "C",
+      "correction": "will be delayed",
+      "correctedSentence": "If the final invoice isn't approved by Thursday, the vendor payment will be delayed until next month.",
+      "exp": "Chủ ngữ 'the vendor payment' (khoản thanh toán cho nhà cung cấp) không thể tự trì hoãn vật gì mà phải 'bị hoãn lại' (bị động). Dùng bị động tương lai đơn 'will be delayed'.",
+      "trans": "Nếu hóa đơn cuối cùng không được duyệt trước thứ Năm, khoản thanh toán cho nhà cung cấp sẽ bị hoãn sang tháng sau."
+    },
+    {
+      "id": "c1_error_0043",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "passive_cond1",
+      "context": "study_campus",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "All [A:library books] [B:will renew] automatically for another two weeks if no other student [C:places a hold] on [D:the same title].",
+      "opts": [
+        "library books",
+        "will renew",
+        "places a hold",
+        "the same title"
+      ],
+      "a": "B",
+      "correction": "will be renewed",
+      "correctedSentence": "All library books will be renewed automatically for another two weeks if no other student places a hold on the same title.",
+      "exp": "Sách thư viện ('All library books') là vật 'được gia hạn' tự động (nghĩa bị động), nên vế kết quả điều kiện loại 1 phải dùng 'will be + V3' → 'will be renewed'.",
+      "trans": "Tất cả sách thư viện sẽ được tự động gia hạn thêm hai tuần nếu không có sinh viên nào khác đặt giữ trước cùng đầu sách đó."
+    },
+    {
+      "id": "c1_error_0044",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_continuous",
+      "context": "daily_life",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "If [A:you] [B:will still working] at seven tonight, I will bring [C:some warm pho] over to [D:your office].",
+      "opts": [
+        "you",
+        "will still working",
+        "some warm pho",
+        "your office"
+      ],
+      "a": "B",
+      "correction": "are still working",
+      "correctedSentence": "If you are still working at seven tonight, I will bring some warm pho over to your office.",
+      "exp": "Để diễn tả hành động đang diễn ra tại một thời điểm trong tương lai ở mệnh đề 'If' loại 1, ta dùng thì Hiện tại tiếp diễn ('are still working'), không dùng 'will'.",
+      "trans": "Nếu tối nay lúc bảy giờ bạn vẫn đang làm việc, mình sẽ mang một ít phở nóng qua văn phòng cho bạn."
+    },
+    {
+      "id": "c1_error_0045",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_present_perfect",
+      "context": "work_online",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "If [A:everyone] [B:will have read] the meeting agenda beforehand, we can wrap up [C:the weekly sync] in [D:twenty minutes].",
+      "opts": [
+        "everyone",
+        "will have read",
+        "the weekly sync",
+        "twenty minutes"
+      ],
+      "a": "B",
+      "correction": "has read",
+      "correctedSentence": "If everyone has read the meeting agenda beforehand, we can wrap up the weekly sync in twenty minutes.",
+      "exp": "Trong câu điều kiện loại 1, có thể dùng Hiện tại hoàn thành ('has read' với chủ ngữ số ít 'everyone') ở mệnh đề 'If' để nhấn mạnh hành động đã hoàn tất trước khi vế kết quả xảy ra—tuyệt đối không dùng 'will have read'.",
+      "trans": "Nếu mọi người đã đọc trước chương trình cuộc họp, tụi mình có thể kết thúc buổi họp đồng bộ hằng tuần trong hai mươi phút."
+    },
+    {
+      "id": "c1_error_0046",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "inverted_should",
+      "context": "work_online",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "[A:Should you needs] any further details about [B:the training schedule], please reply directly to [C:this email] before [D:Friday].",
+      "opts": [
+        "Should you needs",
+        "the training schedule",
+        "this email",
+        "Friday"
+      ],
+      "a": "A",
+      "correction": "Should you need",
+      "correctedSentence": "Should you need any further details about the training schedule, please reply directly to this email before Friday.",
+      "exp": "Trong đảo ngữ câu điều kiện loại 1 ('Should + S + V nguyên mẫu'), động từ chính sau chủ ngữ luôn ở dạng nguyên mẫu không '-s' → 'Should you need'.",
+      "trans": "Nếu bạn cần thêm bất kỳ thông tin chi tiết nào về lịch đào tạo, vui lòng trả lời trực tiếp email này trước thứ Sáu.",
+      "tip": "Mẫu 'Should you need...' (Nếu bạn cần...) là cách mở đầu trang trọng cực kỳ phổ biến trong email công việc tiếng Anh."
+    },
+    {
+      "id": "c1_error_0047",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "inverted_should",
+      "context": "travel_airport",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "[A:If should the weather] turn stormy [B:tomorrow morning], the harbor authority will suspend [C:all sightseeing boats] until [D:noon].",
+      "opts": [
+        "If should the weather",
+        "tomorrow morning",
+        "all sightseeing boats",
+        "noon"
+      ],
+      "a": "A",
+      "correction": "Should the weather",
+      "correctedSentence": "Should the weather turn stormy tomorrow morning, the harbor authority will suspend all sightseeing boats until noon.",
+      "exp": "Khi đảo ngữ điều kiện loại 1 bằng cách đưa 'Should' lên đầu câu, BẮT BUỘC lược bỏ 'If' ('Should + S + V nguyên mẫu') → 'Should the weather' (hoặc dùng câu thường 'If the weather should').",
+      "trans": "Nếu sáng mai thời tiết chuyển giông bão, ban quản lý cảng sẽ tạm ngưng toàn bộ tàu tham quan cho đến trưa."
+    },
+    {
+      "id": "c1_error_0048",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "inverted_should",
+      "context": "shopping",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "Should [A:any item] [B:arrives] damaged during shipping, our support team will send [C:a free replacement] within [D:forty-eight hours].",
+      "opts": [
+        "any item",
+        "arrives",
+        "a free replacement",
+        "forty-eight hours"
+      ],
+      "a": "B",
+      "correction": "arrive",
+      "correctedSentence": "Should any item arrive damaged during shipping, our support team will send a free replacement within forty-eight hours.",
+      "exp": "Sau trợ động từ đảo ngữ 'Should' ở đầu câu điều kiện loại 1, động từ chính 'arrive' phải giữ dạng nguyên mẫu không '-s' dù chủ ngữ 'any item' là số ít → 'arrive'.",
+      "trans": "Nếu có bất kỳ món hàng nào bị hư hỏng khi giao tới, đội ngũ hỗ trợ của chúng tôi sẽ gửi sản phẩm thay thế miễn phí trong vòng bốn mươi tám giờ."
+    },
+    {
+      "id": "c1_error_0049",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "if_pos",
+      "context": "family_friends",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "If [A:neither] my brother nor my cousins [B:are] free [C:this Sunday], I [D:would take] my parents out for brunch by myself.",
+      "opts": [
+        "neither",
+        "are",
+        "this Sunday",
+        "would take"
+      ],
+      "a": "D",
+      "correction": "will take",
+      "correctedSentence": "If neither my brother nor my cousins are free this Sunday, I will take my parents out for brunch by myself.",
+      "exp": "Vế 'If' chia Hiện tại đơn ('are' hợp với chủ ngữ gần hơn 'my cousins') cùng mốc tương lai có thật 'this Sunday', nên vế kết quả phải dùng 'will take' (loại 1), không dùng 'would take' (loại 2).",
+      "trans": "Nếu Chủ nhật này cả anh trai lẫn mấy anh chị em họ đều không rảnh, mình sẽ tự đưa bố mẹ đi ăn bữa nửa buổi."
+    },
+    {
+      "id": "c1_error_0050",
+      "type": "error",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "food_cafe",
+      "difficulty": "hard",
+      "source": "authored",
+      "q": "We won't have [A:enough iced coffee] for [B:everyone at the workshop] unless [C:someone] [D:pick up] two extra bags of ice on the way.",
+      "opts": [
+        "enough iced coffee",
+        "everyone at the workshop",
+        "someone",
+        "pick up"
+      ],
+      "a": "D",
+      "correction": "picks up",
+      "correctedSentence": "We won't have enough iced coffee for everyone at the workshop unless someone picks up two extra bags of ice on the way.",
+      "exp": "Đại từ bất định 'someone' luôn chia động từ ở ngôi thứ ba số ít trong thì Hiện tại đơn (sau 'unless') → 'picks up', không dùng 'pick up'.",
+      "trans": "Tụi mình sẽ không có đủ cà phê đá cho mọi người ở buổi workshop trừ khi có ai đó ghé mua thêm hai túi đá trên đường tới."
     }
   ]
 }
