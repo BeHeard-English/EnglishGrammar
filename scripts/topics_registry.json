@@ -247,7 +247,7 @@
       "level": "A2",
       "prefix": "c1",
       "icon": "git-branch",
-      "status": "draft",
+      "status": "published",
       "legacy": false
     },
     {
@@ -258,7 +258,7 @@
       "level": "A2-B1",
       "prefix": "c2",
       "icon": "sparkles",
-      "status": "draft",
+      "status": "published",
       "legacy": false
     },
     {

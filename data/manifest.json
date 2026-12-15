@@ -2,8 +2,8 @@
   "schemaVersion": 2,
   "version": "3.4.0",
   "updatedAt": "2026-12-15",
-  "totalQuestions": 40075,
-  "coreQuestions": 305,
+  "totalQuestions": 40095,
+  "coreQuestions": 325,
   "modes": [
     {
       "id": "mc",
@@ -3719,23 +3719,43 @@
       "level": "A2-B1",
       "prefix": "c2",
       "icon": "sparkles",
-      "status": "draft",
-      "count": 0,
-      "coreCount": 0,
+      "status": "published",
+      "count": 20,
+      "coreCount": 20,
       "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
+        "easy": 7,
+        "medium": 8,
+        "hard": 5
       },
-      "contexts": {},
-      "subskills": [],
+      "contexts": {
+        "daily_life": 2,
+        "family_friends": 2,
+        "food_cafe": 2,
+        "work_online": 2,
+        "study_campus": 2,
+        "travel_airport": 2,
+        "shopping": 2,
+        "health_sports": 2,
+        "weather_weekend": 2,
+        "entertainment": 2
+      },
+      "subskills": [
+        "could_would_modal_in_main_clause",
+        "if_past_simple_vs_would",
+        "irregular_past_verb_in_if",
+        "might_would_modal_in_main_clause",
+        "negative_past_simple_in_if",
+        "no_would_in_if_clause",
+        "were_subjunctive_for_all_subjects",
+        "would_base_verb_in_main_clause"
+      ],
       "sources": {
         "curated": 0,
         "authored": 0,
-        "manual": 0
+        "manual": 20
       },
       "miniDialogues": 0,
-      "tips": 0,
+      "tips": 20,
       "modes": {
         "mc": {
           "file": "data/topics/cond_2/mc.json",
@@ -3826,30 +3846,61 @@
         },
         "error": {
           "file": "data/topics/cond_2/error.json",
-          "available": false,
-          "count": 0,
+          "available": true,
+          "count": 20,
           "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
+            "easy": 7,
+            "medium": 8,
+            "hard": 5
           },
-          "contexts": {},
-          "subskills": [],
+          "contexts": {
+            "daily_life": 2,
+            "family_friends": 2,
+            "food_cafe": 2,
+            "work_online": 2,
+            "study_campus": 2,
+            "travel_airport": 2,
+            "shopping": 2,
+            "health_sports": 2,
+            "weather_weekend": 2,
+            "entertainment": 2
+          },
+          "subskills": [
+            "could_would_modal_in_main_clause",
+            "if_past_simple_vs_would",
+            "irregular_past_verb_in_if",
+            "might_would_modal_in_main_clause",
+            "negative_past_simple_in_if",
+            "no_would_in_if_clause",
+            "were_subjunctive_for_all_subjects",
+            "would_base_verb_in_main_clause"
+          ],
           "sources": {
             "curated": 0,
             "authored": 0,
-            "manual": 0
+            "manual": 20
           },
           "miniDialogues": 0,
-          "tips": 0,
+          "tips": 20,
           "core": {
-            "count": 0,
+            "count": 20,
             "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
+              "easy": 7,
+              "medium": 8,
+              "hard": 5
             },
-            "contexts": {},
+            "contexts": {
+              "daily_life": 2,
+              "family_friends": 2,
+              "food_cafe": 2,
+              "work_online": 2,
+              "study_campus": 2,
+              "travel_airport": 2,
+              "shopping": 2,
+              "health_sports": 2,
+              "weather_weekend": 2,
+              "entertainment": 2
+            },
             "miniDialogues": 0
           }
         }

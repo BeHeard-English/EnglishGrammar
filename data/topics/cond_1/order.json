@@ -2,5 +2,748 @@
   "topic": "cond_1",
   "mode": "order",
   "schemaVersion": 2,
-  "items": []
+  "items": [
+    {
+      "id": "c1_order_0001",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "daily_life",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "fast",
+        "if",
+        "grow",
+        "day",
+        "the",
+        "every",
+        "water",
+        "plants",
+        "they",
+        "you",
+        "will"
+      ],
+      "a": "If you water the plants every day, they will grow fast.",
+      "altAnswers": [
+        "They will grow fast if you water the plants every day."
+      ],
+      "exp": "Câu điều kiện loại 1: If + S + V(hiện tại đơn), S + will + V(nguyên mẫu). Có dấu phẩy khi mệnh đề If đứng đầu.",
+      "trans": "Nếu bạn tưới cây mỗi ngày, chúng sẽ lớn nhanh.",
+      "tip": "Trong văn nói, 'they will' thường rút gọn thành 'they'll' (/ðeɪl/)."
+    },
+    {
+      "id": "c1_order_0002",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_first_pos",
+      "context": "daily_life",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "if",
+        "I",
+        "you",
+        "my",
+        "need",
+        "you",
+        "lend",
+        "will",
+        "umbrella",
+        "one"
+      ],
+      "a": "I will lend you my umbrella if you need one.",
+      "altAnswers": [
+        "If you need one, I will lend you my umbrella."
+      ],
+      "exp": "Mệnh đề chính đứng trước mệnh đề If thì không dùng dấu phẩy ở giữa câu.",
+      "trans": "Tôi sẽ cho bạn mượn chiếc ô của tôi nếu bạn cần.",
+      "tip": "Phân biệt 'lend' (cho mượn) và 'borrow' (đi mượn)."
+    },
+    {
+      "id": "c1_order_0003",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "as_long_as_clause",
+      "context": "daily_life",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "you",
+        "long",
+        "my",
+        "bike",
+        "borrow",
+        "can",
+        "it",
+        "you",
+        "before",
+        "as",
+        "as",
+        "return",
+        "six"
+      ],
+      "a": "You can borrow my bike as long as you return it before six.",
+      "altAnswers": [
+        "As long as you return it before six, you can borrow my bike."
+      ],
+      "exp": "'As long as' (miễn là) thay thế cho 'if' để nhấn mạnh điều kiện tiên quyết, kết hợp động từ khuyết thiếu 'can'.",
+      "trans": "Bạn có thể mượn xe đạp của tôi miễn là bạn trả lại trước 6 giờ.",
+      "tip": "Cụm 'as long as' đọc nối tự nhiên thành /əz ˈlɒŋ əz/."
+    },
+    {
+      "id": "c1_order_0004",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_imperative",
+      "context": "daily_life",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "last",
+        "front",
+        "the",
+        "if",
+        "please",
+        "you",
+        "lock",
+        "apartment",
+        "door",
+        "the",
+        "leave"
+      ],
+      "a": "If you leave the apartment last, please lock the front door.",
+      "altAnswers": [
+        "Please lock the front door if you leave the apartment last."
+      ],
+      "exp": "Mệnh đề chính dùng cấu trúc mệnh lệnh lịch sự 'please + V(nguyên mẫu)' để dặn dò.",
+      "trans": "Nếu bạn rời khỏi căn hộ sau cùng, làm ơn khóa cửa chính nhé.",
+      "tip": "Trạng từ 'last' đứng cuối mệnh đề để nhấn mạnh thứ tự sau cùng."
+    },
+    {
+      "id": "c1_order_0005",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "family_friends",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "she",
+        "my",
+        "home",
+        "for",
+        "comes",
+        "us",
+        "dinner",
+        "early",
+        "if",
+        "cook",
+        "mom",
+        "will"
+      ],
+      "a": "If my mom comes home early, she will cook dinner for us.",
+      "altAnswers": [
+        "My mom will cook dinner for us if she comes home early."
+      ],
+      "exp": "Chủ ngữ 'my mom' số ít nên động từ 'come' thêm '-s' trong mệnh đề If; mệnh đề chính dùng 'will cook'.",
+      "trans": "Nếu mẹ tôi về nhà sớm, mẹ sẽ nấu bữa tối cho chúng tôi.",
+      "tip": "Khi đổi vế câu, cần thay đại từ 'she' thành danh từ 'My mom' ở vế đầu cho rõ nghĩa."
+    },
+    {
+      "id": "c1_order_0006",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "family_friends",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "won't",
+        "arrives",
+        "the",
+        "dinner",
+        "we",
+        "unless",
+        "everyone",
+        "start",
+        "birthday"
+      ],
+      "a": "We won't start the birthday dinner unless everyone arrives.",
+      "altAnswers": [
+        "Unless everyone arrives, we won't start the birthday dinner."
+      ],
+      "exp": "'Unless' (= if ... not) đi với động từ chia số ít 'arrives' theo đại từ bất định 'everyone'.",
+      "trans": "Chúng tôi sẽ không bắt đầu bữa tối sinh nhật trừ khi mọi người đều có mặt.",
+      "tip": "Lưu ý 'everyone' luôn đi với động từ chia ở ngôi thứ 3 số ít."
+    },
+    {
+      "id": "c1_order_0007",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "food_cafe",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "you",
+        "a",
+        "I",
+        "will",
+        "make",
+        "are",
+        "sandwich",
+        "hungry",
+        "if",
+        "warm",
+        "you"
+      ],
+      "a": "If you are hungry, I will make you a warm sandwich.",
+      "altAnswers": [
+        "I will make you a warm sandwich if you are hungry."
+      ],
+      "exp": "Động từ 'to be' chia 'are' theo chủ ngữ 'you' ở mệnh đề If; mệnh đề chính dùng 'will make'.",
+      "trans": "Nếu bạn đói, tôi sẽ làm cho bạn một chiếc bánh mì kẹp nóng.",
+      "tip": "Cấu trúc 'make someone something' (làm cho ai món gì) rất thông dụng trong giao tiếp."
+    },
+    {
+      "id": "c1_order_0008",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "food_cafe",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "table",
+        "won't",
+        "seat",
+        "we",
+        "get",
+        "a",
+        "a",
+        "advance",
+        "unless",
+        "tonight",
+        "in",
+        "book",
+        "we"
+      ],
+      "a": "Unless we book a table in advance, we won't get a seat tonight.",
+      "altAnswers": [
+        "We won't get a seat tonight unless we book a table in advance."
+      ],
+      "exp": "'Unless' đứng đầu câu mang nghĩa 'Nếu không đặt bàn trước', ngăn cách hai vế bằng dấu phẩy.",
+      "trans": "Trừ khi chúng ta đặt bàn trước, tối nay chúng ta sẽ không có chỗ ngồi đâu.",
+      "tip": "Cụm 'book a table' dùng 'book' như động từ (đặt chỗ trước)."
+    },
+    {
+      "id": "c1_order_0009",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_modal",
+      "context": "food_cafe",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "iced",
+        "strong",
+        "their",
+        "coffee",
+        "you",
+        "if",
+        "should",
+        "try",
+        "espresso",
+        "like",
+        "you"
+      ],
+      "a": "If you like strong coffee, you should try their iced espresso.",
+      "altAnswers": [
+        "You should try their iced espresso if you like strong coffee."
+      ],
+      "exp": "Dùng động từ khuyết thiếu 'should' trong mệnh đề chính để đưa ra lời gợi ý món uống.",
+      "trans": "Nếu bạn thích cà phê đậm, bạn nên thử món espresso đá của quán họ.",
+      "tip": "Tính từ 'iced' (/aɪst/) kết thúc bằng âm /t/ vì âm cuối của 'ice' là âm vô thanh /s/."
+    },
+    {
+      "id": "c1_order_0010",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "work_online",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "manager",
+        "pleased",
+        "early",
+        "report",
+        "the",
+        "our",
+        "if",
+        "very",
+        "be",
+        "the",
+        "finishes",
+        "will",
+        "team"
+      ],
+      "a": "If our team finishes the report early, the manager will be very pleased.",
+      "altAnswers": [
+        "The manager will be very pleased if our team finishes the report early."
+      ],
+      "exp": "Danh từ tập hợp 'our team' chia số ít ('finishes') trong mệnh đề If; mệnh đề chính dùng 'will be'.",
+      "trans": "Nếu nhóm chúng ta hoàn thành báo cáo sớm, quản lý sẽ rất hài lòng.",
+      "tip": "Tính từ 'pleased' (/pliːzd/) diễn tả cảm xúc hài lòng của con người."
+    },
+    {
+      "id": "c1_order_0011",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_present_perfect",
+      "context": "work_online",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "have",
+        "share",
+        "screen",
+        "your",
+        "please",
+        "slides",
+        "the",
+        "now",
+        "you",
+        "reviewed",
+        "if"
+      ],
+      "a": "If you have reviewed the slides, please share your screen now.",
+      "altAnswers": [
+        "Please share your screen now if you have reviewed the slides."
+      ],
+      "exp": "Dùng thì Hiện tại hoàn thành ('have reviewed') trong mệnh đề If để nhấn mạnh hành động đã hoàn tất trước khi chuyển bước tiếp theo.",
+      "trans": "Nếu bạn đã xem qua các trang trình chiếu rồi, vui lòng chia sẻ màn hình ngay bây giờ.",
+      "tip": "Cụm 'share your screen' là thuật ngữ quen thuộc trong các cuộc họp trực tuyến."
+    },
+    {
+      "id": "c1_order_0012",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "study_campus",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "your",
+        "lessons",
+        "the",
+        "evening",
+        "better",
+        "remember",
+        "notes",
+        "if",
+        "review",
+        "will",
+        "you",
+        "every",
+        "you"
+      ],
+      "a": "If you review your notes every evening, you will remember the lessons better.",
+      "altAnswers": [
+        "You will remember the lessons better if you review your notes every evening."
+      ],
+      "exp": "Mệnh đề If chia Hiện tại đơn ('review'), mệnh đề chính diễn tả kết quả học tập tốt hơn với 'will remember'.",
+      "trans": "Nếu bạn ôn lại ghi chép mỗi tối, bạn sẽ nhớ bài học tốt hơn.",
+      "tip": "Động từ 'review' nhấn âm hai /rɪˈvjuː/."
+    },
+    {
+      "id": "c1_order_0013",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_negative",
+      "context": "study_campus",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "he",
+        "lectures",
+        "the",
+        "he",
+        "final",
+        "skips",
+        "if",
+        "too",
+        "many",
+        "pass",
+        "won't",
+        "exam"
+      ],
+      "a": "If he skips too many lectures, he won't pass the final exam.",
+      "altAnswers": [
+        "He won't pass the final exam if he skips too many lectures."
+      ],
+      "exp": "Động từ 'skips' thêm '-s' theo chủ ngữ 'he'; mệnh đề chính phủ định dùng 'won't pass'.",
+      "trans": "Nếu cậu ấy bỏ quá nhiều buổi giảng, cậu ấy sẽ không đỗ kỳ thi cuối kỳ.",
+      "tip": "'Skip a lecture/class' là cụm từ tự nhiên chỉ việc nghỉ học/bỏ tiết."
+    },
+    {
+      "id": "c1_order_0014",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "unless_clause",
+      "context": "study_campus",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "improve",
+        "you",
+        "won't",
+        "you",
+        "regularly",
+        "speaking",
+        "your",
+        "practice",
+        "fluency",
+        "unless"
+      ],
+      "a": "You won't improve your speaking fluency unless you practice regularly.",
+      "altAnswers": [
+        "Unless you practice regularly, you won't improve your speaking fluency."
+      ],
+      "exp": "'Unless' nối hai mệnh đề để diễn tả điều kiện bắt buộc cho việc cải thiện độ trôi chảy.",
+      "trans": "Bạn sẽ không cải thiện được độ trôi chảy khi nói trừ khi bạn luyện tập thường xuyên.",
+      "tip": "Danh từ 'fluency' (/ˈfluː.ən.si/) nhấn âm đầu, chỉ sự lưu loát trong ngôn ngữ."
+    },
+    {
+      "id": "c1_order_0015",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "travel_airport",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "catch",
+        "we",
+        "leave",
+        "we",
+        "flight",
+        "the",
+        "now",
+        "if",
+        "for",
+        "our",
+        "will",
+        "airport"
+      ],
+      "a": "If we leave for the airport now, we will catch our flight.",
+      "altAnswers": [
+        "We will catch our flight if we leave for the airport now."
+      ],
+      "exp": "Mệnh đề If chia Hiện tại đơn ('leave'), mệnh đề chính diễn tả kết quả kịp giờ bay ('will catch').",
+      "trans": "Nếu chúng ta ra sân bay ngay bây giờ, chúng ta sẽ bắt kịp chuyến bay.",
+      "tip": "Dùng giới từ 'for' sau 'leave' ('leave for the airport') để chỉ hướng khởi hành tới đâu."
+    },
+    {
+      "id": "c1_order_0016",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "as_soon_as_clause",
+      "context": "travel_airport",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "text",
+        "my",
+        "I",
+        "a",
+        "send",
+        "as",
+        "soon",
+        "will",
+        "message",
+        "flight",
+        "you",
+        "lands",
+        "as"
+      ],
+      "a": "I will send you a text message as soon as my flight lands.",
+      "altAnswers": [
+        "As soon as my flight lands, I will send you a text message."
+      ],
+      "exp": "'As soon as' (ngay khi) đi với thì Hiện tại đơn ('lands') để chỉ hành động nối tiếp ngay sau khi hạ cánh.",
+      "trans": "Tôi sẽ gửi cho bạn một tin nhắn ngay khi chuyến bay của tôi hạ cánh.",
+      "tip": "Không dùng 'will' ngay sau cụm liên từ thời gian 'as soon as'."
+    },
+    {
+      "id": "c1_order_0017",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "shopping",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "another",
+        "look",
+        "is",
+        "jacket",
+        "expensive",
+        "for",
+        "too",
+        "I",
+        "one",
+        "if",
+        "that",
+        "will"
+      ],
+      "a": "If that jacket is too expensive, I will look for another one.",
+      "altAnswers": [
+        "I will look for another one if that jacket is too expensive."
+      ],
+      "exp": "Chủ ngữ 'that jacket' số ít đi với 'is'; mệnh đề chính dùng 'will look for' diễn tả quyết định mua sắm.",
+      "trans": "Nếu chiếc áo khoác đó quá đắt, tôi sẽ tìm một chiếc khác.",
+      "tip": "Cụm động từ 'look for' mang nghĩa tìm kiếm."
+    },
+    {
+      "id": "c1_order_0018",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_present_simple",
+      "context": "shopping",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "shipping",
+        "you",
+        "by",
+        "today",
+        "free",
+        "you",
+        "will",
+        "get",
+        "if",
+        "pay",
+        "card",
+        "credit"
+      ],
+      "a": "If you pay by credit card today, you will get free shipping.",
+      "altAnswers": [
+        "You will get free shipping if you pay by credit card today."
+      ],
+      "exp": "Mệnh đề If chia Hiện tại đơn ('pay'), mệnh đề chính nêu ưu đãi miễn phí vận chuyển ('will get').",
+      "trans": "Nếu hôm nay bạn thanh toán bằng thẻ tín dụng, bạn sẽ được miễn phí vận chuyển.",
+      "tip": "Dùng giới từ 'by' trước phương thức thanh toán không dùng tiền mặt ('pay by card'), còn tiền mặt là 'in cash'."
+    },
+    {
+      "id": "c1_order_0019",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "health_sports",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "will",
+        "feel",
+        "stronger",
+        "regularly",
+        "much",
+        "if",
+        "you",
+        "exercise",
+        "you"
+      ],
+      "a": "If you exercise regularly, you will feel much stronger.",
+      "altAnswers": [
+        "You will feel much stronger if you exercise regularly."
+      ],
+      "exp": "Mệnh đề If chia Hiện tại đơn ('exercise'), mệnh đề chính dự đoán kết quả tích cực với 'will feel'.",
+      "trans": "Nếu bạn tập thể dục đều đặn, bạn sẽ cảm thấy khỏe hơn nhiều.",
+      "tip": "Dùng 'much' trước tính từ so sánh hơn ('much stronger') để nhấn mạnh mức độ."
+    },
+    {
+      "id": "c1_order_0020",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_present_simple",
+      "context": "health_sports",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "drinks",
+        "she",
+        "enough",
+        "every",
+        "will",
+        "skin",
+        "healthier",
+        "look",
+        "her",
+        "if",
+        "day",
+        "water"
+      ],
+      "a": "If she drinks enough water every day, her skin will look healthier.",
+      "altAnswers": [
+        "Her skin will look healthier if she drinks enough water every day."
+      ],
+      "exp": "Động từ 'drinks' thêm '-s' theo chủ ngữ 'she'; mệnh đề chính dùng 'will look' + tính từ so sánh hơn.",
+      "trans": "Nếu cô ấy uống đủ nước mỗi ngày, làn da của cô ấy sẽ trông khỏe khoắn hơn.",
+      "tip": "Từ 'enough' (/ɪˈnʌf/) đứng trước danh từ ('enough water') nhưng đứng sau tính từ."
+    },
+    {
+      "id": "c1_order_0021",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_modal",
+      "context": "health_sports",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "should",
+        "immediately",
+        "the",
+        "you",
+        "rest",
+        "stop",
+        "workout",
+        "and",
+        "you",
+        "during",
+        "dizzy",
+        "feel",
+        "if"
+      ],
+      "a": "If you feel dizzy during the workout, you should stop and rest immediately.",
+      "altAnswers": [
+        "You should stop and rest immediately if you feel dizzy during the workout."
+      ],
+      "exp": "Dùng 'should' trong mệnh đề chính để đưa ra lời khuyên an toàn khi tập luyện.",
+      "trans": "Nếu bạn cảm thấy chóng mặt trong lúc tập, bạn nên dừng lại và nghỉ ngơi ngay lập tức.",
+      "tip": "Danh từ 'workout' (/ˈwɜːk.aʊt/) chỉ một buổi tập luyện thể chất."
+    },
+    {
+      "id": "c1_order_0022",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_first_pos",
+      "context": "weather_weekend",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "will",
+        "a",
+        "we",
+        "hits",
+        "tomorrow",
+        "trip",
+        "coast",
+        "the",
+        "cancel",
+        "our",
+        "if",
+        "storm",
+        "camping"
+      ],
+      "a": "We will cancel our camping trip if a storm hits the coast tomorrow.",
+      "altAnswers": [
+        "If a storm hits the coast tomorrow, we will cancel our camping trip."
+      ],
+      "exp": "Mệnh đề chính đứng đầu câu nên không có dấu phẩy ngăn cách giữa hai mệnh đề.",
+      "trans": "Chúng tôi sẽ hủy chuyến cắm trại nếu ngày mai bão đổ bộ vào vùng biển.",
+      "tip": "Động từ 'hit' trong ngữ cảnh thời tiết nghĩa là cơn bão/thời tiết xấu ập tới."
+    },
+    {
+      "id": "c1_order_0023",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "if_first_pos",
+      "context": "entertainment",
+      "difficulty": "easy",
+      "source": "manual",
+      "tokens": [
+        "tonight",
+        "we",
+        "watch",
+        "if",
+        "out",
+        "together",
+        "the",
+        "it",
+        "new",
+        "will",
+        "episode",
+        "comes"
+      ],
+      "a": "If the new episode comes out tonight, we will watch it together.",
+      "altAnswers": [
+        "We will watch the new episode together if it comes out tonight."
+      ],
+      "exp": "Cụm động từ 'comes out' chia số ít theo 'the new episode'; mệnh đề chính dùng 'will watch'.",
+      "trans": "Nếu tập phim mới ra mắt tối nay, chúng ta sẽ cùng nhau xem nhé.",
+      "tip": "Cụm động từ 'come out' trong giải trí nghĩa là được phát hành, ra mắt công chúng."
+    },
+    {
+      "id": "c1_order_0024",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "main_imperative",
+      "context": "entertainment",
+      "difficulty": "medium",
+      "source": "manual",
+      "tokens": [
+        "weekly",
+        "button",
+        "channel",
+        "the",
+        "if",
+        "for",
+        "subscribe",
+        "this",
+        "click",
+        "updates",
+        "podcast",
+        "you",
+        "enjoy"
+      ],
+      "a": "If you enjoy this podcast channel, click the subscribe button for weekly updates.",
+      "altAnswers": [
+        "Click the subscribe button for weekly updates if you enjoy this podcast channel."
+      ],
+      "exp": "Mệnh đề chính dùng câu mệnh lệnh trực tiếp ('click...') để kêu gọi hành động trên nền tảng truyền thông.",
+      "trans": "Nếu bạn yêu thích kênh podcast này, hãy nhấn nút đăng ký để nhận các bản cập nhật hằng tuần.",
+      "tip": "Động từ 'subscribe' nhấn âm hai /səbˈskraɪb/."
+    },
+    {
+      "id": "c1_order_0025",
+      "type": "order",
+      "tag": "cond_1",
+      "subskill": "passive_type1",
+      "context": "entertainment",
+      "difficulty": "hard",
+      "source": "manual",
+      "tokens": [
+        "properly",
+        "protected",
+        "personal",
+        "if",
+        "accounts",
+        "hackers",
+        "aren't",
+        "will",
+        "steal",
+        "photos",
+        "user"
+      ],
+      "a": "If user accounts aren't protected properly, hackers will steal personal photos.",
+      "altAnswers": [
+        "Hackers will steal personal photos if user accounts aren't protected properly."
+      ],
+      "exp": "Mệnh đề If chia Hiện tại đơn ở thể bị động số nhiều ('aren't protected') theo chủ ngữ 'user accounts'.",
+      "trans": "Nếu các tài khoản người dùng không được bảo vệ đúng cách, tin tặc sẽ đánh cắp ảnh cá nhân.",
+      "tip": "Trạng từ 'properly' (/ˈprɒp.ər.li/) đứng sau phân từ hai để bổ nghĩa cho cách thức hành động."
+    }
+  ]
 }
