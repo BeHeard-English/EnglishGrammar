@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Be Heard | Shared Theme Core (Light & Dark Tokens + 60fps View Transitions)
+   Loaded before page-specific stylesheets (style.css / studio.css).
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Brand & primary actions */
+  --primary: #031383;
+  --primary-light: #1a2a9e;
+  --primary-soft: #eef2ff;
+  --hero-bg: linear-gradient(135deg, #031383 0%, #1a2a9e 100%);
+
+  /* Sunny Gold CTA */
+  --accent: #FFD700;
+  --accent-hover: #ffc400;
+  --accent-shadow: #b28900;
+  --accent-ink: #031383;
+
+  /* Neutral canvas & surfaces */
+  --bg: #f0f7ff;
+  --bg-dot: #cdd8e6;
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-subtle: #f8fbff;
+  --surface-hover: #eef2ff;
+
+  /* Scrollbars */
+  --scroll-track: #f0f7ff;
+  --scroll-thumb: rgba(3, 19, 131, 0.24);
+  --scroll-thumb-hover: rgba(3, 19, 131, 0.44);
+  --scroll-thumb-active: #031383;
+
+  /* Text hierarchy */
+  --text-main: #031383;
+  --text-body: #1e293b;
+  --text-muted: #4b5d78;
+
+  /* Borders */
+  --border: #cbd5e1;
+  --border-soft: #dbe4f0;
+
+  /* Semantic feedback */
+  --success: #15803d;
+  --success-bg: #ecfdf5;
+  --success-border: #86efac;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --error: #b91c1c;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --primary: #7aa2ff;
+  --primary-light: #93b4ff;
+  --primary-soft: rgba(99, 132, 255, 0.16);
+  --hero-bg: linear-gradient(135deg, #0b1648 0%, #152672 100%);
+
+  --accent: #FFD700;
+  --accent-hover: #ffe033;
+  --accent-shadow: #9a7400;
+  --accent-ink: #0b1236;
+
+  --bg: #070c1f;
+  --bg-dot: rgba(148, 163, 214, 0.14);
+  --card: #0f1733;
+  --surface: #0f1733;
+  --surface-subtle: #141f42;
+  --surface-hover: #1b2956;
+
+  /* Scrollbars */
+  --scroll-track: #070c1f;
+  --scroll-thumb: rgba(122, 162, 255, 0.28);
+  --scroll-thumb-hover: rgba(122, 162, 255, 0.48);
+  --scroll-thumb-active: #7aa2ff;
+
+  --text-main: #dbeafe;
+  --text-body: #dce4f9;
+  --text-muted: #a3b4de;
+
+  --border: rgba(148, 163, 214, 0.28);
+  --border-soft: rgba(148, 163, 214, 0.18);
+
+  --success: #4ade80;
+  --success-bg: rgba(34, 197, 94, 0.14);
+  --success-border: rgba(74, 222, 128, 0.42);
+  --warn: #fbbf24;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(251, 191, 36, 0.44);
+  --error: #f87171;
+  --error-bg: rgba(239, 68, 68, 0.14);
+  --error-border: rgba(248, 113, 113, 0.45);
+}
+
+/* ==================== THEME VIEW TRANSITION & FALLBACK ==================== */
+
+::view-transition-group(root) {
+  animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+  will-change: clip-path;
+}
+
+/* Freeze non-VT CSS transitions during theme snapshot/wipe */
+html.is-vt-theme,
+html.is-vt-theme *,
+html.is-vt-theme *::before,
+html.is-vt-theme *::after {
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+
+/* Pure-GPU opacity veil fallback (unsupported browsers & low-power devices) */
+.theme-fade-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0.72;
+  will-change: opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-fade-veil {
+    display: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== SHARED CANVAS, FOCUS & SCROLLBARS ==================== */
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dot) 1.7px, transparent 1.7px);
+  background-size: 28px 28px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent-hover);
+  outline-offset: 2px;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+html::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--scroll-track);
+  background-clip: padding-box;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+html::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-active);
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html::-webkit-scrollbar-corner {
+  background: var(--scroll-track);
+}
+
+.modal-body::-webkit-scrollbar,
+.table-scroll::-webkit-scrollbar,
+.sidebar-topic-list::-webkit-scrollbar,
+.st-modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track,
+.table-scroll::-webkit-scrollbar-track,
+.sidebar-topic-list::-webkit-scrollbar-track,
+.st-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-body::-webkit-scrollbar-thumb,
+.table-scroll::-webkit-scrollbar-thumb,
+.sidebar-topic-list::-webkit-scrollbar-thumb,
+.st-modal-body::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover,
+.table-scroll::-webkit-scrollbar-thumb:hover,
+.sidebar-topic-list::-webkit-scrollbar-thumb:hover,
+.st-modal-body::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+.modal-body::-webkit-scrollbar-thumb:active,
+.table-scroll::-webkit-scrollbar-thumb:active,
+.sidebar-topic-list::-webkit-scrollbar-thumb:active,
+.st-modal-body::-webkit-scrollbar-thumb:active {
+  background-color: var(--scroll-thumb-active);
+}
+
+.modal-body::-webkit-scrollbar-button,
+.table-scroll::-webkit-scrollbar-button,
+.sidebar-topic-list::-webkit-scrollbar-button,
+.st-modal-body::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.modal-body::-webkit-scrollbar-corner,
+.table-scroll::-webkit-scrollbar-corner,
+.sidebar-topic-list::-webkit-scrollbar-corner,
+.st-modal-body::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Guarded so Chromium 121+ does not disable ::-webkit-scrollbar* styling */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  .modal-body,
+  .table-scroll,
+  .sidebar-topic-list,
+  .st-modal-body {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
+}

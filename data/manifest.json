@@ -1,9 +1,7 @@
 {
   "schemaVersion": 2,
   "version": "3.4.0",
-  "updatedAt": "2026-12-09",
-  "phase1Target": 50,
-  "targetPerMode": 500,
+  "updatedAt": "2026-12-14",
   "totalQuestions": 40000,
   "coreQuestions": 280,
   "modes": [
@@ -119,10 +117,10 @@
       "category": "tenses",
       "level": "A1",
       "prefix": "ps",
+      "icon": "repeat",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -169,8 +167,6 @@
           "file": "data/topics/present_simple/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -235,8 +231,6 @@
           "file": "data/topics/present_simple/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -301,8 +295,6 @@
           "file": "data/topics/present_simple/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -359,8 +351,6 @@
           "file": "data/topics/present_simple/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -422,10 +412,10 @@
       "category": "tenses",
       "level": "A1",
       "prefix": "pas",
+      "icon": "history",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -472,8 +462,6 @@
           "file": "data/topics/past_simple/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -538,8 +526,6 @@
           "file": "data/topics/past_simple/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -606,8 +592,6 @@
           "file": "data/topics/past_simple/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -664,8 +648,6 @@
           "file": "data/topics/past_simple/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -727,10 +709,10 @@
       "category": "tenses",
       "level": "A1-A2",
       "prefix": "fs",
+      "icon": "calendar-plus",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -776,8 +758,6 @@
           "file": "data/topics/future_simple/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -841,8 +821,6 @@
           "file": "data/topics/future_simple/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -907,8 +885,6 @@
           "file": "data/topics/future_simple/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -964,8 +940,6 @@
           "file": "data/topics/future_simple/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1026,10 +1000,10 @@
       "category": "tenses",
       "level": "A1",
       "prefix": "pc",
+      "icon": "activity",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -1072,8 +1046,6 @@
           "file": "data/topics/present_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1135,8 +1107,6 @@
           "file": "data/topics/present_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1197,8 +1167,6 @@
           "file": "data/topics/present_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1251,8 +1219,6 @@
           "file": "data/topics/present_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1310,10 +1276,10 @@
       "category": "tenses",
       "level": "A2",
       "prefix": "pac",
+      "icon": "rewind",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -1358,8 +1324,6 @@
           "file": "data/topics/past_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1412,8 +1376,6 @@
           "file": "data/topics/past_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1466,8 +1428,6 @@
           "file": "data/topics/past_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1521,8 +1481,6 @@
           "file": "data/topics/past_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1581,10 +1539,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "fc",
+      "icon": "fast-forward",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -1627,8 +1585,6 @@
           "file": "data/topics/future_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1680,8 +1636,6 @@
           "file": "data/topics/future_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1733,8 +1687,6 @@
           "file": "data/topics/future_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1787,8 +1739,6 @@
           "file": "data/topics/future_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1846,10 +1796,10 @@
       "category": "tenses",
       "level": "A2",
       "prefix": "pp",
+      "icon": "check-check",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -1902,8 +1852,6 @@
           "file": "data/topics/present_perf/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -1973,8 +1921,6 @@
           "file": "data/topics/present_perf/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2044,8 +1990,6 @@
           "file": "data/topics/present_perf/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2108,8 +2052,6 @@
           "file": "data/topics/present_perf/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2177,10 +2119,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "pap",
+      "icon": "skip-back",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -2231,8 +2173,6 @@
           "file": "data/topics/past_perf/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2300,8 +2240,6 @@
           "file": "data/topics/past_perf/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2371,8 +2309,6 @@
           "file": "data/topics/past_perf/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2432,8 +2368,6 @@
           "file": "data/topics/past_perf/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2498,10 +2432,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "fp",
+      "icon": "flag",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -2552,8 +2486,6 @@
           "file": "data/topics/future_perf/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2605,8 +2537,6 @@
           "file": "data/topics/future_perf/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2658,8 +2588,6 @@
           "file": "data/topics/future_perf/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2711,8 +2639,6 @@
           "file": "data/topics/future_perf/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2770,10 +2696,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "ppc",
+      "icon": "hourglass",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -2819,8 +2745,6 @@
           "file": "data/topics/present_perf_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2875,8 +2799,6 @@
           "file": "data/topics/present_perf_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2930,8 +2852,6 @@
           "file": "data/topics/present_perf_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -2986,8 +2906,6 @@
           "file": "data/topics/present_perf_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3045,10 +2963,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "papc",
+      "icon": "timer-reset",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -3096,8 +3014,6 @@
           "file": "data/topics/past_perf_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3150,8 +3066,6 @@
           "file": "data/topics/past_perf_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3202,8 +3116,6 @@
           "file": "data/topics/past_perf_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3257,8 +3169,6 @@
           "file": "data/topics/past_perf_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3317,10 +3227,10 @@
       "category": "tenses",
       "level": "B1",
       "prefix": "fpc",
+      "icon": "calendar-clock",
+      "status": "published",
       "count": 2000,
       "coreCount": 0,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -3362,8 +3272,6 @@
           "file": "data/topics/future_perf_cont/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3415,8 +3323,6 @@
           "file": "data/topics/future_perf_cont/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3468,8 +3374,6 @@
           "file": "data/topics/future_perf_cont/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3521,8 +3425,6 @@
           "file": "data/topics/future_perf_cont/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3573,16 +3475,304 @@
       }
     },
     {
+      "id": "cond_1",
+      "name": "Conditional Type 1",
+      "nameVi": "Câu điều kiện loại 1",
+      "category": "clauses",
+      "level": "A2",
+      "prefix": "c1",
+      "icon": "git-branch",
+      "status": "draft",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_1/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_1/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_1/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_1/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cond_2",
+      "name": "Conditional Type 2",
+      "nameVi": "Câu điều kiện loại 2",
+      "category": "clauses",
+      "level": "A2-B1",
+      "prefix": "c2",
+      "icon": "sparkles",
+      "status": "draft",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_2/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_2/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_2/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_2/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
       "id": "cond_3",
       "name": "Conditional Type 3",
       "nameVi": "Câu điều kiện loại 3",
       "category": "clauses",
       "level": "B1",
       "prefix": "c3",
+      "icon": "git-branch",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -3629,8 +3819,6 @@
           "file": "data/topics/cond_3/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3692,8 +3880,6 @@
           "file": "data/topics/cond_3/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3754,8 +3940,6 @@
           "file": "data/topics/cond_3/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3809,8 +3993,6 @@
           "file": "data/topics/cond_3/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3863,16 +4045,160 @@
       }
     },
     {
+      "id": "cond_mixed",
+      "name": "Mixed Conditionals",
+      "nameVi": "Câu điều kiện hỗn hợp",
+      "category": "clauses",
+      "level": "B1",
+      "prefix": "cm",
+      "icon": "shuffle",
+      "status": "draft",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_mixed/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_mixed/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_mixed/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_mixed/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
       "id": "wish",
       "name": "Wish Sentences",
       "nameVi": "Câu ước với Wish",
       "category": "clauses",
       "level": "A2-B1",
       "prefix": "wsh",
+      "icon": "star",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -3916,8 +4242,6 @@
           "file": "data/topics/wish/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -3979,8 +4303,6 @@
           "file": "data/topics/wish/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4042,8 +4364,6 @@
           "file": "data/topics/wish/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4097,8 +4417,6 @@
           "file": "data/topics/wish/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4157,10 +4475,10 @@
       "category": "structures",
       "level": "A2-B1",
       "prefix": "pasv",
+      "icon": "repeat-2",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -4207,8 +4525,6 @@
           "file": "data/topics/passive/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4273,8 +4589,6 @@
           "file": "data/topics/passive/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4338,8 +4652,6 @@
           "file": "data/topics/passive/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4396,8 +4708,6 @@
           "file": "data/topics/passive/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4459,10 +4769,10 @@
       "category": "structures",
       "level": "A1-A2",
       "prefix": "mod",
+      "icon": "key-round",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -4517,8 +4827,6 @@
           "file": "data/topics/modal_verbs/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4586,8 +4894,6 @@
           "file": "data/topics/modal_verbs/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4660,8 +4966,6 @@
           "file": "data/topics/modal_verbs/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4722,8 +5026,6 @@
           "file": "data/topics/modal_verbs/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4790,10 +5092,10 @@
       "category": "modifiers",
       "level": "A1-A2",
       "prefix": "cmp",
+      "icon": "scale",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -4837,8 +5139,6 @@
           "file": "data/topics/comp_adj/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4899,8 +5199,6 @@
           "file": "data/topics/comp_adj/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -4962,8 +5260,6 @@
           "file": "data/topics/comp_adj/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5016,8 +5312,6 @@
           "file": "data/topics/comp_adj/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5076,10 +5370,10 @@
       "category": "modifiers",
       "level": "A1-A2",
       "prefix": "sup",
+      "icon": "crown",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -5125,8 +5419,6 @@
           "file": "data/topics/sup_adj/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5189,8 +5481,6 @@
           "file": "data/topics/sup_adj/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5253,8 +5543,6 @@
           "file": "data/topics/sup_adj/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5310,8 +5598,6 @@
           "file": "data/topics/sup_adj/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5372,10 +5658,10 @@
       "category": "modifiers",
       "level": "A1",
       "prefix": "pos",
+      "icon": "bookmark",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -5422,8 +5708,6 @@
           "file": "data/topics/possessive/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5487,8 +5771,6 @@
           "file": "data/topics/possessive/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5551,8 +5833,6 @@
           "file": "data/topics/possessive/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5609,8 +5889,6 @@
           "file": "data/topics/possessive/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5672,10 +5950,10 @@
       "category": "vocabulary",
       "level": "A2-B1",
       "prefix": "wt",
+      "icon": "shapes",
+      "status": "published",
       "count": 2000,
       "coreCount": 20,
-      "phase1Target": 200,
-      "targetCount": 2000,
       "difficulties": {
         "easy": 900,
         "medium": 800,
@@ -5724,8 +6002,6 @@
           "file": "data/topics/word_type/mc.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5789,8 +6065,6 @@
           "file": "data/topics/word_type/order.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5855,8 +6129,6 @@
           "file": "data/topics/word_type/fill.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,
@@ -5911,8 +6183,6 @@
           "file": "data/topics/word_type/error.json",
           "available": true,
           "count": 500,
-          "phase1Target": 50,
-          "targetCount": 500,
           "difficulties": {
             "easy": 225,
             "medium": 200,

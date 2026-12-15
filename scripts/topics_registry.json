@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 2,
+  "manifestVersion": "3.4.0",
+  "modes": [
+    {
+      "id": "mc",
+      "name": "Multiple Choice",
+      "nameVi": "Trắc nghiệm",
+      "description": "Choose the single best American English option for the blank."
+    },
+    {
+      "id": "order",
+      "name": "Sentence Order",
+      "nameVi": "Sắp xếp câu",
+      "description": "Arrange single-word tokens into a natural American English sentence."
+    },
+    {
+      "id": "fill",
+      "name": "Fill in the Blank",
+      "nameVi": "Điền vào chỗ trống",
+      "description": "Type the correct form using the provided cue."
+    },
+    {
+      "id": "error",
+      "name": "Error Identification",
+      "nameVi": "Tìm và sửa lỗi sai",
+      "description": "Spot the single erroneous slot [A]–[D] and learn the fix."
+    }
+  ],
+  "categories": [
+    {
+      "id": "tenses",
+      "name": "Verb Tenses",
+      "nameVi": "Các thì động từ"
+    },
+    {
+      "id": "clauses",
+      "name": "Conditionals & Wishes",
+      "nameVi": "Câu điều kiện & Câu ước"
+    },
+    {
+      "id": "structures",
+      "name": "Core Structures",
+      "nameVi": "Cấu trúc trọng tâm"
+    },
+    {
+      "id": "modifiers",
+      "name": "Comparisons & Possessives",
+      "nameVi": "So sánh & Sở hữu"
+    },
+    {
+      "id": "vocabulary",
+      "name": "Word Forms",
+      "nameVi": "Từ loại"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "daily_life",
+      "name": "Daily Life & Routines",
+      "nameVi": "Đời sống hằng ngày"
+    },
+    {
+      "id": "family_friends",
+      "name": "Family & Friends",
+      "nameVi": "Gia đình & Bạn bè"
+    },
+    {
+      "id": "food_cafe",
+      "name": "Food & Coffee Shops",
+      "nameVi": "Ẩm thực & Quán cà phê"
+    },
+    {
+      "id": "work_online",
+      "name": "Work & Online Meetings",
+      "nameVi": "Công việc & Họp online"
+    },
+    {
+      "id": "study_campus",
+      "name": "Study & Campus",
+      "nameVi": "Học tập & Giảng đường"
+    },
+    {
+      "id": "travel_airport",
+      "name": "Travel & Airports",
+      "nameVi": "Du lịch & Sân bay"
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping & Errands",
+      "nameVi": "Mua sắm & Giao dịch"
+    },
+    {
+      "id": "health_sports",
+      "name": "Health & Sports",
+      "nameVi": "Sức khỏe & Thể thao"
+    },
+    {
+      "id": "weather_weekend",
+      "name": "Weather & Weekends",
+      "nameVi": "Thời tiết & Cuối tuần"
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment & Media",
+      "nameVi": "Giải trí & Truyền thông"
+    }
+  ],
+  "topics": [
+    {
+      "id": "present_simple",
+      "name": "Present Simple",
+      "nameVi": "Hiện tại đơn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "ps",
+      "icon": "repeat",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "past_simple",
+      "name": "Past Simple",
+      "nameVi": "Quá khứ đơn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "pas",
+      "icon": "history",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "future_simple",
+      "name": "Future Simple",
+      "nameVi": "Tương lai đơn",
+      "category": "tenses",
+      "level": "A1-A2",
+      "prefix": "fs",
+      "icon": "calendar-plus",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "present_cont",
+      "name": "Present Continuous",
+      "nameVi": "Hiện tại tiếp diễn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "pc",
+      "icon": "activity",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "past_cont",
+      "name": "Past Continuous",
+      "nameVi": "Quá khứ tiếp diễn",
+      "category": "tenses",
+      "level": "A2",
+      "prefix": "pac",
+      "icon": "rewind",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "future_cont",
+      "name": "Future Continuous",
+      "nameVi": "Tương lai tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fc",
+      "icon": "fast-forward",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "present_perf",
+      "name": "Present Perfect",
+      "nameVi": "Hiện tại hoàn thành",
+      "category": "tenses",
+      "level": "A2",
+      "prefix": "pp",
+      "icon": "check-check",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "past_perf",
+      "name": "Past Perfect",
+      "nameVi": "Quá khứ hoàn thành",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "pap",
+      "icon": "skip-back",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "future_perf",
+      "name": "Future Perfect",
+      "nameVi": "Tương lai hoàn thành",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fp",
+      "icon": "flag",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "present_perf_cont",
+      "name": "Present Perfect Continuous",
+      "nameVi": "Hiện tại hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "ppc",
+      "icon": "hourglass",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "past_perf_cont",
+      "name": "Past Perfect Continuous",
+      "nameVi": "Quá khứ hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "papc",
+      "icon": "timer-reset",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "future_perf_cont",
+      "name": "Future Perfect Continuous",
+      "nameVi": "Tương lai hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fpc",
+      "icon": "calendar-clock",
+      "status": "published",
+      "legacy": false
+    },
+    {
+      "id": "cond_1",
+      "name": "Conditional Type 1",
+      "nameVi": "Câu điều kiện loại 1",
+      "category": "clauses",
+      "level": "A2",
+      "prefix": "c1",
+      "icon": "git-branch",
+      "status": "draft",
+      "legacy": false
+    },
+    {
+      "id": "cond_2",
+      "name": "Conditional Type 2",
+      "nameVi": "Câu điều kiện loại 2",
+      "category": "clauses",
+      "level": "A2-B1",
+      "prefix": "c2",
+      "icon": "sparkles",
+      "status": "draft",
+      "legacy": false
+    },
+    {
+      "id": "cond_3",
+      "name": "Conditional Type 3",
+      "nameVi": "Câu điều kiện loại 3",
+      "category": "clauses",
+      "level": "B1",
+      "prefix": "c3",
+      "icon": "git-branch",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "cond_mixed",
+      "name": "Mixed Conditionals",
+      "nameVi": "Câu điều kiện hỗn hợp",
+      "category": "clauses",
+      "level": "B1",
+      "prefix": "cm",
+      "icon": "shuffle",
+      "status": "draft",
+      "legacy": false
+    },
+    {
+      "id": "wish",
+      "name": "Wish Sentences",
+      "nameVi": "Câu ước với Wish",
+      "category": "clauses",
+      "level": "A2-B1",
+      "prefix": "wsh",
+      "icon": "star",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "passive",
+      "name": "Passive Voice",
+      "nameVi": "Câu bị động",
+      "category": "structures",
+      "level": "A2-B1",
+      "prefix": "pasv",
+      "icon": "repeat-2",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "modal_verbs",
+      "name": "Modal Verbs",
+      "nameVi": "Động từ khuyết thiếu",
+      "category": "structures",
+      "level": "A1-A2",
+      "prefix": "mod",
+      "icon": "key-round",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "comp_adj",
+      "name": "Comparative Adjectives",
+      "nameVi": "So sánh hơn",
+      "category": "modifiers",
+      "level": "A1-A2",
+      "prefix": "cmp",
+      "icon": "scale",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "sup_adj",
+      "name": "Superlative Adjectives",
+      "nameVi": "So sánh nhất",
+      "category": "modifiers",
+      "level": "A1-A2",
+      "prefix": "sup",
+      "icon": "crown",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "possessive",
+      "name": "Possessive Case",
+      "nameVi": "Sở hữu cách & Đại từ sở hữu",
+      "category": "modifiers",
+      "level": "A1",
+      "prefix": "pos",
+      "icon": "bookmark",
+      "status": "published",
+      "legacy": true
+    },
+    {
+      "id": "word_type",
+      "name": "Word Type",
+      "nameVi": "Từ loại",
+      "category": "vocabulary",
+      "level": "A2-B1",
+      "prefix": "wt",
+      "icon": "shapes",
+      "status": "published",
+      "legacy": true
+    }
+  ]
+}

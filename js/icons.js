@@ -165,7 +165,10 @@ export const TOPIC_ICON_MAP = Object.freeze({
   present_perf_cont: 'hourglass',
   past_perf_cont: 'timer-reset',
   future_perf_cont: 'calendar-clock',
+  cond_1: 'git-branch',
+  cond_2: 'sparkles',
   cond_3: 'git-branch',
+  cond_mixed: 'shuffle',
   wish: 'star',
   passive: 'repeat-2',
   modal_verbs: 'key-round',
@@ -174,6 +177,41 @@ export const TOPIC_ICON_MAP = Object.freeze({
   possessive: 'bookmark',
   word_type: 'shapes',
 });
+
+export const AVAILABLE_TOPIC_ICONS = Object.freeze([
+  'book-open',
+  'repeat',
+  'repeat-2',
+  'history',
+  'calendar-plus',
+  'calendar-clock',
+  'activity',
+  'rewind',
+  'fast-forward',
+  'check-check',
+  'skip-back',
+  'flag',
+  'hourglass',
+  'timer-reset',
+  'git-branch',
+  'sparkles',
+  'shuffle',
+  'star',
+  'key-round',
+  'scale',
+  'crown',
+  'bookmark',
+  'shapes',
+  'layers',
+  'compass',
+  'target',
+  'zap',
+  'lightbulb',
+  'flame',
+  'award',
+  'message-circle',
+  'clock',
+]);
 
 export const CATEGORY_ICON_MAP = Object.freeze({
   tenses: 'clock',
@@ -222,7 +260,12 @@ export function modeIcon(modeId, options = {}) {
  * Always maps semantically by topic ID (never renders raw emoji strings).
  */
 export function topicIcon(topicId, options = {}) {
-  return icon(TOPIC_ICON_MAP[topicId] || 'book-open', options);
+  const { iconName, ...rest } = options || {};
+  const resolved =
+    iconName && ICON_PATHS[iconName]
+      ? iconName
+      : TOPIC_ICON_MAP[topicId] || 'book-open';
+  return icon(resolved, rest);
 }
 
 /**

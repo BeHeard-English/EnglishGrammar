@@ -24,224 +24,43 @@ from pathlib import Path
 from typing import Any
 
 # ---------------------------------------------------------------------------
-# Configured Metadata (aligned with scripts/validate_db.py & docs/AUTHORING_GUIDE.md)
+# Configured Metadata loaded from scripts/topics_registry.json
 # ---------------------------------------------------------------------------
 
-SCHEMA_VERSION = 2
-MANIFEST_VERSION = "3.4.0"
-PHASE1_TARGET_PER_MODE = 50
-TARGET_PER_MODE = 500
+REGISTRY_PATH = Path(__file__).resolve().parent / "topics_registry.json"
 
-MODES_META: list[dict[str, str]] = [
-    {
-        "id": "mc",
-        "name": "Multiple Choice",
-        "nameVi": "Trắc nghiệm",
-        "description": "Choose the single best American English option for the blank.",
-    },
-    {
-        "id": "order",
-        "name": "Sentence Order",
-        "nameVi": "Sắp xếp câu",
-        "description": "Arrange single-word tokens into a natural American English sentence.",
-    },
-    {
-        "id": "fill",
-        "name": "Fill in the Blank",
-        "nameVi": "Điền vào chỗ trống",
-        "description": "Type the correct form using the provided cue.",
-    },
-    {
-        "id": "error",
-        "name": "Error Identification",
-        "nameVi": "Tìm và sửa lỗi sai",
-        "description": "Spot the single erroneous slot [A]–[D] and learn the fix.",
-    },
-]
 
-CATEGORIES_META: list[dict[str, str]] = [
-    {"id": "tenses", "name": "Verb Tenses", "nameVi": "Các thì động từ"},
-    {"id": "clauses", "name": "Conditionals & Wishes", "nameVi": "Câu điều kiện & Câu ước"},
-    {"id": "structures", "name": "Core Structures", "nameVi": "Cấu trúc trọng tâm"},
-    {"id": "modifiers", "name": "Comparisons & Possessives", "nameVi": "So sánh & Sở hữu"},
-    {"id": "vocabulary", "name": "Word Forms", "nameVi": "Từ loại"},
-]
+def load_registry(registry_path: Path = REGISTRY_PATH) -> dict[str, Any]:
+    if not registry_path.is_file():
+        raise FileNotFoundError(f"Missing topics registry: {registry_path}")
+    reg = json.loads(registry_path.read_text(encoding="utf-8"))
+    if not isinstance(reg, dict) or not isinstance(reg.get("topics"), list):
+        raise ValueError(f"Invalid topics registry format in {registry_path}")
+    seen_ids: set[str] = set()
+    seen_prefixes: set[str] = set()
+    for t in reg["topics"]:
+        tid = t.get("id")
+        pref = t.get("prefix")
+        if not isinstance(tid, str) or not tid:
+            raise ValueError(f"Invalid topic id in registry: {t!r}")
+        if not isinstance(pref, str) or not pref:
+            raise ValueError(f"Invalid topic prefix in registry for {tid!r}")
+        if tid in seen_ids:
+            raise ValueError(f"Duplicate topic id in registry: {tid!r}")
+        if pref in seen_prefixes:
+            raise ValueError(f"Duplicate topic prefix in registry: {pref!r}")
+        seen_ids.add(tid)
+        seen_prefixes.add(pref)
+    return reg
 
-CONTEXTS_META: list[dict[str, str]] = [
-    {"id": "daily_life", "name": "Daily Life & Routines", "nameVi": "Đời sống hằng ngày"},
-    {"id": "family_friends", "name": "Family & Friends", "nameVi": "Gia đình & Bạn bè"},
-    {"id": "food_cafe", "name": "Food & Coffee Shops", "nameVi": "Ẩm thực & Quán cà phê"},
-    {"id": "work_online", "name": "Work & Online Meetings", "nameVi": "Công việc & Họp online"},
-    {"id": "study_campus", "name": "Study & Campus", "nameVi": "Học tập & Giảng đường"},
-    {"id": "travel_airport", "name": "Travel & Airports", "nameVi": "Du lịch & Sân bay"},
-    {"id": "shopping", "name": "Shopping & Errands", "nameVi": "Mua sắm & Giao dịch"},
-    {"id": "health_sports", "name": "Health & Sports", "nameVi": "Sức khỏe & Thể thao"},
-    {"id": "weather_weekend", "name": "Weather & Weekends", "nameVi": "Thời tiết & Cuối tuần"},
-    {"id": "entertainment", "name": "Entertainment & Media", "nameVi": "Giải trí & Truyền thông"},
-]
 
-TOPICS_META: list[dict[str, str]] = [
-    {
-        "id": "present_simple",
-        "name": "Present Simple",
-        "nameVi": "Hiện tại đơn",
-        "category": "tenses",
-        "level": "A1",
-        "prefix": "ps",
-    },
-    {
-        "id": "past_simple",
-        "name": "Past Simple",
-        "nameVi": "Quá khứ đơn",
-        "category": "tenses",
-        "level": "A1",
-        "prefix": "pas",
-    },
-    {
-        "id": "future_simple",
-        "name": "Future Simple",
-        "nameVi": "Tương lai đơn",
-        "category": "tenses",
-        "level": "A1-A2",
-        "prefix": "fs",
-    },
-    {
-        "id": "present_cont",
-        "name": "Present Continuous",
-        "nameVi": "Hiện tại tiếp diễn",
-        "category": "tenses",
-        "level": "A1",
-        "prefix": "pc",
-    },
-    {
-        "id": "past_cont",
-        "name": "Past Continuous",
-        "nameVi": "Quá khứ tiếp diễn",
-        "category": "tenses",
-        "level": "A2",
-        "prefix": "pac",
-    },
-    {
-        "id": "future_cont",
-        "name": "Future Continuous",
-        "nameVi": "Tương lai tiếp diễn",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "fc",
-    },
-    {
-        "id": "present_perf",
-        "name": "Present Perfect",
-        "nameVi": "Hiện tại hoàn thành",
-        "category": "tenses",
-        "level": "A2",
-        "prefix": "pp",
-    },
-    {
-        "id": "past_perf",
-        "name": "Past Perfect",
-        "nameVi": "Quá khứ hoàn thành",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "pap",
-    },
-    {
-        "id": "future_perf",
-        "name": "Future Perfect",
-        "nameVi": "Tương lai hoàn thành",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "fp",
-    },
-    {
-        "id": "present_perf_cont",
-        "name": "Present Perfect Continuous",
-        "nameVi": "Hiện tại hoàn thành tiếp diễn",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "ppc",
-    },
-    {
-        "id": "past_perf_cont",
-        "name": "Past Perfect Continuous",
-        "nameVi": "Quá khứ hoàn thành tiếp diễn",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "papc",
-    },
-    {
-        "id": "future_perf_cont",
-        "name": "Future Perfect Continuous",
-        "nameVi": "Tương lai hoàn thành tiếp diễn",
-        "category": "tenses",
-        "level": "B1",
-        "prefix": "fpc",
-    },
-    {
-        "id": "cond_3",
-        "name": "Conditional Type 3",
-        "nameVi": "Câu điều kiện loại 3",
-        "category": "clauses",
-        "level": "B1",
-        "prefix": "c3",
-    },
-    {
-        "id": "wish",
-        "name": "Wish Sentences",
-        "nameVi": "Câu ước với Wish",
-        "category": "clauses",
-        "level": "A2-B1",
-        "prefix": "wsh",
-    },
-    {
-        "id": "passive",
-        "name": "Passive Voice",
-        "nameVi": "Câu bị động",
-        "category": "structures",
-        "level": "A2-B1",
-        "prefix": "pasv",
-    },
-    {
-        "id": "modal_verbs",
-        "name": "Modal Verbs",
-        "nameVi": "Động từ khuyết thiếu",
-        "category": "structures",
-        "level": "A1-A2",
-        "prefix": "mod",
-    },
-    {
-        "id": "comp_adj",
-        "name": "Comparative Adjectives",
-        "nameVi": "So sánh hơn",
-        "category": "modifiers",
-        "level": "A1-A2",
-        "prefix": "cmp",
-    },
-    {
-        "id": "sup_adj",
-        "name": "Superlative Adjectives",
-        "nameVi": "So sánh nhất",
-        "category": "modifiers",
-        "level": "A1-A2",
-        "prefix": "sup",
-    },
-    {
-        "id": "possessive",
-        "name": "Possessive Case",
-        "nameVi": "Sở hữu cách & Đại từ sở hữu",
-        "category": "modifiers",
-        "level": "A1",
-        "prefix": "pos",
-    },
-    {
-        "id": "word_type",
-        "name": "Word Type",
-        "nameVi": "Từ loại",
-        "category": "vocabulary",
-        "level": "A2-B1",
-        "prefix": "wt",
-    },
-]
+_REGISTRY = load_registry()
+SCHEMA_VERSION = int(_REGISTRY.get("schemaVersion", 2))
+MANIFEST_VERSION = str(_REGISTRY.get("manifestVersion", "3.4.0"))
+MODES_META: list[dict[str, str]] = list(_REGISTRY["modes"])
+CATEGORIES_META: list[dict[str, str]] = list(_REGISTRY["categories"])
+CONTEXTS_META: list[dict[str, str]] = list(_REGISTRY["contexts"])
+TOPICS_META: list[dict[str, Any]] = list(_REGISTRY["topics"])
 
 DIFFICULTY_ORDER = ("easy", "medium", "hard")
 CONTEXT_IDS = [c["id"] for c in CONTEXTS_META]
@@ -298,8 +117,6 @@ def build_manifest(
                     "file": rel_path,
                     "available": False,
                     "count": 0,
-                    "phase1Target": PHASE1_TARGET_PER_MODE,
-                    "targetCount": TARGET_PER_MODE,
                     "difficulties": ordered_counts(Counter(), DIFFICULTY_ORDER),
                     "contexts": {},
                     "subskills": [],
@@ -385,10 +202,8 @@ def build_manifest(
 
             modes_out[mid] = {
                 "file": rel_path,
-                "available": True,
+                "available": cnt > 0,
                 "count": cnt,
-                "phase1Target": PHASE1_TARGET_PER_MODE,
-                "targetCount": TARGET_PER_MODE,
                 "difficulties": ordered_counts(mdiff, DIFFICULTY_ORDER),
                 "contexts": {k: int(mctx[k]) for k in CONTEXT_IDS if mctx.get(k, 0) > 0},
                 "subskills": sorted(msub),
@@ -415,10 +230,10 @@ def build_manifest(
                 "category": tmeta["category"],
                 "level": tmeta["level"],
                 "prefix": tmeta["prefix"],
+                "icon": tmeta.get("icon", "book-open"),
+                "status": tmeta.get("status", "published"),
                 "count": topic_total,
                 "coreCount": topic_core_total,
-                "phase1Target": PHASE1_TARGET_PER_MODE * len(MODE_IDS),
-                "targetCount": TARGET_PER_MODE * len(MODE_IDS),
                 "difficulties": ordered_counts(topic_diff, DIFFICULTY_ORDER),
                 "contexts": {k: int(topic_ctx[k]) for k in CONTEXT_IDS if topic_ctx.get(k, 0) > 0},
                 "subskills": sorted(topic_subskills),
@@ -443,8 +258,6 @@ def build_manifest(
         "schemaVersion": SCHEMA_VERSION,
         "version": MANIFEST_VERSION,
         "updatedAt": datetime.now(timezone.utc).date().isoformat(),
-        "phase1Target": PHASE1_TARGET_PER_MODE,
-        "targetPerMode": TARGET_PER_MODE,
         "totalQuestions": total_questions,
         "coreQuestions": total_core_questions,
         "modes": MODES_META,

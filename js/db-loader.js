@@ -177,7 +177,7 @@ export function createDbLoader(fetchImpl) {
       if (!topicMeta || !topicMeta.modes) continue;
       for (const mode of uniqueModes) {
         const modeMeta = topicMeta.modes[mode];
-        if (!modeMeta || modeMeta.available === false || !modeMeta.file) continue;
+        if (!modeMeta || modeMeta.available === false || Number(modeMeta.count) <= 0 || !modeMeta.file) continue;
         if (!useExpandedBank) {
           const coreCount =
             typeof modeMeta.core?.count === 'number'

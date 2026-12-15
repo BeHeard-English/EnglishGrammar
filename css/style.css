@@ -479,35 +479,7 @@
   --hud-bar-fill: linear-gradient(90deg, #4b74f5, #38bdf8, #FFD700);
 }
 
-/* ==================== THEME VIEW TRANSITION & FALLBACK ==================== */
-
-::view-transition-group(root) {
-  animation: none;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 2;
-  will-change: clip-path;
-}
-
-/* Freeze non-VT CSS transitions during theme snapshot/wipe */
-html.is-vt-theme,
-html.is-vt-theme *,
-html.is-vt-theme *::before,
-html.is-vt-theme *::after {
-  transition-duration: 0s !important;
-  transition-delay: 0s !important;
-}
+/* ==================== APP-SPECIFIC VT OVERLAY OVERRIDES ==================== */
 
 /* Pause backdrop-filter strictly on scrolling/full-screen overlays during VT wipe */
 html.is-vt-theme {
@@ -529,16 +501,6 @@ html.is-vt-theme .modal-backdrop,
 html.is-vt-theme .pause-overlay {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-/* Pure-GPU opacity veil fallback (unsupported browsers & low-power devices) */
-.theme-fade-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  pointer-events: none;
-  opacity: 0.72;
-  will-change: opacity;
 }
 
 /* Shared 60fps Micro-Interaction Keyframes */
@@ -711,109 +673,12 @@ html.is-vt-theme .pause-overlay {
   box-sizing: border-box;
 }
 
-html {
-  overflow-x: clip;
-  scroll-behavior: smooth;
-}
-
-/* ==================== THEME-SYNCED SCROLLBARS ==================== */
-
-html::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-html::-webkit-scrollbar-track {
-  background: var(--scroll-track);
-}
-
-html::-webkit-scrollbar-thumb {
-  background-color: var(--scroll-thumb);
-  border-radius: var(--r-pill);
-  border: 2px solid var(--scroll-track);
-  background-clip: padding-box;
-}
-
-html::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scroll-thumb-hover);
-}
-
-html::-webkit-scrollbar-thumb:active {
-  background-color: var(--scroll-thumb-active);
-}
-
-html::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-html::-webkit-scrollbar-corner {
-  background: var(--scroll-track);
-}
-
-.modal-body::-webkit-scrollbar,
-.table-scroll::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-.modal-body::-webkit-scrollbar-track,
-.table-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.modal-body::-webkit-scrollbar-thumb,
-.table-scroll::-webkit-scrollbar-thumb {
-  background-color: var(--scroll-thumb);
-  border-radius: var(--r-pill);
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-
-.modal-body::-webkit-scrollbar-thumb:hover,
-.table-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: var(--scroll-thumb-hover);
-}
-
-.modal-body::-webkit-scrollbar-thumb:active,
-.table-scroll::-webkit-scrollbar-thumb:active {
-  background-color: var(--scroll-thumb-active);
-}
-
-.modal-body::-webkit-scrollbar-button,
-.table-scroll::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
-}
-
-.modal-body::-webkit-scrollbar-corner,
-.table-scroll::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Guarded so Chromium 121+ does not disable ::-webkit-scrollbar* styling */
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
-  }
-
-  .modal-body,
-  .table-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) transparent;
-  }
-}
+/* Base layout styles (scrollbars, canvas pattern, and focus rings inherited from theme.css) */
 
 body {
   margin: 0;
   padding: 20px 16px 38px;
   font-family: 'Quicksand', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--bg-dot) 1.7px, transparent 1.7px);
-  background-size: 28px 28px;
   color: var(--text-body);
   line-height: 1.55;
   overflow-x: clip;
@@ -824,19 +689,6 @@ button,
 input,
 select {
   font-family: inherit;
-}
-
-input::placeholder {
-  color: var(--text-muted);
-  opacity: 1;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--accent-hover);
-  outline-offset: 2px;
 }
 
 .hidden {
@@ -1825,6 +1677,28 @@ html[data-app-installed="true"] .hdr-btn-install,
   justify-content: space-between;
   gap: 6px;
   margin-bottom: 4px;
+}
+
+.topic-card-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.draft-pill {
+  flex-shrink: 0;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 2px 6px;
+  border-radius: var(--r-xs);
+  white-space: nowrap;
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  border: 1px solid var(--warn-soft-border);
 }
 
 .level-pill {
@@ -9397,16 +9271,6 @@ body.has-sticky-bar .toast-container {
   .sticky-start-btn.is-pulse::after,
   #start-quiz-btn.is-pulse::after {
     display: none !important;
-    animation: none !important;
-  }
-
-  .theme-fade-veil {
-    display: none !important;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
     animation: none !important;
   }
 
