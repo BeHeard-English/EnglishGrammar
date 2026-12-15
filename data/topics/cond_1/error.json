@@ -1,6 +1,3509 @@
 {
-  "topic": "cond_1",
-  "mode": "error",
   "schemaVersion": 2,
-  "items": []
+  "version": "3.4.0",
+  "updatedAt": "2026-12-15",
+  "totalQuestions": 49,
+  "coreQuestions": 49,
+  "modes": [
+    {
+      "id": "mc",
+      "name": "Multiple Choice",
+      "nameVi": "Trắc nghiệm",
+      "description": "Choose the single best American English option for the blank."
+    },
+    {
+      "id": "order",
+      "name": "Sentence Order",
+      "nameVi": "Sắp xếp câu",
+      "description": "Arrange single-word tokens into a natural American English sentence."
+    },
+    {
+      "id": "fill",
+      "name": "Fill in the Blank",
+      "nameVi": "Điền vào chỗ trống",
+      "description": "Type the correct form using the provided cue."
+    },
+    {
+      "id": "error",
+      "name": "Error Identification",
+      "nameVi": "Tìm và sửa lỗi sai",
+      "description": "Spot the single erroneous slot [A]–[D] and learn the fix."
+    }
+  ],
+  "categories": [
+    {
+      "id": "tenses",
+      "name": "Verb Tenses",
+      "nameVi": "Các thì động từ"
+    },
+    {
+      "id": "clauses",
+      "name": "Conditionals & Wishes",
+      "nameVi": "Câu điều kiện & Câu ước"
+    },
+    {
+      "id": "structures",
+      "name": "Core Structures",
+      "nameVi": "Cấu trúc trọng tâm"
+    },
+    {
+      "id": "modifiers",
+      "name": "Comparisons & Possessives",
+      "nameVi": "So sánh & Sở hữu"
+    },
+    {
+      "id": "vocabulary",
+      "name": "Word Forms",
+      "nameVi": "Từ loại"
+    }
+  ],
+  "contexts": [
+    {
+      "id": "daily_life",
+      "name": "Daily Life & Routines",
+      "nameVi": "Đời sống hằng ngày"
+    },
+    {
+      "id": "family_friends",
+      "name": "Family & Friends",
+      "nameVi": "Gia đình & Bạn bè"
+    },
+    {
+      "id": "food_cafe",
+      "name": "Food & Coffee Shops",
+      "nameVi": "Ẩm thực & Quán cà phê"
+    },
+    {
+      "id": "work_online",
+      "name": "Work & Online Meetings",
+      "nameVi": "Công việc & Họp online"
+    },
+    {
+      "id": "study_campus",
+      "name": "Study & Campus",
+      "nameVi": "Học tập & Giảng đường"
+    },
+    {
+      "id": "travel_airport",
+      "name": "Travel & Airports",
+      "nameVi": "Du lịch & Sân bay"
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping & Errands",
+      "nameVi": "Mua sắm & Giao dịch"
+    },
+    {
+      "id": "health_sports",
+      "name": "Health & Sports",
+      "nameVi": "Sức khỏe & Thể thao"
+    },
+    {
+      "id": "weather_weekend",
+      "name": "Weather & Weekends",
+      "nameVi": "Thời tiết & Cuối tuần"
+    },
+    {
+      "id": "entertainment",
+      "name": "Entertainment & Media",
+      "nameVi": "Giải trí & Truyền thông"
+    }
+  ],
+  "topics": [
+    {
+      "id": "present_simple",
+      "name": "Present Simple",
+      "nameVi": "Hiện tại đơn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "ps",
+      "icon": "repeat",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/present_simple/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/present_simple/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/present_simple/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/present_simple/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "past_simple",
+      "name": "Past Simple",
+      "nameVi": "Quá khứ đơn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "pas",
+      "icon": "history",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/past_simple/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/past_simple/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/past_simple/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/past_simple/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "future_simple",
+      "name": "Future Simple",
+      "nameVi": "Tương lai đơn",
+      "category": "tenses",
+      "level": "A1-A2",
+      "prefix": "fs",
+      "icon": "calendar-plus",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/future_simple/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/future_simple/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/future_simple/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/future_simple/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "present_cont",
+      "name": "Present Continuous",
+      "nameVi": "Hiện tại tiếp diễn",
+      "category": "tenses",
+      "level": "A1",
+      "prefix": "pc",
+      "icon": "activity",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/present_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/present_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/present_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/present_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "past_cont",
+      "name": "Past Continuous",
+      "nameVi": "Quá khứ tiếp diễn",
+      "category": "tenses",
+      "level": "A2",
+      "prefix": "pac",
+      "icon": "rewind",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/past_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/past_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/past_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/past_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "future_cont",
+      "name": "Future Continuous",
+      "nameVi": "Tương lai tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fc",
+      "icon": "fast-forward",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/future_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/future_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/future_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/future_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "present_perf",
+      "name": "Present Perfect",
+      "nameVi": "Hiện tại hoàn thành",
+      "category": "tenses",
+      "level": "A2",
+      "prefix": "pp",
+      "icon": "check-check",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/present_perf/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/present_perf/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/present_perf/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/present_perf/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "past_perf",
+      "name": "Past Perfect",
+      "nameVi": "Quá khứ hoàn thành",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "pap",
+      "icon": "skip-back",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/past_perf/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/past_perf/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/past_perf/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/past_perf/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "future_perf",
+      "name": "Future Perfect",
+      "nameVi": "Tương lai hoàn thành",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fp",
+      "icon": "flag",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/future_perf/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/future_perf/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/future_perf/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/future_perf/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "present_perf_cont",
+      "name": "Present Perfect Continuous",
+      "nameVi": "Hiện tại hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "ppc",
+      "icon": "hourglass",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/present_perf_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/present_perf_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/present_perf_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/present_perf_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "past_perf_cont",
+      "name": "Past Perfect Continuous",
+      "nameVi": "Quá khứ hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "papc",
+      "icon": "timer-reset",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/past_perf_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/past_perf_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/past_perf_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/past_perf_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "future_perf_cont",
+      "name": "Future Perfect Continuous",
+      "nameVi": "Tương lai hoàn thành tiếp diễn",
+      "category": "tenses",
+      "level": "B1",
+      "prefix": "fpc",
+      "icon": "calendar-clock",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/future_perf_cont/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/future_perf_cont/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/future_perf_cont/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/future_perf_cont/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cond_1",
+      "name": "Conditional Type 1",
+      "nameVi": "Câu điều kiện loại 1",
+      "category": "clauses",
+      "level": "A2",
+      "prefix": "c1",
+      "icon": "git-branch",
+      "status": "published",
+      "count": 49,
+      "coreCount": 49,
+      "difficulties": {
+        "easy": 15,
+        "medium": 20,
+        "hard": 14
+      },
+      "contexts": {
+        "daily_life": 4,
+        "family_friends": 3,
+        "food_cafe": 4,
+        "work_online": 7,
+        "study_campus": 6,
+        "travel_airport": 5,
+        "shopping": 6,
+        "health_sports": 4,
+        "weather_weekend": 5,
+        "entertainment": 5
+      },
+      "subskills": [
+        "as_long_as",
+        "as_soon_as",
+        "even_if",
+        "future_continuous_main",
+        "future_perfect_main",
+        "if_happen_to",
+        "if_negative",
+        "if_only_for",
+        "if_present_continuous",
+        "if_present_perfect",
+        "if_present_simple",
+        "in_case",
+        "inversion_should",
+        "inversion_should_neg",
+        "main_going_to",
+        "main_imperative",
+        "main_modal",
+        "main_negative",
+        "main_will",
+        "or_else_equivalent",
+        "passive_type1",
+        "provided_that",
+        "supposing",
+        "unless_clause"
+      ],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 49
+      },
+      "miniDialogues": 0,
+      "tips": 49,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_1/mc.json",
+          "available": true,
+          "count": 49,
+          "difficulties": {
+            "easy": 15,
+            "medium": 20,
+            "hard": 14
+          },
+          "contexts": {
+            "daily_life": 4,
+            "family_friends": 3,
+            "food_cafe": 4,
+            "work_online": 7,
+            "study_campus": 6,
+            "travel_airport": 5,
+            "shopping": 6,
+            "health_sports": 4,
+            "weather_weekend": 5,
+            "entertainment": 5
+          },
+          "subskills": [
+            "as_long_as",
+            "as_soon_as",
+            "even_if",
+            "future_continuous_main",
+            "future_perfect_main",
+            "if_happen_to",
+            "if_negative",
+            "if_only_for",
+            "if_present_continuous",
+            "if_present_perfect",
+            "if_present_simple",
+            "in_case",
+            "inversion_should",
+            "inversion_should_neg",
+            "main_going_to",
+            "main_imperative",
+            "main_modal",
+            "main_negative",
+            "main_will",
+            "or_else_equivalent",
+            "passive_type1",
+            "provided_that",
+            "supposing",
+            "unless_clause"
+          ],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 49
+          },
+          "miniDialogues": 0,
+          "tips": 49,
+          "core": {
+            "count": 49,
+            "difficulties": {
+              "easy": 15,
+              "medium": 20,
+              "hard": 14
+            },
+            "contexts": {
+              "daily_life": 4,
+              "family_friends": 3,
+              "food_cafe": 4,
+              "work_online": 7,
+              "study_campus": 6,
+              "travel_airport": 5,
+              "shopping": 6,
+              "health_sports": 4,
+              "weather_weekend": 5,
+              "entertainment": 5
+            },
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_1/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_1/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_1/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cond_2",
+      "name": "Conditional Type 2",
+      "nameVi": "Câu điều kiện loại 2",
+      "category": "clauses",
+      "level": "A2-B1",
+      "prefix": "c2",
+      "icon": "sparkles",
+      "status": "draft",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_2/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_2/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_2/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_2/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cond_3",
+      "name": "Conditional Type 3",
+      "nameVi": "Câu điều kiện loại 3",
+      "category": "clauses",
+      "level": "B1",
+      "prefix": "c3",
+      "icon": "git-branch",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_3/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_3/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_3/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_3/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "cond_mixed",
+      "name": "Mixed Conditionals",
+      "nameVi": "Câu điều kiện hỗn hợp",
+      "category": "clauses",
+      "level": "B1",
+      "prefix": "cm",
+      "icon": "shuffle",
+      "status": "draft",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/cond_mixed/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/cond_mixed/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/cond_mixed/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/cond_mixed/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "wish",
+      "name": "Wish Sentences",
+      "nameVi": "Câu ước với Wish",
+      "category": "clauses",
+      "level": "A2-B1",
+      "prefix": "wsh",
+      "icon": "star",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/wish/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/wish/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/wish/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/wish/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "passive",
+      "name": "Passive Voice",
+      "nameVi": "Câu bị động",
+      "category": "structures",
+      "level": "A2-B1",
+      "prefix": "pasv",
+      "icon": "repeat-2",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/passive/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/passive/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/passive/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/passive/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "modal_verbs",
+      "name": "Modal Verbs",
+      "nameVi": "Động từ khuyết thiếu",
+      "category": "structures",
+      "level": "A1-A2",
+      "prefix": "mod",
+      "icon": "key-round",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/modal_verbs/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/modal_verbs/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/modal_verbs/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/modal_verbs/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "comp_adj",
+      "name": "Comparative Adjectives",
+      "nameVi": "So sánh hơn",
+      "category": "modifiers",
+      "level": "A1-A2",
+      "prefix": "cmp",
+      "icon": "scale",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/comp_adj/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/comp_adj/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/comp_adj/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/comp_adj/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "sup_adj",
+      "name": "Superlative Adjectives",
+      "nameVi": "So sánh nhất",
+      "category": "modifiers",
+      "level": "A1-A2",
+      "prefix": "sup",
+      "icon": "crown",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/sup_adj/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/sup_adj/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/sup_adj/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/sup_adj/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "possessive",
+      "name": "Possessive Case",
+      "nameVi": "Sở hữu cách & Đại từ sở hữu",
+      "category": "modifiers",
+      "level": "A1",
+      "prefix": "pos",
+      "icon": "bookmark",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/possessive/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/possessive/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/possessive/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/possessive/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "word_type",
+      "name": "Word Type",
+      "nameVi": "Từ loại",
+      "category": "vocabulary",
+      "level": "A2-B1",
+      "prefix": "wt",
+      "icon": "shapes",
+      "status": "published",
+      "count": 0,
+      "coreCount": 0,
+      "difficulties": {
+        "easy": 0,
+        "medium": 0,
+        "hard": 0
+      },
+      "contexts": {},
+      "subskills": [],
+      "sources": {
+        "curated": 0,
+        "authored": 0,
+        "manual": 0
+      },
+      "miniDialogues": 0,
+      "tips": 0,
+      "modes": {
+        "mc": {
+          "file": "data/topics/word_type/mc.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "order": {
+          "file": "data/topics/word_type/order.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "fill": {
+          "file": "data/topics/word_type/fill.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        },
+        "error": {
+          "file": "data/topics/word_type/error.json",
+          "available": false,
+          "count": 0,
+          "difficulties": {
+            "easy": 0,
+            "medium": 0,
+            "hard": 0
+          },
+          "contexts": {},
+          "subskills": [],
+          "sources": {
+            "curated": 0,
+            "authored": 0,
+            "manual": 0
+          },
+          "miniDialogues": 0,
+          "tips": 0,
+          "core": {
+            "count": 0,
+            "difficulties": {
+              "easy": 0,
+              "medium": 0,
+              "hard": 0
+            },
+            "contexts": {},
+            "miniDialogues": 0
+          }
+        }
+      }
+    }
+  ]
 }
