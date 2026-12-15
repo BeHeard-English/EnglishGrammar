@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "version": "3.4.0",
-  "updatedAt": "2026-12-14",
-  "totalQuestions": 40000,
-  "coreQuestions": 280,
+  "updatedAt": "2026-12-15",
+  "totalQuestions": 40075,
+  "coreQuestions": 305,
   "modes": [
     {
       "id": "mc",
@@ -3482,23 +3482,57 @@
       "level": "A2",
       "prefix": "c1",
       "icon": "git-branch",
-      "status": "draft",
-      "count": 0,
-      "coreCount": 0,
+      "status": "published",
+      "count": 75,
+      "coreCount": 25,
       "difficulties": {
-        "easy": 0,
-        "medium": 0,
-        "hard": 0
+        "easy": 35,
+        "medium": 28,
+        "hard": 12
       },
-      "contexts": {},
-      "subskills": [],
+      "contexts": {
+        "daily_life": 10,
+        "family_friends": 5,
+        "food_cafe": 8,
+        "work_online": 12,
+        "study_campus": 8,
+        "travel_airport": 8,
+        "shopping": 8,
+        "health_sports": 6,
+        "weather_weekend": 4,
+        "entertainment": 6
+      },
+      "subskills": [
+        "as_long_as_clause",
+        "as_soon_as_clause",
+        "flipped_clause",
+        "if_continuous",
+        "if_first_pos",
+        "if_neg",
+        "if_pos",
+        "if_present_perfect",
+        "if_present_simple",
+        "imperative",
+        "inverted_should",
+        "main_first_pos",
+        "main_imperative",
+        "main_modal",
+        "main_negative",
+        "modal_can_may",
+        "passive_cond1",
+        "passive_type1",
+        "question_cond1",
+        "result_neg",
+        "result_pos",
+        "unless_clause"
+      ],
       "sources": {
         "curated": 0,
-        "authored": 0,
-        "manual": 0
+        "authored": 50,
+        "manual": 25
       },
       "miniDialogues": 0,
-      "tips": 0,
+      "tips": 34,
       "modes": {
         "mc": {
           "file": "data/topics/cond_1/mc.json",
@@ -3531,30 +3565,64 @@
         },
         "order": {
           "file": "data/topics/cond_1/order.json",
-          "available": false,
-          "count": 0,
+          "available": true,
+          "count": 25,
           "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
+            "easy": 13,
+            "medium": 11,
+            "hard": 1
           },
-          "contexts": {},
-          "subskills": [],
+          "contexts": {
+            "daily_life": 4,
+            "family_friends": 2,
+            "food_cafe": 3,
+            "work_online": 2,
+            "study_campus": 3,
+            "travel_airport": 2,
+            "shopping": 2,
+            "health_sports": 3,
+            "weather_weekend": 1,
+            "entertainment": 3
+          },
+          "subskills": [
+            "as_long_as_clause",
+            "as_soon_as_clause",
+            "if_first_pos",
+            "if_present_perfect",
+            "if_present_simple",
+            "main_first_pos",
+            "main_imperative",
+            "main_modal",
+            "main_negative",
+            "passive_type1",
+            "unless_clause"
+          ],
           "sources": {
             "curated": 0,
             "authored": 0,
-            "manual": 0
+            "manual": 25
           },
           "miniDialogues": 0,
-          "tips": 0,
+          "tips": 25,
           "core": {
-            "count": 0,
+            "count": 25,
             "difficulties": {
-              "easy": 0,
-              "medium": 0,
-              "hard": 0
+              "easy": 13,
+              "medium": 11,
+              "hard": 1
             },
-            "contexts": {},
+            "contexts": {
+              "daily_life": 4,
+              "family_friends": 2,
+              "food_cafe": 3,
+              "work_online": 2,
+              "study_campus": 3,
+              "travel_airport": 2,
+              "shopping": 2,
+              "health_sports": 3,
+              "weather_weekend": 1,
+              "entertainment": 3
+            },
             "miniDialogues": 0
           }
         },
@@ -3589,22 +3657,47 @@
         },
         "error": {
           "file": "data/topics/cond_1/error.json",
-          "available": false,
-          "count": 0,
+          "available": true,
+          "count": 50,
           "difficulties": {
-            "easy": 0,
-            "medium": 0,
-            "hard": 0
+            "easy": 22,
+            "medium": 17,
+            "hard": 11
           },
-          "contexts": {},
-          "subskills": [],
+          "contexts": {
+            "daily_life": 6,
+            "family_friends": 3,
+            "food_cafe": 5,
+            "work_online": 10,
+            "study_campus": 5,
+            "travel_airport": 6,
+            "shopping": 6,
+            "health_sports": 3,
+            "weather_weekend": 3,
+            "entertainment": 3
+          },
+          "subskills": [
+            "flipped_clause",
+            "if_continuous",
+            "if_neg",
+            "if_pos",
+            "if_present_perfect",
+            "imperative",
+            "inverted_should",
+            "modal_can_may",
+            "passive_cond1",
+            "question_cond1",
+            "result_neg",
+            "result_pos",
+            "unless_clause"
+          ],
           "sources": {
             "curated": 0,
-            "authored": 0,
+            "authored": 50,
             "manual": 0
           },
           "miniDialogues": 0,
-          "tips": 0,
+          "tips": 9,
           "core": {
             "count": 0,
             "difficulties": {
